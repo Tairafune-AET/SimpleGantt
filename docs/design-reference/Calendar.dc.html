@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>日付入力カレンダー</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+JP:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.cal-root *{box-sizing:border-box}
+.cal-day{transition:background-color .16s ease,color .16s ease,transform .12s ease}
+.cal-day:hover:not(:disabled){background:var(--hov)}
+.cal-day:active:not(:disabled){transform:scale(.94)}
+.cal-ico{transition:background-color .16s ease}
+.cal-ico:hover{background:var(--hov)}
+.cal-cell{transition:background-color .16s ease,border-color .16s ease,box-shadow .16s ease}
+.cal-cell:hover{background:var(--hov)}
+.cal-pop{animation:cal-pop .18s cubic-bezier(.2,.8,.2,1);transform-origin:top left}
+@keyframes cal-pop{from{opacity:0;transform:scale(.96) translateY(-4px)}to{opacity:1;transform:none}}
+button:focus-visible{outline:2px solid #8B639B;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.cal-root *{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div class="cal-root" style="position: relative; width: 1440px; height: 760px; overflow: hidden; background: #F4F1F8; color: #1E1B3A; font-family: Inter, 'Noto Sans JP', 'Segoe UI Variable Text', 'Yu Gothic UI', sans-serif; font-size: 13px; --hov: rgba(139,99,155,0.10)">
+  <div aria-hidden="true" style="position: absolute; left: -120px; top: -160px; width: 620px; height: 620px; border-radius: 50%; background: #F8B2B2; filter: blur(90px); opacity: .55"></div>
+  <div aria-hidden="true" style="position: absolute; right: -140px; top: 200px; width: 560px; height: 560px; border-radius: 50%; background: #8B639B; filter: blur(90px); opacity: .5"></div>
+  <div aria-hidden="true" style="position: absolute; left: 34%; bottom: -300px; width: 680px; height: 520px; border-radius: 50%; background: #403D88; filter: blur(100px); opacity: .5"></div>
+
+  <div style="position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 40px; padding: 40px 48px">
+    <sc-for list="{{panels}}" as="p" hint-placeholder-count="2">
+      <div style="display: flex; flex-direction: column; gap: 14px">
+        <div style="display: flex; flex-direction: column; gap: 4px">
+          <span style="font-size: 16px; font-weight: 700">{{p.title}}</span>
+          <span style="font-size: 12px; color: #5A5470">{{p.sub}}</span>
+        </div>
+        <div style="position: relative; height: 600px">
+
+          <sc-if value="{{p.isTree}}" hint-placeholder-val="{{ true }}">
+            <div style="position: relative; border-radius: 18px; overflow: visible; {{glass}}">
+              <div style="height: 40px; display: flex; align-items: flex-end; gap: 6px; padding: 0 12px 8px 14px; font-size: 11px; font-weight: 600; letter-spacing: .04em; color: #5A5470; border-bottom: 1px solid rgba(64,61,136,0.10)">
+                <span style="width: 70px">ステータス</span><span style="flex: 1">テーマ / タスク</span><span style="width: 62px; text-align: center">開始</span><span style="width: 62px; text-align: center">終了</span>
+              </div>
+              <sc-for list="{{p.rows}}" as="r" hint-placeholder-count="3">
+                <div style="height: 36px; display: flex; align-items: center; gap: 6px; padding: 0 12px 0 14px; border-top: 1px solid rgba(64,61,136,0.08); background: {{r.band}}">
+                  <span style="width: 70px; height: 22px; display: flex; align-items: center; gap: 5px; padding: 0 8px; border-radius: 11px; font-size: 11px; font-weight: 600; background: {{r.pillBg}}; color: {{r.pillFg}}; border: 1px solid {{r.pillBd}}"><span style="width: 6px; height: 6px; border-radius: 50%; background: {{r.pillFg}}"></span>{{r.status}}</span>
+                  <span style="flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{r.name}}</span>
+                  <button class="cal-cell" aria-haspopup="dialog" aria-label="{{r.startAria}}" onClick="{{r.openStart}}" style="width: 62px; height: 26px; border-radius: 7px; font: inherit; font-variant-numeric: tabular-nums; color: inherit; cursor: pointer; background: {{r.startBg}}; border: 1px solid {{r.startBd}}; box-shadow: {{r.startRing}}">{{r.start}}</button>
+                  <button class="cal-cell" aria-haspopup="dialog" aria-label="{{r.endAria}}" onClick="{{r.openEnd}}" style="width: 62px; height: 26px; border-radius: 7px; font: inherit; font-variant-numeric: tabular-nums; color: inherit; cursor: pointer; background: {{r.endBg}}; border: 1px solid {{r.endBd}}; box-shadow: {{r.endRing}}">{{r.end}}</button>
+                </div>
+              </sc-for>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{p.isSheet}}" hint-placeholder-val="{{ false }}">
+            <div style="width: 360px; margin-left: auto; border-radius: 22px; padding: 20px; display: flex; flex-direction: column; gap: 14px; {{glassStrong}}">
+              <span style="display: flex; align-items: center; gap: 8px; font-size: 11px; color: #5A5470"><span style="width: 8px; height: 8px; border-radius: 50%; background: #403D88"></span>研究テーマ1：3次元磁界分布が TWT 特性に及ぼす影響</span>
+              <span style="font-size: 16px; font-weight: 700">{{p.taskName}}</span>
+              <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+                <sc-for list="{{p.fields}}" as="f" hint-placeholder-count="2">
+                  <div style="display: flex; flex-direction: column; gap: 6px">
+                    <span style="font-size: 11px; font-weight: 600; color: #5A5470">{{f.label}}</span>
+                    <button class="cal-cell" aria-haspopup="dialog" onClick="{{f.open}}" style="height: 36px; padding: 0 10px; border-radius: 8px; font: inherit; font-size: 14px; color: inherit; text-align: left; display: flex; align-items: center; justify-content: space-between; cursor: pointer; font-variant-numeric: tabular-nums; background: {{f.bg}}; border: 1px solid {{f.bd}}; box-shadow: {{f.ring}}">
+                      <span>{{f.value}}</span>
+                      <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="#5A5470" stroke-width="1.4"><rect x="2" y="3" width="12" height="11" rx="2"></rect><path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3"></path></svg>
+                    </button>
+                  </div>
+                </sc-for>
+              </div>
+              <span style="font-size: 12px; color: #5A5470">期間 {{p.days}} 日間</span>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{p.open}}" hint-placeholder-val="{{ true }}">
+            <div role="dialog" aria-label="{{p.dlgLabel}}" class="cal-pop" style="position: absolute; z-index: 5; left: {{p.popX}}px; top: {{p.popY}}px; width: 300px; padding: 14px; border-radius: 18px; display: flex; flex-direction: column; gap: 8px; {{glassStrong}}">
+              <div style="display: flex; align-items: center; gap: 4px">
+                <span style="flex: 1; font-size: 14px; font-weight: 700; padding-left: 4px">{{p.monthLabel}}</span>
+                <button class="cal-ico" aria-label="前の月" onClick="{{p.prev}}" style="width: 30px; height: 30px; border: none; border-radius: 9px; background: transparent; cursor: pointer; display: grid; place-items: center; color: inherit">
+                  <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7.5 2.5 4 6l3.5 3.5"></path></svg>
+                </button>
+                <button class="cal-ico" onClick="{{p.goToday}}" style="height: 30px; padding: 0 10px; border: none; border-radius: 9px; background: transparent; cursor: pointer; font: inherit; font-size: 12px; font-weight: 600; color: #403D88">今日</button>
+                <button class="cal-ico" aria-label="次の月" onClick="{{p.next}}" style="width: 30px; height: 30px; border: none; border-radius: 9px; background: transparent; cursor: pointer; display: grid; place-items: center; color: inherit">
+                  <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4.5 2.5 8 6l-3.5 3.5"></path></svg>
+                </button>
+              </div>
+              <div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); text-align: center; font-size: 11px; font-weight: 600; color: #5A5470">
+                <span>月</span><span>火</span><span>水</span><span>木</span><span>金</span><span style="color: #AF719D">土</span><span style="color: #AF719D">日</span>
+              </div>
+              <div role="grid" style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); row-gap: 2px">
+                <sc-for list="{{p.cells}}" as="c" hint-placeholder-count="42">
+                  <div style="position: relative; height: 34px; display: grid; place-items: center">
+                    <span aria-hidden="true" style="position: absolute; top: 3px; bottom: 3px; left: {{c.bandL}}; right: {{c.bandR}}; background: {{c.band}}; border-radius: {{c.bandRadius}}"></span>
+                    <button class="cal-day" role="gridcell" aria-label="{{c.aria}}" aria-selected="{{c.sel}}" disabled="{{c.disabled}}" onClick="{{c.pick}}" style="position: relative; width: 32px; height: 32px; border-radius: 50%; border: {{c.border}}; background: {{c.bg}}; color: {{c.fg}}; font: inherit; font-size: 13px; font-weight: {{c.weight}}; font-variant-numeric: tabular-nums; cursor: {{c.cursor}}; opacity: {{c.opacity}}">
+                      {{c.label}}
+                      <sc-if value="{{c.today}}" hint-placeholder-val="{{ false }}"><span style="position: absolute; left: 50%; bottom: 3px; width: 4px; height: 4px; margin-left: -2px; border-radius: 50%; background: {{c.dot}}"></span></sc-if>
+                    </button>
+                  </div>
+                </sc-for>
+              </div>
+              <div style="display: flex; align-items: center; gap: 8px; padding: 8px 4px 0; border-top: 1px solid rgba(64,61,136,0.10); font-size: 11px; color: #5A5470">
+                <span style="width: 10px; height: 10px; border-radius: 3px; background: rgba(64,61,136,0.16)"></span>
+                <span style="flex: 1">{{p.hint}}</span>
+              </div>
+            </div>
+          </sc-if>
+        </div>
+      </div>
+    </sc-for>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":760}}'>
+class Component extends DCLogic {
+  dn(s) { return Date.UTC(+s.slice(0, 4), +s.slice(5, 7) - 1, +s.slice(8, 10)) / 86400000; }
+  ds(n) { const d = new Date(n * 86400000); return d.getUTCFullYear() + '-' + String(d.getUTCMonth() + 1).padStart(2, '0') + '-' + String(d.getUTCDate()).padStart(2, '0'); }
+  md(s) { return (+s.slice(5, 7)) + '/' + (+s.slice(8, 10)); }
+  st() {
+    const s = this.state || {};
+    return {
+      a: s.a || { start: '2026-10-19', end: '2026-11-13', field: 'start', open: true, ym: [2026, 10] },
+      b: s.b || { start: '2026-10-19', end: '2026-11-13', field: 'end', open: true, ym: [2026, 11] }
+    };
+  }
+  setP(k, patch) { const cur = this.st()[k]; this.setState({ [k]: Object.assign({}, cur, patch) }); }
+  pick(k, n) {
+    const p = this.st()[k];
+    const a = this.dn(p.start), b = this.dn(p.end);
+    if (p.field === 'start') this.setP(k, { start: this.ds(n), end: this.ds(n + (b - a)), open: false });
+    else if (n >= a) this.setP(k, { end: this.ds(n), open: false });
+  }
+  panel(k, p) {
+    const today = this.dn('2026-10-30');
+    const a = this.dn(p.start), b = this.dn(p.end);
+    const [y, m] = p.ym;
+    const first = Date.UTC(y, m - 1, 1) / 86400000;
+    const wd = (new Date(first * 86400000).getUTCDay() + 6) % 7;
+    const g0 = first - wd;
+    const cells = [];
+    const editing = p.field === 'start' ? a : b;
+    for (let i = 0; i < 42; i++) {
+      const n = g0 + i;
+      const d = new Date(n * 86400000);
+      const inMonth = d.getUTCMonth() === m - 1;
+      const col = i % 7;
+      const isSel = n === editing;
+      const isOther = (p.field === 'start' ? n === b : n === a);
+      const inRange = n >= a && n <= b;
+      const disabled = p.field === 'end' && n < a;
+      const wk = col >= 5;
+      cells.push({
+        label: String(d.getUTCDate()),
+        aria: `${d.getUTCFullYear()}年${d.getUTCMonth() + 1}月${d.getUTCDate()}日${isSel ? '（選択中）' : ''}`,
+        sel: isSel, disabled, today: n === today,
+        dot: isSel ? '#FFFFFF' : '#AF719D',
+        band: inRange ? 'rgba(64,61,136,0.13)' : 'transparent',
+        bandL: n === a || col === 0 ? '4px' : '0', bandR: n === b || col === 6 ? '4px' : '0',
+        bandRadius: `${n === a || col === 0 ? 16 : 0}px ${n === b || col === 6 ? 16 : 0}px ${n === b || col === 6 ? 16 : 0}px ${n === a || col === 0 ? 16 : 0}px`,
+        bg: isSel ? '#403D88' : 'transparent',
+        fg: isSel ? '#FFFFFF' : (wk ? '#AF719D' : '#1E1B3A'),
+        border: isOther ? '1.5px solid #403D88' : '1.5px solid transparent',
+        weight: isSel || isOther ? 700 : 500,
+        opacity: disabled ? 0.28 : (inMonth ? 1 : 0.42),
+        cursor: disabled ? 'not-allowed' : 'pointer',
+        pick: () => this.pick(k, n)
+      });
+    }
+    const shift = (dm) => { let mm = m + dm, yy = y; if (mm < 1) { mm = 12; yy--; } if (mm > 12) { mm = 1; yy++; } this.setP(k, { ym: [yy, mm] }); };
+    const days = b - a + 1;
+    return { cells, monthLabel: `${y}年${m}月`, prev: () => shift(-1), next: () => shift(1), goToday: () => this.setP(k, { ym: [2026, 10] }), days,
+      hint: p.field === 'start' ? `日付を選ぶと期間（${days}日）を保って移動します` : `開始日（${this.md(p.start)}）より前は選べません`,
+      dlgLabel: p.field === 'start' ? '開始日を選択' : '終了日を選択' };
+  }
+  renderVals() {
+    const S = this.st();
+    const glass = 'background: rgba(255,255,255,0.45); backdrop-filter: blur(24px) saturate(180%); -webkit-backdrop-filter: blur(24px) saturate(180%); border: 1px solid rgba(255,255,255,0.75); box-shadow: inset 0 1px 0 rgba(255,255,255,0.95), 0 8px 32px rgba(64,61,136,0.18);';
+    const glassStrong = 'background: rgba(255,255,255,0.80); backdrop-filter: blur(32px) saturate(180%); -webkit-backdrop-filter: blur(32px) saturate(180%); border: 1px solid rgba(255,255,255,0.75); box-shadow: inset 0 1px 0 rgba(255,255,255,0.95), 0 20px 50px rgba(64,61,136,0.22);';
+    const act = { bg: '#FFFFFF', bd: '#8B639B', ring: '0 0 0 3px rgba(139,99,155,0.22)' };
+    const idle = { bg: 'transparent', bd: 'transparent', ring: 'none' };
+    const A = S.a, B = S.b;
+    const pa = this.panel('a', A), pb = this.panel('b', B);
+    const sA = A.open && A.field === 'start' ? act : idle;
+    const rows = [
+      { name: 'Kory 再現 geometry nominal 案', status: '完了', pillFg: '#1B7048', pillBg: 'rgba(35,149,95,0.15)', pillBd: 'transparent', band: 'rgba(64,61,136,0.10)', start: '10/2', end: '10/16', a: idle, b: idle },
+      { name: 'Kory 再現 CST モデル構築・磁場確認', status: '進行中', pillFg: '#5E3F73', pillBg: 'rgba(139,99,155,0.16)', pillBd: 'transparent', band: 'rgba(139,99,155,0.10)', start: this.md(A.start), end: this.md(A.end), a: sA, b: idle, live: true },
+      { name: '理想（軸対称）PPM モデル', status: '未着手', pillFg: '#5A5470', pillBg: 'transparent', pillBd: 'rgba(90,84,112,0.45)', band: 'transparent', start: '11/2', end: '11/20', a: idle, b: idle }
+    ].map((r) => ({
+      name: r.name, status: r.status, pillFg: r.pillFg, pillBg: r.pillBg, pillBd: r.pillBd, band: r.band, start: r.start, end: r.end,
+      startBg: r.a.bg, startBd: r.a.bd, startRing: r.a.ring, endBg: r.b.bg, endBd: r.b.bd, endRing: r.b.ring,
+      startAria: `${r.name} の開始日 ${r.start}（クリックでカレンダー）`, endAria: `${r.name} の終了日 ${r.end}（クリックでカレンダー）`,
+      openStart: r.live ? () => this.setP('a', { open: !(A.open && A.field === 'start'), field: 'start', ym: [+A.start.slice(0, 4), +A.start.slice(5, 7)] }) : () => {},
+      openEnd: r.live ? () => this.setP('a', { open: !(A.open && A.field === 'end'), field: 'end', ym: [+A.end.slice(0, 4), +A.end.slice(5, 7)] }) : () => {}
+    }));
+    const fB = (field, label, val) => {
+      const on = B.open && B.field === field;
+      return { label, value: this.md(val), bg: on ? '#FFFFFF' : 'rgba(255,255,255,0.6)', bd: on ? '#8B639B' : 'transparent', ring: on ? '0 0 0 3px rgba(139,99,155,0.22)' : 'none',
+        open: () => this.setP('b', { open: !on, field, ym: [+val.slice(0, 4), +val.slice(5, 7)] }) };
+    };
+    return {
+      glass, glassStrong,
+      panels: [
+        Object.assign({ title: 'ツリーの日付セル', sub: '開始・終了のセルをクリックするとカレンダーが開きます（2 行目が操作可）', isTree: true, isSheet: false, rows, open: A.open, popX: A.field === 'start' ? 272 : 340, popY: 118 }, pa),
+        Object.assign({ title: '詳細シートの日付欄', sub: '欄をクリックで開閉。選ぶと確定して閉じます', isTree: false, isSheet: true, taskName: 'Kory 再現 CST モデル構築・磁場確認', fields: [fB('start', '開始', B.start), fB('end', '終了', B.end)], open: B.open, popX: B.field === 'start' ? 312 : 332, popY: 150 }, pb, { days: this.dn(B.end) - this.dn(B.start) + 1 })
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

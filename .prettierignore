@@ -1,0 +1,9 @@
+dist
+dist-electron
+node_modules
+docs
+data
+package-lock.json
+playwright-report
+test-results
+release

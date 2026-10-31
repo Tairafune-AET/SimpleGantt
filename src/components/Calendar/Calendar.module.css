@@ -1,0 +1,316 @@
+/* 日付入力カレンダー（SPEC A4・Calendar.dc.html） */
+
+/* ── 開くボタン ── */
+
+/* ツリーの開始・終了セル（58 × 26）。普段は枠なし、ホバーで淡い面 */
+.treeCell {
+  width: 58px;
+  height: 26px;
+  flex: none;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition:
+    background-color 0.16s ease,
+    border-color 0.16s ease,
+    box-shadow 0.16s ease;
+}
+
+.treeCell:hover {
+  background: var(--in-bg);
+}
+
+/* 詳細シートの開始・終了欄（高さ 36）。左に M/D、右にカレンダーアイコン */
+.field {
+  width: 100%;
+  height: 36px;
+  padding: 0 10px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  background: var(--in-bg);
+  color: inherit;
+  font: inherit;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  text-align: left;
+  cursor: pointer;
+}
+
+.field:hover {
+  background: var(--in-bg-focus);
+}
+
+.field:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.fieldIcon {
+  flex: none;
+  opacity: 0.7;
+}
+
+/* 開いている間は選択色の枠と 3px のリング */
+.open,
+.open:hover {
+  background: var(--in-bg-focus);
+  border-color: var(--select);
+  box-shadow: 0 0 0 3px var(--select-ring);
+}
+
+/* ── ポップオーバー（幅 300、内側 14、角丸 18） ── */
+
+.pop {
+  position: fixed;
+  z-index: 40;
+  width: 300px;
+  padding: 14px;
+  border-radius: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--text);
+  animation: rg-cal-in 0.18s var(--ease);
+  transform-origin: top right;
+}
+
+/* 上に開いたときは、元のセルに近い右下から広がる */
+.above {
+  transform-origin: bottom right;
+}
+
+@keyframes rg-cal-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.month {
+  flex: 1;
+  padding-left: 4px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.iconBtn {
+  min-width: 30px;
+  height: 30px;
+  padding: 0;
+  border: none;
+  border-radius: 9px;
+  display: grid;
+  place-items: center;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  transition: background-color 0.16s ease;
+}
+
+.iconBtn:hover {
+  background: var(--hover);
+}
+
+.todayBtn {
+  padding: 0 10px;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.grid {
+  display: flex;
+  flex-direction: column;
+}
+
+/* 週が縦につながった並び。中だけスクロールする（高さは 6 週ぶん。スクロールバーは出さない） */
+.weeks {
+  position: relative;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+}
+
+.weeks::-webkit-scrollbar {
+  display: none;
+}
+
+.weekdays,
+.week {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+
+/* 1 週 = マス 34 + 行間 2 */
+.week {
+  padding-bottom: 2px;
+}
+
+.weekdays {
+  margin-bottom: 4px;
+  text-align: center;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text2);
+}
+
+.weekend {
+  color: var(--today);
+}
+
+/* 1 マス（高さ 34）。期間の帯は行をまたいで続き、端と週の端だけ角丸 16 */
+.cell {
+  position: relative;
+  height: 34px;
+  display: grid;
+  place-items: center;
+}
+
+.band {
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  left: 0;
+  right: 0;
+  background: var(--cal-range);
+}
+
+.bandStart {
+  left: 4px;
+  border-top-left-radius: 16px;
+  border-bottom-left-radius: 16px;
+}
+
+.bandEnd {
+  right: 4px;
+  border-top-right-radius: 16px;
+  border-bottom-right-radius: 16px;
+}
+
+/* 日付ボタン（直径 32 の円） */
+.day {
+  position: relative;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1.5px solid transparent;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition:
+    background-color 0.16s ease,
+    color 0.16s ease,
+    transform 0.12s ease;
+}
+
+.day.weekend {
+  color: var(--today);
+}
+
+.day:hover:not(.disabled):not(.selected) {
+  background: var(--hover);
+}
+
+.day:active:not(.disabled) {
+  transform: scale(0.94);
+}
+
+/* 見出しの月以外の日（スクロールに合わせて切り替わる） */
+.outside {
+  opacity: 0.42;
+}
+
+.day {
+  transition:
+    background-color 0.16s ease,
+    color 0.16s ease,
+    opacity 0.16s ease,
+    transform 0.12s ease;
+}
+
+/* 期間の両端はドラッグで動かせる */
+.handle:not(.disabled) {
+  cursor: grab;
+}
+
+/* 編集中の値 */
+.day.selected {
+  background: var(--accent);
+  color: var(--accent-text);
+  font-weight: 700;
+}
+
+/* もう一方の端 */
+.other {
+  border-color: var(--accent);
+  font-weight: 700;
+}
+
+/* 終了の編集で開始より前 */
+.disabled {
+  opacity: 0.28;
+  cursor: not-allowed;
+}
+
+.todayDot {
+  position: absolute;
+  left: 50%;
+  bottom: 3px;
+  width: 4px;
+  height: 4px;
+  margin-left: -2px;
+  border-radius: 50%;
+  background: var(--today);
+}
+
+.selected .todayDot {
+  background: var(--cal-dot-on-accent);
+}
+
+.foot {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 4px 0;
+  border-top: 1px solid var(--grid);
+  font-size: 11px;
+  color: var(--text2);
+}
+
+.legend {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  background: var(--cal-range);
+}
+
+.hint {
+  flex: 1;
+}

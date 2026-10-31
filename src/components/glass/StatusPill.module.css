@@ -1,0 +1,60 @@
+/* 70 × 22、角丸 11、11px・太さ 600、左に直径 6 のドット（SPEC 5 章） */
+.pill {
+  width: 70px;
+  height: 22px;
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0 8px;
+  border-radius: 11px;
+  border: 1px solid transparent;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  color: var(--pill-fg);
+  background: var(--pill-bg);
+  border-color: var(--pill-border, transparent);
+  transition:
+    background-color 0.16s ease,
+    filter 0.16s ease,
+    transform 0.12s ease;
+}
+
+.pill:hover {
+  filter: brightness(1.07);
+}
+
+.pill:active {
+  transform: scale(0.97);
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--pill-fg);
+}
+
+.todo {
+  --pill-fg: var(--st-todo-fg);
+  --pill-bg: var(--st-todo-bg);
+  --pill-border: var(--st-todo-border);
+}
+
+.doing {
+  --pill-fg: var(--st-doing-fg);
+  --pill-bg: var(--st-doing-bg);
+}
+
+.hold {
+  --pill-fg: var(--st-hold-fg);
+  --pill-bg: var(--st-hold-bg);
+}
+
+.done {
+  --pill-fg: var(--st-done-fg);
+  --pill-bg: var(--st-done-bg);
+}

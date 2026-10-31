@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Research Gantt</title>
+    <!-- 初回描画前に data-theme を決める（CSP でインラインが使えないのでファイルで。同期で読む） -->
+    <script src="/theme-init.js"></script>
+    <!-- CSS 読込前の一瞬だけ使う背景色。値は tokens.css の --bg と同じ -->
+    <style>
+      html {
+        background: #f4f1f8;
+      }
+      html[data-theme='dark'] {
+        background: #12111f;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

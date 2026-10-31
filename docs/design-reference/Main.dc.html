@@ -1,0 +1,921 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>Research Gantt メイン画面</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+JP:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#403D88}a:hover{color:#8B639B}
+.rg-root *{box-sizing:border-box}
+.rg-row{position:relative}
+.rg-row::after{content:"";position:absolute;inset:0;background:var(--hover);opacity:0;pointer-events:none;transition:opacity .16s ease}
+.rg-row:hover::after{opacity:1}
+.rg-act{opacity:0;transition:opacity .16s ease}
+.rg-row:hover .rg-act,.rg-row:focus-within .rg-act{opacity:1}
+.rg-btn{transition:background-color .16s ease,filter .16s ease,transform .12s ease}
+.rg-btn:hover{filter:brightness(1.07)}
+.rg-btn:active{transform:scale(.97)}
+.rg-ico{background:transparent;border:none;color:inherit;border-radius:8px;cursor:pointer;display:grid;place-items:center;transition:background-color .16s ease}
+.rg-ico:hover{background:var(--in-bg)}
+.rg-in{border:1px solid transparent;background:transparent;color:inherit;font:inherit;border-radius:7px;transition:background-color .16s ease,border-color .16s ease,box-shadow .16s ease}
+.rg-in:hover{background:var(--in-bg)}
+.rg-in:focus{background:var(--in-bg-f);border-color:var(--sel);box-shadow:0 0 0 3px var(--sel-ring);outline:none}
+.rg-cell{border:1px solid transparent;background:transparent;transition:background-color .16s ease,border-color .16s ease,box-shadow .16s ease}
+.rg-cell:hover{background:var(--in-bg)}
+.rg-cal-day{transition:background-color .16s ease,color .16s ease,transform .12s ease}
+.rg-cal-day:hover:not(:disabled){background:var(--hover-strong)}
+.rg-cal-day:active:not(:disabled){transform:scale(.94)}
+.rg-cal{animation:rg-menu .18s cubic-bezier(.2,.8,.2,1);transform-origin:top right}
+.rg-err{border-color:var(--warn)!important;animation:rg-shake .32s cubic-bezier(.36,.07,.19,.97)}
+@keyframes rg-shake{20%,60%{transform:translateX(-3px)}40%,80%{transform:translateX(3px)}}
+.rg-bar{touch-action:none;user-select:none;-webkit-user-select:none}
+.rg-bar .rg-h{opacity:0;transition:opacity .16s ease}
+.rg-bar:hover .rg-h,.rg-bar:focus-visible .rg-h{opacity:1}
+.rg-bar.rg-anim,.rg-lab.rg-anim{transition:left .26s cubic-bezier(.2,.8,.2,1),width .26s cubic-bezier(.2,.8,.2,1)}
+.rg-bar.rg-drag{cursor:grabbing!important;box-shadow:0 10px 26px var(--shadow)!important;transform:translateY(-1px)}
+.rg-new{animation:rg-in .26s cubic-bezier(.2,.8,.2,1)}
+@keyframes rg-in{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.rg-sheet{animation:rg-sheet .28s cubic-bezier(.2,.8,.2,1)}
+@keyframes rg-sheet{from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:none}}
+.rg-pop{animation:rg-pop .24s cubic-bezier(.2,.8,.2,1)}
+@keyframes rg-pop{from{opacity:0;transform:translate(-50%,14px)}to{opacity:1;transform:translate(-50%,0)}}
+.rg-menu{animation:rg-menu .16s ease-out;transform-origin:top left}
+@keyframes rg-menu{from{opacity:0;transform:scale(.96) translateY(-4px)}to{opacity:1;transform:none}}
+.rg-fade{animation:rg-fade .2s ease-out}
+@keyframes rg-fade{from{opacity:0}to{opacity:1}}
+.rg-chk{appearance:none;-webkit-appearance:none;width:16px;height:16px;margin:0;flex:none;border-radius:5px;border:1.5px solid var(--chk-bd);background:var(--in-bg);display:grid;place-items:center;cursor:pointer;transition:background-color .18s ease,border-color .18s ease,box-shadow .18s ease}
+.rg-chk:hover{border-color:var(--sel)}
+.rg-chk::after{content:"";width:4px;height:8px;border:solid var(--chk-fg);border-width:0 2px 2px 0;transform:translateY(-1px) rotate(45deg) scale(0);transition:transform .18s cubic-bezier(.2,.8,.2,1)}
+.rg-chk:checked,.rg-chk:indeterminate{background:var(--sel);border-color:var(--sel)}
+.rg-chk:checked::after{transform:translateY(-1px) rotate(45deg) scale(1)}
+.rg-chk:indeterminate::after{width:8px;height:0;border-width:0 0 2px 0;transform:none}
+.rg-today .rg-tline{opacity:.42;transition:opacity .18s ease,width .18s ease}
+.rg-today .rg-tchip{opacity:0;transform:translate(-50%,-4px);transition:opacity .18s ease,transform .18s cubic-bezier(.2,.8,.2,1)}
+.rg-today:hover .rg-tline{opacity:.9}
+.rg-today:hover .rg-tchip{opacity:1;transform:translate(-50%,0)}
+.rg-ws{font-weight:700;font-size:14px;height:26px;padding:0 6px;margin-left:-6px}
+.rg-scroll{scrollbar-width:thin;scrollbar-color:var(--thumb) transparent}
+.rg-scroll::-webkit-scrollbar{width:10px;height:10px}
+.rg-scroll::-webkit-scrollbar-track{background:transparent}
+.rg-scroll::-webkit-scrollbar-thumb{background:var(--thumb);border-radius:6px;border:3px solid transparent;background-clip:padding-box}
+.rg-scroll::-webkit-scrollbar-corner{background:transparent}
+button:focus-visible,input[type=checkbox]:focus-visible,textarea:focus-visible{outline:2px solid var(--sel);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.rg-root *{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div class="rg-root" ref="{{rootRef}}" onKeyDown="{{onKey}}" style="position: relative; width: 100%; height: 900px; overflow: hidden; font-family: Inter, 'Noto Sans JP', 'Segoe UI Variable Text', 'Yu Gothic UI', system-ui, sans-serif; font-size: 13px; background: {{T.bg}}; color: {{T.text}}; transition: background-color .3s ease, color .3s ease; --hover: {{T.hover}}; --in-bg: {{T.inBg}}; --in-bg-f: {{T.inBgF}}; --sel: {{T.select}}; --sel-ring: {{T.selRing}}; --warn: {{T.warn}}; --shadow: {{T.shadow}}; --thumb: {{T.thumb}}; --chk-bd: {{T.chkBd}}; --chk-fg: {{T.chkFg}}; --hover-strong: {{T.hoverStrong}}">
+  <div aria-hidden="true" style="position: absolute; left: -120px; top: -160px; width: 620px; height: 620px; border-radius: 50%; background: #F8B2B2; filter: blur(90px); opacity: {{T.blob}}; transition: opacity .3s"></div>
+  <div aria-hidden="true" style="position: absolute; right: -140px; top: 220px; width: 560px; height: 560px; border-radius: 50%; background: #8B639B; filter: blur(90px); opacity: {{T.blob}}; transition: opacity .3s"></div>
+  <div aria-hidden="true" style="position: absolute; left: 32%; bottom: -260px; width: 680px; height: 520px; border-radius: 50%; background: #403D88; filter: blur(100px); opacity: {{T.blob}}; transition: opacity .3s"></div>
+
+  <div style="position: relative; z-index: 1; height: 100%; padding: 12px; display: flex; flex-direction: column; gap: 12px">
+
+    <header style="position: relative; min-height: 56px; border-radius: 20px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 8px 12px; {{glass}}">
+      <span aria-hidden="true" style="position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background: linear-gradient(180deg, {{T.gloss}} 0%, rgba(255,255,255,0) 45%)"></span>
+      <div style="display: flex; align-items: center; gap: 10px; padding-right: 8px">
+        <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect x="3" y="6" width="14" height="4" rx="2" fill="#F8B2B2"></rect><rect x="8" y="12" width="15" height="4" rx="2" fill="#AF719D"></rect><rect x="5" y="18" width="10" height="4" rx="2" fill="#403D88"></rect></svg>
+        <div style="display: flex; flex-direction: column; line-height: 1.2">
+          <input class="rg-in rg-ws" aria-label="ワークスペース名" title="クリックして名前を変更" spellCheck="false" value="{{wsH.value}}" onChange="{{wsH.onChange}}" onFocus="{{wsH.onFocus}}" onBlur="{{wsH.onBlur}}" onKeyDown="{{wsH.onKeyDown}}" style="width: {{wsW}}px">
+          <span style="font-size: 11px; color: {{T.text2}}">Research Gantt</span>
+        </div>
+      </div>
+      <div style="width: 1px; height: 28px; background: {{T.grid2}}"></div>
+      <button class="rg-btn" onClick="{{addTheme}}" style="height: 36px; padding: 0 14px; border-radius: 12px; border: none; background: {{T.accent}}; color: {{T.accentText}}; font: inherit; font-weight: 600; cursor: pointer">＋ テーマ</button>
+      <button class="rg-btn" onClick="{{addTaskTop}}" style="height: 36px; padding: 0 14px; border-radius: 12px; font: inherit; font-weight: 500; cursor: pointer; {{btn}}">＋ タスク</button>
+      <div role="group" aria-label="ズーム" style="display: flex; padding: 3px; gap: 2px; border-radius: 12px; background: {{T.seg}}; border: 1px solid {{T.border}}">
+        <sc-for list="{{zooms}}" as="z" hint-placeholder-count="4">
+          <button aria-pressed="{{z.active}}" onClick="{{z.pick}}" style="height: 30px; min-width: 48px; padding: 0 10px; border-radius: 9px; border: none; font: inherit; cursor: pointer; transition: background-color .2s ease, color .2s ease, box-shadow .2s ease; {{z.style}}">{{z.label}}</button>
+        </sc-for>
+      </div>
+      <div style="flex: 1 1 40px"></div>
+      <label style="display: flex; align-items: center; gap: 6px; height: 36px; padding: 0 12px; border-radius: 12px; min-width: 200px; {{btn}}">
+        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="7" cy="7" r="4.5"></circle><path d="M10.5 10.5 14 14"></path></svg>
+        <input aria-label="タスクを検索" placeholder="タスク・メモを検索" spellCheck="false" style="border: none; background: transparent; color: inherit; font: inherit; outline: none; width: 150px">
+      </label>
+      <button class="rg-btn" aria-label="表示中の期間を画像（PNG）でエクスポート" title="表示中の期間を画像（PNG）でエクスポート（Ctrl+Shift+E）" style="height: 36px; padding: 0 12px; border-radius: 12px; display: flex; align-items: center; gap: 7px; font: inherit; font-weight: 600; cursor: pointer; {{btn}}">
+        <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="14" height="11" rx="2.5"></rect><path d="m2.5 12 3.8-3.8a1 1 0 0 1 1.4 0L10 10.5l1.6-1.6a1 1 0 0 1 1.4 0L15.5 11.5"></path><circle cx="12" cy="6.5" r="1.2"></circle></svg>エクスポート
+      </button>
+      <button class="rg-btn" aria-label="{{modeLabel}}" onClick="{{toggleMode}}" style="width: 36px; height: 36px; border-radius: 12px; display: grid; place-items: center; cursor: pointer; {{btn}}">
+        <sc-if value="{{isDark}}" hint-placeholder-val="{{ false }}">
+          <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="9" cy="9" r="3.5"></circle><path d="M9 1.5v2M9 14.5v2M1.5 9h2M14.5 9h2M3.7 3.7l1.4 1.4M12.9 12.9l1.4 1.4M3.7 14.3l1.4-1.4M12.9 5.1l1.4-1.4"></path></svg>
+        </sc-if>
+        <sc-if value="{{isLight}}" hint-placeholder-val="{{ true }}">
+          <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14.5 11.2A6 6 0 0 1 6.8 3.5a6 6 0 1 0 7.7 7.7z"></path></svg>
+        </sc-if>
+      </button>
+      <span style="display: flex; align-items: center; gap: 6px; font-size: 12px; color: {{T.text2}}; padding: 0 6px"><span style="width: 8px; height: 8px; border-radius: 50%; background: {{T.ok}}"></span>保存済み</span>
+    </header>
+
+    <div style="flex: 1; min-height: 0; display: flex; flex-wrap: wrap; gap: 12px">
+
+      <section aria-label="テーマとタスク" style="position: relative; flex: 0 1 500px; min-width: 300px; height: 100%; border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; {{glass}}">
+        <span aria-hidden="true" style="position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background: linear-gradient(180deg, {{T.gloss}} 0%, rgba(255,255,255,0) 30%)"></span>
+        <div style="position: relative; height: 48px; flex: none; display: flex; align-items: flex-end; gap: 6px; padding: 0 12px 8px 10px; font-size: 11px; font-weight: 600; letter-spacing: .04em; color: {{T.text2}}; border-bottom: 1px solid {{T.grid}}">
+          <span style="width: 28px"></span>
+          <input type="checkbox" aria-label="すべてのタスクを選択" checked="{{allChecked}}" ref="{{allRef}}" onChange="{{toggleAll}}" class="rg-chk" style="margin-bottom: 1px">
+          <span style="width: 70px; padding-left: 4px">ステータス</span>
+          <span style="flex: 1">テーマ / タスク</span>
+          <span style="width: 58px; text-align: center">開始</span>
+          <span style="width: 58px; text-align: center">終了</span>
+          <span style="width: 28px"></span>
+        </div>
+        <div class="rg-scroll" ref="{{treeRef}}" onScroll="{{onTreeScroll}}" style="position: relative; flex: 1; overflow: auto">
+          <div style="min-height: {{bodyH}}px">
+          <sc-for list="{{rows}}" as="r" hint-placeholder-count="14">
+            <sc-if value="{{r.isTheme}}" hint-placeholder-val="{{ false }}">
+              <div class="rg-row {{r.anim}}" style="height: 40px; display: flex; align-items: center; gap: 6px; padding: 0 12px 0 6px; border-top: 1px solid {{T.grid2}}">
+                <button class="rg-ico" aria-label="{{r.collapseLabel}}" aria-expanded="{{r.expanded}}" onClick="{{r.toggle}}" style="width: 28px; height: 28px; flex: none">
+                  <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" style="transform: rotate({{r.chevron}}deg); transition: transform .22s cubic-bezier(.2,.8,.2,1)"><path d="M4 2.5 7.5 6 4 9.5"></path></svg>
+                </button>
+                <input type="checkbox" aria-label="{{r.chkLabel}}" checked="{{r.checked}}" ref="{{r.chkRef}}" onChange="{{r.toggleSel}}" class="rg-chk">
+                <span style="width: 10px; height: 10px; margin-left: 4px; border-radius: 50%; flex: none; background: {{r.color}}; box-shadow: 0 0 0 2px {{T.border}}"></span>
+                <sc-if value="{{r.editing}}" hint-placeholder-val="{{ false }}">
+                  <input class="rg-in" aria-label="テーマ名" placeholder="テーマ名を入力して Enter" ref="{{r.nameRef}}" value="{{r.nameH.value}}" onChange="{{r.nameH.onChange}}" onBlur="{{r.nameH.onBlur}}" onKeyDown="{{r.nameH.onKeyDown}}" spellCheck="false" style="flex: 1; min-width: 0; height: 28px; padding: 0 8px; font-weight: 700">
+                </sc-if>
+                <sc-if value="{{r.notEditing}}" hint-placeholder-val="{{ true }}">
+                  <button onDoubleClick="{{r.rename}}" title="ダブルクリックで名前を変更" style="flex: 1; min-width: 0; height: 30px; padding: 0 4px; border: none; background: transparent; color: inherit; font: inherit; font-weight: 700; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: default">{{r.name}}</button>
+                </sc-if>
+                <span style="font-size: 12px; color: {{T.text2}}; font-variant-numeric: tabular-nums; white-space: nowrap">{{r.meta}}</span>
+                <button class="rg-ico rg-act" aria-label="{{r.delLabel}}" title="テーマを削除" onClick="{{r.del}}" style="width: 28px; height: 26px; flex: none; color: {{T.warn}}">
+                  <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2.5 4h9M5.5 4V2.5h3V4M3.8 4l.6 7.5h5.2l.6-7.5"></path></svg>
+                </button>
+              </div>
+            </sc-if>
+
+            <sc-if value="{{r.isTask}}" hint-placeholder-val="{{ true }}">
+              <div class="rg-row {{r.anim}}" style="height: 34px; display: flex; align-items: center; gap: 6px; padding: 0 12px 0 10px; background: {{r.band}}; box-shadow: {{r.rowShadow}}; transition: background-color .25s ease, box-shadow .2s ease">
+                <span style="width: 28px; flex: none"></span>
+                <input type="checkbox" aria-label="{{r.chkLabel}}" checked="{{r.checked}}" onChange="{{r.toggleSel}}" class="rg-chk">
+                <button class="rg-btn" aria-haspopup="menu" aria-label="{{r.stAria}}" onClick="{{r.openMenu}}" style="width: 70px; height: 22px; flex: none; display: flex; align-items: center; gap: 5px; padding: 0 8px; border-radius: 11px; font: inherit; font-size: 11px; font-weight: 600; cursor: pointer; background: {{r.st.bg}}; color: {{r.st.fg}}; border: 1px solid {{r.st.bd}}">
+                  <span style="width: 6px; height: 6px; border-radius: 50%; background: {{r.st.fg}}; flex: none"></span>{{r.st.label}}
+                </button>
+                <sc-if value="{{r.editing}}" hint-placeholder-val="{{ false }}">
+                  <input class="rg-in" aria-label="タスク名" placeholder="タスク名を入力して Enter" ref="{{r.nameRef}}" value="{{r.nameH.value}}" onChange="{{r.nameH.onChange}}" onBlur="{{r.nameH.onBlur}}" onKeyDown="{{r.nameH.onKeyDown}}" spellCheck="false" style="flex: 1; min-width: 0; height: 26px; padding: 0 8px">
+                </sc-if>
+                <sc-if value="{{r.notEditing}}" hint-placeholder-val="{{ true }}">
+                  <button onClick="{{r.select}}" title="クリックで詳細の開閉、ダブルクリックで名前を変更（Ctrl / Shift で複数選択）" style="flex: 1; min-width: 0; height: 30px; padding: 0 4px; border: none; background: transparent; color: {{r.nameColor}}; font: inherit; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: default">{{r.name}}</button>
+                </sc-if>
+                <button class="rg-cell" aria-haspopup="dialog" aria-expanded="{{r.calS}}" aria-label="{{r.startAria}}" onClick="{{r.openStart}}" style="width: 58px; height: 26px; flex: none; padding: 0; border-radius: 7px; font: inherit; color: inherit; cursor: pointer; font-variant-numeric: tabular-nums; {{r.startCell}}">{{r.startLabel}}</button>
+                <sc-if value="{{r.isBar}}" hint-placeholder-val="{{ true }}">
+                  <button class="rg-cell" aria-haspopup="dialog" aria-expanded="{{r.calE}}" aria-label="{{r.endAria}}" onClick="{{r.openEnd}}" style="width: 58px; height: 26px; flex: none; padding: 0; border-radius: 7px; font: inherit; color: inherit; cursor: pointer; font-variant-numeric: tabular-nums; {{r.endCell}}">{{r.endLabel}}</button>
+                </sc-if>
+                <sc-if value="{{r.isMilestone}}" hint-placeholder-val="{{ false }}">
+                  <span style="width: 58px; flex: none; text-align: center; color: {{T.text2}}">—</span>
+                </sc-if>
+                <button class="rg-ico rg-act" aria-label="{{r.delLabel}}" title="削除（Delete）" onClick="{{r.del}}" style="width: 28px; height: 26px; flex: none; color: {{T.warn}}">
+                  <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2.5 4h9M5.5 4V2.5h3V4M3.8 4l.6 7.5h5.2l.6-7.5"></path></svg>
+                </button>
+              </div>
+            </sc-if>
+
+            <sc-if value="{{r.isAdd}}" hint-placeholder-val="{{ false }}">
+              <div style="height: 30px; display: flex; align-items: center; padding-left: 74px">
+                <button class="rg-ico" onClick="{{r.add}}" aria-label="{{r.addLabel}}" style="height: 24px; padding: 0 10px; font: inherit; font-size: 12px; color: {{T.text2}}; display: flex; gap: 6px">
+                  <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 2v8M2 6h8"></path></svg>タスクを追加
+                </button>
+              </div>
+            </sc-if>
+          </sc-for>
+          </div>
+        </div>
+      </section>
+
+      <section aria-label="タイムライン" style="position: relative; flex: 999 1 480px; min-width: 0; height: 100%; border-radius: 18px; overflow: hidden; {{glass}}">
+        <div class="rg-scroll" ref="{{tlRef}}" onScroll="{{onTlScroll}}" style="position: absolute; inset: 0; overflow: auto">
+          <div style="position: relative; width: {{W}}px; min-width: 100%; min-height: 100%">
+            <div style="position: sticky; top: 0; z-index: 6; height: 48px; background: {{T.head}}; backdrop-filter: blur(20px) saturate(160%); -webkit-backdrop-filter: blur(20px) saturate(160%); border-bottom: 1px solid {{T.grid}}">
+              <sc-for list="{{months}}" as="m" hint-placeholder-count="4">
+                <div style="position: absolute; top: 0; height: 24px; left: {{m.left}}px; width: {{m.width}}px; padding: 6px 8px 0; font-size: 11px; font-weight: 700; white-space: nowrap; overflow: hidden; border-left: 1px solid {{T.grid}}">{{m.label}}</div>
+              </sc-for>
+              <sc-for list="{{ticks}}" as="k" hint-placeholder-count="16">
+                <div style="position: absolute; top: 24px; height: 24px; left: {{k.left}}px; width: {{k.width}}px; padding-top: 5px; text-align: {{k.align}}; padding-left: {{k.pad}}px; font-size: 11px; color: {{k.color}}; font-variant-numeric: tabular-nums; white-space: nowrap">{{k.label}}</div>
+              </sc-for>
+            </div>
+
+            <div style="position: relative; height: {{bodyH}}px">
+              <sc-for list="{{weekends}}" as="w" hint-placeholder-count="16">
+                <div aria-hidden="true" style="position: absolute; top: 0; bottom: 0; left: {{w.left}}px; width: {{w.width}}px; background: {{T.weekend}}"></div>
+              </sc-for>
+              <sc-for list="{{rows}}" as="r" hint-placeholder-count="14">
+                <div aria-hidden="true" style="position: absolute; left: 0; right: 0; top: {{r.top}}px; height: {{r.h}}px; background: {{r.band}}; border-top: 1px solid {{r.lineColor}}; transition: background-color .25s ease"></div>
+              </sc-for>
+              <sc-for list="{{gridLines}}" as="g" hint-placeholder-count="16">
+                <div aria-hidden="true" style="position: absolute; top: 0; bottom: 0; left: {{g.left}}px; width: 1px; background: {{T.grid}}"></div>
+              </sc-for>
+
+              <sc-for list="{{rows}}" as="r" hint-placeholder-count="14">
+                <sc-if value="{{r.isTheme}}" hint-placeholder-val="{{ false }}">
+                  <sc-if value="{{r.hasSpan}}" hint-placeholder-val="{{ true }}">
+                    <div style="position: absolute; z-index: 3; left: {{r.x}}px; width: {{r.w}}px; top: {{r.barTop}}px; height: 8px; border-radius: 4px; background: {{r.tint}}; box-shadow: inset 0 0 0 1px {{r.border}}"></div>
+                  </sc-if>
+                </sc-if>
+                <sc-if value="{{r.isBar}}" hint-placeholder-val="{{ true }}">
+                  <button class="rg-bar {{r.barCls}}" aria-label="{{r.aria}}" onPointerDown="{{r.down}}" onPointerMove="{{r.move}}" onPointerUp="{{r.up}}" onPointerCancel="{{r.cancel}}" style="position: absolute; z-index: 4; left: {{r.x}}px; width: {{r.w}}px; top: {{r.barTop}}px; height: 22px; padding: 0; border-radius: 11px; cursor: grab; background: {{r.fill}}; border: 1px solid {{r.border}}; box-shadow: {{r.shadow}}; outline: {{r.outline}}; outline-offset: 2px; transition-property: left, width, background, box-shadow, transform; transition-duration: {{r.dur}}; transition-timing-function: cubic-bezier(.2,.8,.2,1)">
+                    <span class="rg-h" data-edge="l" style="position: absolute; left: -3px; top: -3px; bottom: -3px; width: 12px; cursor: ew-resize; display: grid; place-items: center"><span data-edge="l" style="width: 3px; height: 10px; border-radius: 2px; background: {{T.handle}}"></span></span>
+                    <span class="rg-h" data-edge="r" style="position: absolute; right: -3px; top: -3px; bottom: -3px; width: 12px; cursor: ew-resize; display: grid; place-items: center"><span data-edge="r" style="width: 3px; height: 10px; border-radius: 2px; background: {{T.handle}}"></span></span>
+                  </button>
+                </sc-if>
+                <sc-if value="{{r.isMilestone}}" hint-placeholder-val="{{ false }}">
+                  <button class="rg-bar {{r.barCls}}" aria-label="{{r.aria}}" onPointerDown="{{r.down}}" onPointerMove="{{r.move}}" onPointerUp="{{r.up}}" onPointerCancel="{{r.cancel}}" style="position: absolute; z-index: 4; left: {{r.mx}}px; top: {{r.mTop}}px; width: 16px; height: 16px; padding: 0; border-radius: 3px; transform: rotate(45deg); cursor: grab; background: {{r.fill}}; border: 1px solid {{r.border}}; outline: {{r.outline}}; outline-offset: 3px; transition-property: left; transition-duration: {{r.dur}}; transition-timing-function: cubic-bezier(.2,.8,.2,1)"></button>
+                </sc-if>
+                <sc-if value="{{r.isTask}}" hint-placeholder-val="{{ true }}">
+                  <div class="rg-lab" style="position: absolute; z-index: 4; left: {{r.labelX}}px; top: {{r.labelTop}}px; display: flex; align-items: center; gap: 6px; white-space: nowrap; font-size: 12px; color: {{r.labelColor}}; pointer-events: none; transition-property: left; transition-duration: {{r.dur}}; transition-timing-function: cubic-bezier(.2,.8,.2,1)">
+                    <sc-if value="{{r.isDone}}" hint-placeholder-val="{{ false }}">
+                      <svg width="16" height="16" viewBox="0 0 16 16" role="img" aria-label="完了"><circle cx="8" cy="8" r="8" fill="#23955F"></circle><path d="M4.6 8.3 7 10.6l4.4-4.9" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                    </sc-if>
+                    <span style="font-weight: 500">{{r.name}}</span>
+                    <sc-if value="{{r.isHold}}" hint-placeholder-val="{{ false }}">
+                      <span style="font-size: 10px; font-weight: 700; padding: 1px 6px; border-radius: 6px; background: {{T.holdChip}}; color: {{T.text2}}">保留</span>
+                    </sc-if>
+                  </div>
+                  <sc-if value="{{r.dragging}}" hint-placeholder-val="{{ false }}">
+                    <div class="rg-fade" style="position: absolute; z-index: 7; left: {{r.tipX}}px; top: {{r.tipTop}}px; padding: 4px 9px; border-radius: 9px; font-size: 11px; font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; pointer-events: none; {{glassStrong}}">{{r.tip}}</div>
+                  </sc-if>
+                </sc-if>
+              </sc-for>
+
+              <div class="rg-today" style="position: absolute; z-index: 3; top: 0; bottom: 0; left: {{todayX}}px; width: 14px; margin-left: -7px">
+                <div class="rg-tline" aria-hidden="true" style="position: absolute; left: 6px; top: 0; bottom: 0; width: 2px; border-radius: 1px; background: {{T.today}}"></div>
+                <div class="rg-tchip" style="position: sticky; top: 8px; margin-left: 7px; width: max-content; height: 20px; padding: 0 8px; border-radius: 10px; background: {{T.today}}; color: {{T.todayText}}; font-size: 11px; font-weight: 700; line-height: 20px; white-space: nowrap; pointer-events: none">今日 10/30</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <sc-if value="{{hasCal}}" hint-placeholder-val="{{ false }}">
+    <button aria-label="カレンダーを閉じる" tabIndex="-1" onClick="{{closeCal}}" style="position: absolute; inset: 0; z-index: 32; background: transparent; border: none; cursor: default"></button>
+    <div role="dialog" aria-label="{{cal.title}}" class="rg-cal" onKeyDown="{{cal.onKey}}" style="position: absolute; z-index: 33; left: {{cal.x}}px; top: {{cal.y}}px; width: 300px; padding: 14px; border-radius: 18px; display: flex; flex-direction: column; gap: 8px; {{glassStrong}}">
+      <div style="display: flex; align-items: center; gap: 4px">
+        <span style="flex: 1; font-size: 14px; font-weight: 700; padding-left: 4px">{{cal.monthLabel}}</span>
+        <button class="rg-ico" aria-label="前の月" onClick="{{cal.prev}}" style="width: 30px; height: 30px">
+          <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7.5 2.5 4 6l3.5 3.5"></path></svg>
+        </button>
+        <button class="rg-ico" onClick="{{cal.goToday}}" style="height: 30px; padding: 0 10px; font: inherit; font-size: 12px; font-weight: 600; color: {{T.accentInk}}">今日</button>
+        <button class="rg-ico" aria-label="次の月" onClick="{{cal.next}}" style="width: 30px; height: 30px">
+          <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4.5 2.5 8 6l-3.5 3.5"></path></svg>
+        </button>
+      </div>
+      <div aria-hidden="true" style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); text-align: center; font-size: 11px; font-weight: 600; color: {{T.text2}}">
+        <span>月</span><span>火</span><span>水</span><span>木</span><span>金</span><span style="color: {{T.today}}">土</span><span style="color: {{T.today}}">日</span>
+      </div>
+      <div role="grid" style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); row-gap: 2px">
+        <sc-for list="{{cal.cells}}" as="c" hint-placeholder-count="42">
+          <div style="position: relative; height: 34px; display: grid; place-items: center">
+            <span aria-hidden="true" style="position: absolute; top: 3px; bottom: 3px; left: {{c.bandL}}; right: {{c.bandR}}; background: {{c.band}}; border-radius: {{c.bandRadius}}"></span>
+            <button class="rg-cal-day" role="gridcell" aria-label="{{c.aria}}" aria-selected="{{c.sel}}" tabIndex="{{c.tab}}" ref="{{c.ref}}" disabled="{{c.disabled}}" onClick="{{c.pick}}" style="position: relative; width: 32px; height: 32px; border-radius: 50%; border: {{c.border}}; background: {{c.bg}}; color: {{c.fg}}; font: inherit; font-size: 13px; font-weight: {{c.weight}}; font-variant-numeric: tabular-nums; cursor: {{c.cursor}}; opacity: {{c.opacity}}">{{c.label}}<sc-if value="{{c.today}}" hint-placeholder-val="{{ false }}"><span style="position: absolute; left: 50%; bottom: 3px; width: 4px; height: 4px; margin-left: -2px; border-radius: 50%; background: {{c.dot}}"></span></sc-if></button>
+          </div>
+        </sc-for>
+      </div>
+      <div style="display: flex; align-items: center; gap: 8px; padding: 8px 4px 0; border-top: 1px solid {{T.grid}}; font-size: 11px; color: {{T.text2}}">
+        <span style="width: 10px; height: 10px; border-radius: 3px; background: {{cal.swatch}}"></span>
+        <span style="flex: 1">{{cal.hint}}</span>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{hasMenu}}" hint-placeholder-val="{{ false }}">
+    <button aria-label="メニューを閉じる" onClick="{{closeMenu}}" style="position: absolute; inset: 0; z-index: 30; background: transparent; border: none; cursor: default"></button>
+    <div role="menu" aria-label="ステータスを変更" class="rg-menu" style="position: absolute; z-index: 31; left: {{menu.x}}px; top: {{menu.y}}px; width: 168px; padding: 6px; border-radius: 14px; display: flex; flex-direction: column; gap: 2px; {{glassStrong}}">
+      <sc-if value="{{menu.multi}}" hint-placeholder-val="{{ false }}">
+        <span style="padding: 4px 8px 6px; font-size: 11px; color: {{T.text2}}">{{menu.note}}</span>
+      </sc-if>
+      <sc-for list="{{menu.items}}" as="o" hint-placeholder-count="4">
+        <button role="menuitemradio" aria-checked="{{o.active}}" class="rg-ico" onClick="{{o.pick}}" style="height: 32px; padding: 0 10px; display: flex; justify-content: flex-start; align-items: center; gap: 8px; font: inherit; font-size: 13px; background: {{o.bg}}">
+          <span style="width: 8px; height: 8px; border-radius: 50%; background: {{o.dot}}"></span>
+          <span style="flex: 1; text-align: left">{{o.label}}</span>
+          <sc-if value="{{o.active}}" hint-placeholder-val="{{ false }}"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2.5 6.2 5 8.5l4.5-5"></path></svg></sc-if>
+        </button>
+      </sc-for>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{hasMulti}}" hint-placeholder-val="{{ false }}">
+    <div role="toolbar" aria-label="選択中のタスクの一括操作" class="rg-pop" style="position: absolute; z-index: 20; left: 50%; bottom: 26px; transform: translateX(-50%); display: flex; align-items: center; gap: 8px; padding: 8px 8px 8px 16px; border-radius: 16px; white-space: nowrap; {{glassStrong}}">
+      <span style="font-weight: 700; font-variant-numeric: tabular-nums">{{selCount}} 件を選択中</span>
+      <span style="width: 1px; height: 22px; background: {{T.grid2}}"></span>
+      <sc-for list="{{bulkStatuses}}" as="b" hint-placeholder-count="4">
+        <button class="rg-btn" onClick="{{b.pick}}" style="height: 30px; padding: 0 10px; border-radius: 10px; font: inherit; font-size: 12px; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 6px; background: {{b.bg}}; color: {{b.fg}}; border: 1px solid {{b.bd}}"><span style="width: 6px; height: 6px; border-radius: 50%; background: {{b.fg}}"></span>{{b.label}}</button>
+      </sc-for>
+      <span style="width: 1px; height: 22px; background: {{T.grid2}}"></span>
+      <button class="rg-btn" onClick="{{deleteSel}}" style="height: 30px; padding: 0 12px; border-radius: 10px; border: 1px solid {{T.warn}}; background: transparent; color: {{T.warn}}; font: inherit; font-size: 12px; font-weight: 700; cursor: pointer">削除</button>
+      <button class="rg-ico" aria-label="選択を解除" onClick="{{clearSel}}" style="width: 30px; height: 30px">
+        <svg width="12" height="12" viewBox="0 0 14 14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 3l8 8M11 3l-8 8"></path></svg>
+      </button>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{hasToast}}" hint-placeholder-val="{{ false }}">
+    <div role="status" class="rg-fade" style="position: absolute; z-index: 21; left: 24px; bottom: 26px; display: flex; align-items: center; gap: 12px; padding: 8px 8px 8px 16px; border-radius: 14px; {{glassStrong}}">
+      <span>{{toastText}}</span>
+      <button class="rg-btn" onClick="{{undo}}" style="height: 30px; padding: 0 12px; border-radius: 10px; border: none; background: {{T.accent}}; color: {{T.accentText}}; font: inherit; font-size: 12px; font-weight: 700; cursor: pointer">元に戻す</button>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{hasSheet}}" hint-placeholder-val="{{ false }}">
+    <aside aria-label="タスクの詳細" class="rg-sheet" style="position: absolute; z-index: 12; right: 24px; top: 84px; bottom: 24px; width: 360px; max-width: calc(100% - 48px); border-radius: 22px; padding: 20px; display: flex; flex-direction: column; gap: 18px; overflow: auto; {{glassStrong}}">
+      <div style="display: flex; align-items: center; gap: 8px">
+        <span style="width: 8px; height: 8px; border-radius: 50%; background: {{sh.solid}}"></span>
+        <span style="flex: 1; font-size: 11px; color: {{T.text2}}; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{sh.themeName}}</span>
+        <button class="rg-ico" aria-label="詳細を閉じる" onClick="{{closeSheet}}" style="width: 30px; height: 30px; flex: none">
+          <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 3l8 8M11 3l-8 8"></path></svg>
+        </button>
+      </div>
+      <label style="display: flex; flex-direction: column; gap: 6px">
+        <span style="font-size: 11px; font-weight: 600; letter-spacing: .04em; color: {{T.text2}}">タスク名</span>
+        <input class="rg-in" value="{{sh.nameH.value}}" onChange="{{sh.nameH.onChange}}" onBlur="{{sh.nameH.onBlur}}" onKeyDown="{{sh.nameH.onKeyDown}}" spellCheck="false" style="height: 36px; padding: 0 10px; font-size: 16px; font-weight: 700; background: {{T.inBg}}">
+      </label>
+      <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px">
+        <div style="display: flex; flex-direction: column; gap: 6px">
+          <span style="font-size: 11px; font-weight: 600; color: {{T.text2}}">開始</span>
+          <button class="rg-cell" aria-haspopup="dialog" aria-label="{{sh.startAria}}" onClick="{{sh.openStart}}" style="height: 36px; padding: 0 10px; border-radius: 8px; font: inherit; font-size: 15px; color: inherit; cursor: pointer; display: flex; align-items: center; justify-content: space-between; font-variant-numeric: tabular-nums; {{sh.startCell}}"><span>{{sh.startLabel}}</span><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" style="opacity: .7"><rect x="2" y="3" width="12" height="11" rx="2"></rect><path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3"></path></svg></button>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 6px">
+          <span style="font-size: 11px; font-weight: 600; color: {{T.text2}}">終了</span>
+          <button class="rg-cell" aria-haspopup="dialog" aria-label="{{sh.endAria}}" disabled="{{sh.isMs}}" onClick="{{sh.openEnd}}" style="height: 36px; padding: 0 10px; border-radius: 8px; font: inherit; font-size: 15px; color: inherit; cursor: pointer; display: flex; align-items: center; justify-content: space-between; font-variant-numeric: tabular-nums; {{sh.endCell}}"><span>{{sh.endLabel}}</span><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" style="opacity: .7"><rect x="2" y="3" width="12" height="11" rx="2"></rect><path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3"></path></svg></button>
+        </div>
+        <label style="display: flex; flex-direction: column; gap: 6px">
+          <span style="font-size: 11px; font-weight: 600; color: {{T.text2}}">日数</span>
+          <input class="{{sh.daysH.cls}}" inputMode="numeric" autoComplete="off" disabled="{{sh.isMs}}" value="{{sh.daysH.value}}" onChange="{{sh.daysH.onChange}}" onFocus="{{sh.daysH.onFocus}}" onBlur="{{sh.daysH.onBlur}}" onKeyDown="{{sh.daysH.onKeyDown}}" style="height: 36px; padding: 0 10px; font-size: 15px; font-variant-numeric: tabular-nums; background: {{T.inBg}}">
+        </label>
+      </div>
+      <span style="margin-top: -10px; font-size: 11px; color: {{T.text2}}">開始・終了をクリックするとカレンダーが開きます。開始を選ぶと期間を保って移動します。</span>
+      <div style="display: flex; flex-direction: column; gap: 8px">
+        <span style="font-size: 11px; font-weight: 600; letter-spacing: .04em; color: {{T.text2}}">ステータス</span>
+        <div role="group" aria-label="ステータス" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2px; padding: 3px; border-radius: 12px; background: {{T.seg}}; border: 1px solid {{T.border}}">
+          <sc-for list="{{sh.statuses}}" as="s" hint-placeholder-count="4">
+            <button aria-pressed="{{s.active}}" onClick="{{s.pick}}" style="height: 30px; border-radius: 9px; border: none; font: inherit; font-size: 12px; cursor: pointer; transition: background-color .2s ease, color .2s ease; {{s.style}}">{{s.label}}</button>
+          </sc-for>
+        </div>
+      </div>
+      <label style="display: flex; flex-direction: column; gap: 8px; flex: 1">
+        <span style="font-size: 11px; font-weight: 600; letter-spacing: .04em; color: {{T.text2}}">メモ（Markdown）</span>
+        <textarea class="rg-in" placeholder="DOI、CST プロジェクトのパス、検討メモなど" style="flex: 1; min-height: 96px; resize: none; padding: 10px 12px; background: {{T.inBg}}"></textarea>
+      </label>
+      <button class="rg-btn" onClick="{{sh.del}}" style="height: 36px; border-radius: 12px; border: 1px solid {{T.warn}}; background: transparent; color: {{T.warn}}; font: inherit; font-weight: 700; cursor: pointer">このタスクを削除</button>
+    </aside>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  dn(s) { return Date.UTC(+s.slice(0, 4), +s.slice(5, 7) - 1, +s.slice(8, 10)) / 86400000; }
+  ds(n) { const d = new Date(n * 86400000); return d.getUTCFullYear() + '-' + String(d.getUTCMonth() + 1).padStart(2, '0') + '-' + String(d.getUTCDate()).padStart(2, '0'); }
+  md(s) { return (+s.slice(5, 7)) + '/' + (+s.slice(8, 10)); }
+  parseMD(text, year) {
+    let t = String(text).replace(/[０-９]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0xFEE0));
+    t = t.replace(/[／－ー‐．。、,\-.\s]+/g, '/').replace(/^\/+|\/+$/g, '');
+    let m = t.match(/^(\d{1,2})\/(\d{1,2})$/);
+    if (!m) { const n = t.match(/^(\d{3,4})$/); if (n) m = [null, n[1].slice(0, n[1].length - 2), n[1].slice(-2)]; }
+    if (!m) return null;
+    const mo = +m[1], da = +m[2];
+    if (mo < 1 || mo > 12 || da < 1) return null;
+    if (da > new Date(Date.UTC(year, mo, 0)).getUTCDate()) return null;
+    return Date.UTC(year, mo - 1, da) / 86400000;
+  }
+  initialThemes() {
+    return [
+      { id: 't1', name: '研究テーマ1：3次元磁界分布が TWT 特性に及ぼす影響', color: 'c4' },
+      { id: 't2', name: '開発環境・ツール整備（サンプル）', color: 'c2' },
+      { id: 't3', name: '報告・発表（サンプル）', color: 'c1' }
+    ];
+  }
+  initialTasks() {
+    return [
+      { id: 'a1', theme: 't1', name: 'PPM 先行研究サーベイ', kind: 'task', start: '2026-09-13', end: '2026-10-08', status: 'done' },
+      { id: 'a2', theme: 't1', name: 'Kory 再現 geometry nominal 案', kind: 'task', start: '2026-10-02', end: '2026-10-16', status: 'done' },
+      { id: 'a3', theme: 't1', name: 'Kory 再現 CST モデル構築・磁場確認', kind: 'task', start: '2026-10-19', end: '2026-11-13', status: 'doing' },
+      { id: 'a4', theme: 't1', name: '理想（軸対称）PPM モデル', kind: 'task', start: '2026-11-02', end: '2026-11-20', status: 'todo' },
+      { id: 'a5', theme: 't1', name: 'テストビーム条件決定', kind: 'task', start: '2026-11-09', end: '2026-11-20', status: 'hold' },
+      { id: 'a6', theme: 't1', name: '磁場差分評価（ε = B⊥/B_pk）', kind: 'task', start: '2026-11-23', end: '2026-12-04', status: 'todo' },
+      { id: 'a7', theme: 't1', name: '透過率・中心軌道偏差の評価', kind: 'task', start: '2026-12-07', end: '2026-12-23', status: 'todo' },
+      { id: 'a8', theme: 't1', name: '影響の有無を判定', kind: 'milestone', start: '2026-12-24', end: '2026-12-24', status: 'todo' },
+      { id: 'b1', theme: 't2', name: 'CST VBA スクリプト整備', kind: 'task', start: '2026-10-05', end: '2026-10-23', status: 'done' },
+      { id: 'b2', theme: 't2', name: 'Research Gantt 実装', kind: 'task', start: '2026-10-28', end: '2026-11-18', status: 'doing' },
+      { id: 'c1', theme: 't3', name: '中間報告資料', kind: 'task', start: '2026-11-30', end: '2026-12-11', status: 'todo' },
+      { id: 'c2', theme: 't3', name: '中間報告', kind: 'milestone', start: '2026-12-15', end: '2026-12-15', status: 'todo' }
+    ];
+  }
+  S() {
+    const s = this.state || {};
+    return {
+      mode: s.mode || this.props.theme || 'light', zoom: s.zoom || 'week',
+      tasks: s.tasks || this.initialTasks(), themes: s.themes || this.initialThemes(),
+      sel: s.sel || [], anchor: s.anchor || null, collapsed: s.collapsed || {},
+      editName: s.editName || null, edits: s.edits || {}, err: s.err || null,
+      menu: s.menu || null, cal: s.cal || null, sheet: s.sheet || null, drag: s.drag || null,
+      toast: s.toast || null, newId: s.newId || null, anim: s.anim || [], ws: s.ws || '275GHz TWT development'
+    };
+  }
+  scale() { const r = this.root; if (!r || !r.offsetWidth) return 1; return r.getBoundingClientRect().width / r.offsetWidth || 1; }
+  scrollToday() { const el = this.tl; if (!el || this._todayX == null) return; el.scrollTo({ left: Math.max(0, this._todayX - el.clientWidth / 3), behavior: 'smooth' }); }
+  componentDidMount() { setTimeout(() => { if (this.tl && this._todayX != null) this.tl.scrollLeft = Math.max(0, this._todayX - this.tl.clientWidth / 3); }, 60); }
+  componentDidUpdate(pp, ps) { if ((ps && ps.zoom) !== (this.state && this.state.zoom)) setTimeout(() => this.scrollToday(), 30); }
+  componentWillUnmount() { clearTimeout(this._clickT); clearTimeout(this._toastT); clearTimeout(this._animT); cancelAnimationFrame(this._raf); }
+
+  animate(ids) { this.setState({ anim: ids }); clearTimeout(this._animT); this._animT = setTimeout(() => this.setState({ anim: [] }), 320); }
+  flash(key) { this.setState({ err: key }); setTimeout(() => { if ((this.state || {}).err === key) this.setState({ err: null }); }, 420); }
+  setTasks(fn, animIds) { const s = this.S(); this.setState({ tasks: fn(s.tasks) }); if (animIds) this.animate(animIds); }
+  patchTask(id, patch, anim) { this.setTasks((ts) => ts.map((t) => (t.id === id ? Object.assign({}, t, patch) : t)), anim ? [id] : null); }
+  clearEdit(key) { const e = Object.assign({}, (this.state || {}).edits || {}); delete e[key]; this.setState({ edits: e }); }
+
+  field(key, display, commit, arrow, always) {
+    const s = this.S();
+    const has = Object.prototype.hasOwnProperty.call(s.edits, key);
+    return {
+      value: has ? s.edits[key] : display,
+      cls: s.err === key ? 'rg-in rg-err' : 'rg-in',
+      onChange: (e) => this.setState({ edits: Object.assign({}, this.S().edits, { [key]: e.target.value }) }),
+      onFocus: (e) => { const el = e.target; setTimeout(() => { try { el.select(); } catch (x) {} }, 0); },
+      onBlur: () => {
+        if (this._skip === key) { this._skip = null; return; }
+        const ed = this.S().edits;
+        if (Object.prototype.hasOwnProperty.call(ed, key)) { const v = ed[key]; this.clearEdit(key); commit(v); }
+        else if (always) commit(display);
+      },
+      onKeyDown: (e) => {
+        if (e.nativeEvent && (e.nativeEvent.isComposing || e.keyCode === 229)) return;
+        if (e.key === 'Enter') { e.preventDefault(); e.target.blur(); }
+        else if (e.key === 'Escape') { e.preventDefault(); this._skip = key; this.clearEdit(key); if (always) commit(display); e.target.blur(); }
+        else if (arrow && (e.key === 'ArrowUp' || e.key === 'ArrowDown')) { e.preventDefault(); this.clearEdit(key); arrow(e.key === 'ArrowUp' ? 1 : -1); }
+        e.stopPropagation();
+      }
+    };
+  }
+  commitStart(id, text, key) {
+    const t = this.S().tasks.find((x) => x.id === id); if (!t) return;
+    const n = this.parseMD(text, +t.start.slice(0, 4));
+    if (n == null) return this.flash(key);
+    const dur = this.dn(t.end) - this.dn(t.start);
+    this.patchTask(id, { start: this.ds(n), end: this.ds(n + dur) }, true);
+  }
+  commitEnd(id, text, key) {
+    const t = this.S().tasks.find((x) => x.id === id); if (!t) return;
+    const n = this.parseMD(text, +t.end.slice(0, 4));
+    if (n == null || n < this.dn(t.start)) return this.flash(key);
+    this.patchTask(id, { end: this.ds(n) }, true);
+  }
+  commitDays(id, text, key) {
+    const t = this.S().tasks.find((x) => x.id === id); if (!t) return;
+    const v = parseInt(String(text).replace(/[０-９]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0xFEE0)), 10);
+    if (!(v >= 1 && v <= 3650)) return this.flash(key);
+    this.patchTask(id, { end: this.ds(this.dn(t.start) + v - 1) }, true);
+  }
+  shiftDates(id, field, d) {
+    const t = this.S().tasks.find((x) => x.id === id); if (!t) return;
+    const a = this.dn(t.start), b = this.dn(t.end);
+    if (field === 'start') this.patchTask(id, { start: this.ds(a + d), end: this.ds(b + d) }, true);
+    else if (field === 'end') { if (b + d >= a) this.patchTask(id, { end: this.ds(b + d) }, true); }
+    else this.patchTask(id, { end: this.ds(Math.max(a, b + d)) }, true);
+  }
+  commitName(id, text, isTheme) {
+    const s = this.S(); const v = String(text).trim();
+    if (isTheme) {
+      this.setState({ themes: s.themes.map((h) => (h.id === id ? Object.assign({}, h, { name: v || h.name || '新しいテーマ' }) : h)), editName: null, newId: null });
+      return;
+    }
+    if (!v && s.newId === id) { this.setState({ tasks: s.tasks.filter((t) => t.id !== id), editName: null, newId: null, sel: s.sel.filter((x) => x !== id) }); return; }
+    this.setState({ tasks: s.tasks.map((t) => (t.id === id && v ? Object.assign({}, t, { name: v }) : t)), editName: null, newId: null });
+  }
+  toggleSheet(id) {
+    const s = this.S();
+    if (s.sheet === id) this.setState({ sheet: null, menu: null });
+    else this.setState({ sheet: id, sel: [id], anchor: id, menu: null });
+  }
+  rowClick(id, e) {
+    clearTimeout(this._clickT);
+    if (e && e.detail >= 2) { this._focused = null; this.setState({ editName: id }); return; }
+    if (e && (e.ctrlKey || e.metaKey || e.shiftKey)) { this.select(id, e); return; }
+    this._clickT = setTimeout(() => this.toggleSheet(id), 230);
+  }
+  select(id, e) {
+    const s = this.S(); const order = this._order || [];
+    let sel, anchor = id;
+    if (e && (e.ctrlKey || e.metaKey)) sel = s.sel.indexOf(id) >= 0 ? s.sel.filter((x) => x !== id) : s.sel.concat([id]);
+    else if (e && e.shiftKey && s.anchor) {
+      const a = order.indexOf(s.anchor), b = order.indexOf(id);
+      sel = (a < 0 || b < 0) ? [id] : order.slice(Math.min(a, b), Math.max(a, b) + 1); anchor = s.anchor;
+    } else sel = [id];
+    this.setState({ sel, anchor, menu: null, sheet: s.sheet ? (sel.length === 1 ? sel[0] : s.sheet) : null });
+  }
+  toggleIds(ids) {
+    const s = this.S(); const all = ids.every((x) => s.sel.indexOf(x) >= 0);
+    this.setState({ sel: all ? s.sel.filter((x) => ids.indexOf(x) < 0) : s.sel.concat(ids.filter((x) => s.sel.indexOf(x) < 0)), anchor: ids[ids.length - 1] || s.anchor });
+  }
+  snapshot() { const s = this.S(); return { tasks: s.tasks, themes: s.themes }; }
+  showToast(text, snap) {
+    clearTimeout(this._toastT);
+    const tok = Date.now(); this.setState({ toast: { text, snap, tok } });
+    this._toastT = setTimeout(() => { const t = (this.state || {}).toast; if (t && t.tok === tok) this.setState({ toast: null }); }, 7000);
+  }
+  deleteIds(ids) {
+    if (!ids.length) return;
+    const s = this.S(); const snap = this.snapshot();
+    this.setState({ tasks: s.tasks.filter((t) => ids.indexOf(t.id) < 0), sel: s.sel.filter((x) => ids.indexOf(x) < 0), sheet: ids.indexOf(s.sheet) >= 0 ? null : s.sheet, menu: null });
+    this.showToast(ids.length === 1 ? `「${(s.tasks.find((t) => t.id === ids[0]) || {}).name}」を削除しました` : `${ids.length} 件のタスクを削除しました`, snap);
+  }
+  deleteTheme(th) {
+    const s = this.S(); const snap = this.snapshot();
+    const ids = s.tasks.filter((t) => t.theme === th.id).map((t) => t.id);
+    this.setState({ themes: s.themes.filter((h) => h.id !== th.id), tasks: s.tasks.filter((t) => t.theme !== th.id), sel: s.sel.filter((x) => ids.indexOf(x) < 0), sheet: ids.indexOf(s.sheet) >= 0 ? null : s.sheet });
+    this.showToast(`テーマ「${th.name}」と ${ids.length} 件のタスクを削除しました`, snap);
+  }
+  undo() { const t = this.S().toast; if (!t || !t.snap) return; clearTimeout(this._toastT); this.setState({ tasks: t.snap.tasks, themes: t.snap.themes, toast: null }); }
+  addTask(themeId) {
+    const s = this.S(); const id = 'n' + Date.now().toString(36);
+    const today = this.dn('2026-10-30');
+    const task = { id, theme: themeId, name: '', kind: 'task', start: this.ds(today), end: this.ds(today + 6), status: 'todo' };
+    this.setState({ tasks: s.tasks.concat([task]), collapsed: Object.assign({}, s.collapsed, { [themeId]: false }), editName: id, newId: id, sel: [id], anchor: id, menu: null });
+  }
+  addTheme() {
+    const s = this.S(); const id = 'h' + Date.now().toString(36);
+    const cyc = ['c4', 'c2', 'c1', 'c3'];
+    this.setState({ themes: s.themes.concat([{ id, name: '', color: cyc[s.themes.length % 4] }]), editName: id, newId: id });
+    setTimeout(() => { if (this.tr) this.tr.scrollTo({ top: this.tr.scrollHeight, behavior: 'smooth' }); }, 40);
+  }
+  setStatus(ids, st) { this.setTasks((ts) => ts.map((t) => (ids.indexOf(t.id) >= 0 ? Object.assign({}, t, { status: st }) : t))); this.setState({ menu: null }); }
+  openCal(id, field, e) {
+    const s = this.S();
+    if (s.cal && s.cal.id === id && s.cal.field === field) { this.setState({ cal: null }); return; }
+    const t = s.tasks.find((x) => x.id === id); if (!t) return;
+    const root = this.root; if (!root) return;
+    const sc = this.scale(), rr = root.getBoundingClientRect(), br = e.currentTarget.getBoundingClientRect();
+    const W = 300, H = 352;
+    let x = (br.right - rr.left) / sc - W; x = Math.max(12, x);
+    let y = (br.bottom - rr.top) / sc + 6; if (y + H > 888) y = (br.top - rr.top) / sc - 6 - H;
+    const v = field === 'start' ? t.start : t.end;
+    this._calFocusN = null;
+    this.setState({ cal: { id, field, x, y, ym: [+v.slice(0, 4), +v.slice(5, 7)], focus: this.dn(v) }, menu: null });
+  }
+  calPick(n) {
+    const s = this.S(); const c = s.cal; if (!c) return;
+    const t = s.tasks.find((x) => x.id === c.id); if (!t) return;
+    const a = this.dn(t.start), b = this.dn(t.end);
+    if (c.field === 'start') this.patchTask(t.id, t.kind === 'milestone' ? { start: this.ds(n), end: this.ds(n) } : { start: this.ds(n), end: this.ds(n + (b - a)) }, true);
+    else { if (n < a) return; this.patchTask(t.id, { end: this.ds(n) }, true); }
+    this.setState({ cal: null });
+  }
+  calFocus(n) { const d = new Date(n * 86400000); this.setState({ cal: Object.assign({}, this.S().cal, { focus: n, ym: [d.getUTCFullYear(), d.getUTCMonth() + 1] }) }); }
+  calMonth(dm) {
+    const c = this.S().cal; let [y, m] = c.ym; m += dm; if (m < 1) { m = 12; y--; } if (m > 12) { m = 1; y++; }
+    const d0 = new Date(c.focus * 86400000).getUTCDate();
+    const last = new Date(Date.UTC(y, m, 0)).getUTCDate();
+    this.setState({ cal: Object.assign({}, c, { ym: [y, m], focus: Date.UTC(y, m - 1, Math.min(d0, last)) / 86400000 }) });
+  }
+  calKey(e) {
+    const c = this.S().cal; if (!c) return;
+    const k = e.key; let handled = true;
+    if (k === 'ArrowLeft') this.calFocus(c.focus - 1);
+    else if (k === 'ArrowRight') this.calFocus(c.focus + 1);
+    else if (k === 'ArrowUp') this.calFocus(c.focus - 7);
+    else if (k === 'ArrowDown') this.calFocus(c.focus + 7);
+    else if (k === 'PageUp') this.calMonth(-1);
+    else if (k === 'PageDown') this.calMonth(1);
+    else if (k === 'Home') this.calFocus(c.focus - ((new Date(c.focus * 86400000).getUTCDay() + 6) % 7));
+    else if (k === 'End') this.calFocus(c.focus + (6 - (new Date(c.focus * 86400000).getUTCDay() + 6) % 7));
+    else if (k === 'Escape') this.setState({ cal: null });
+    else handled = false;
+    if (handled) { e.preventDefault(); e.stopPropagation(); }
+  }
+  openMenu(id, e) {
+    const root = this.root; if (!root) return;
+    const sc = this.scale(), rr = root.getBoundingClientRect(), br = e.currentTarget.getBoundingClientRect();
+    let y = (br.bottom - rr.top) / sc + 6; if (y > 900 - 190) y = (br.top - rr.top) / sc - 186;
+    this.setState({ menu: { id, x: (br.left - rr.left) / sc, y } });
+  }
+  barDown(t, e) {
+    if (e.button !== 0) return;
+    const ed = e.target && e.target.closest ? e.target.closest('[data-edge]') : null;
+    const edge = t.kind === 'milestone' ? 'move' : (ed ? ed.getAttribute('data-edge') : 'move');
+    try { e.currentTarget.setPointerCapture(e.pointerId); } catch (x) {}
+    e.currentTarget.focus({ preventScroll: true });
+    const s = this.S();
+    const group = edge === 'move' && s.sel.indexOf(t.id) >= 0 && s.sel.length > 1 ? s.sel.slice() : [t.id];
+    this.dr = { id: t.id, edge, x0: e.clientX, sc: this.scale(), moved: false, group, ctrl: e.ctrlKey || e.metaKey, shift: e.shiftKey };
+  }
+  barMove(e) {
+    const d = this.dr; if (!d) return;
+    const dx = (e.clientX - d.x0) / d.sc;
+    if (!d.moved && Math.abs(dx) < 3) return;
+    d.moved = true; d.dx = dx;
+    if (this._raf) return;
+    this._raf = requestAnimationFrame(() => { this._raf = 0; if (this.dr) this.setState({ drag: { id: this.dr.id, edge: this.dr.edge, dx: this.dr.dx, group: this.dr.group } }); });
+  }
+  snapDelta(t, edge, dx) {
+    const P = this._ppd; let k = Math.round(dx / P);
+    const a = this.dn(t.start), b = this.dn(t.end);
+    if (edge === 'l') k = Math.min(k, b - a);
+    if (edge === 'r') k = Math.max(k, a - b);
+    return k;
+  }
+  barUp(t, e) {
+    const d = this.dr; this.dr = null;
+    cancelAnimationFrame(this._raf); this._raf = 0;
+    try { e.currentTarget.releasePointerCapture(e.pointerId); } catch (x) {}
+    if (!d) return;
+    if (!d.moved) { if (d.ctrl || d.shift) this.select(t.id, { ctrlKey: d.ctrl, metaKey: false, shiftKey: d.shift }); else this.toggleSheet(t.id); return; }
+    const k = this.snapDelta(t, d.edge, d.dx || 0);
+    this.setState({
+      drag: null,
+      tasks: this.S().tasks.map((x) => {
+        if (d.group.indexOf(x.id) < 0) return x;
+        const a = this.dn(x.start), b = this.dn(x.end);
+        if (d.edge === 'l') return Object.assign({}, x, { start: this.ds(a + k) });
+        if (d.edge === 'r') return Object.assign({}, x, { end: this.ds(b + k) });
+        return Object.assign({}, x, { start: this.ds(a + k), end: this.ds(b + k) });
+      })
+    });
+    this.animate(d.group);
+  }
+  barCancel() { this.dr = null; cancelAnimationFrame(this._raf); this._raf = 0; this.setState({ drag: null }); }
+  onKey(e) {
+    const tag = (e.target && e.target.tagName) || '';
+    if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+    const s = this.S(); const mod = e.ctrlKey || e.metaKey;
+    if ((e.key === 'Delete' || e.key === 'Backspace') && s.sel.length) { e.preventDefault(); this.deleteIds(s.sel); }
+    else if (mod && (e.key === 'a' || e.key === 'A')) { e.preventDefault(); this.setState({ sel: (this._order || []).slice() }); }
+    else if (mod && (e.key === 'z' || e.key === 'Z')) { e.preventDefault(); this.undo(); }
+    else if (e.key === 'Escape') { const s2 = this.S(); if (s2.cal) this.setState({ cal: null }); else if (s2.menu) this.setState({ menu: null }); else if (s2.sheet) this.setState({ sheet: null }); else this.setState({ sel: [] }); }
+    else if (e.key === 'Enter' && s.sel.length === 1) { e.preventDefault(); this.setState({ sheet: s.sel[0] }); }
+    else if (e.key === 'F2' && s.sel.length === 1) { e.preventDefault(); this.setState({ editName: s.sel[0] }); }
+    else if ((e.key === 'ArrowLeft' || e.key === 'ArrowRight') && s.sel.length) {
+      e.preventDefault(); const d = (e.key === 'ArrowRight' ? 1 : -1) * (e.shiftKey ? 7 : 1);
+      const ids = s.sel.slice();
+      this.setTasks((ts) => ts.map((t) => {
+        if (ids.indexOf(t.id) < 0) return t;
+        const a = this.dn(t.start), b = this.dn(t.end);
+        if (e.altKey) return t.kind === 'milestone' ? t : Object.assign({}, t, { end: this.ds(Math.max(a, b + d)) });
+        return Object.assign({}, t, { start: this.ds(a + d), end: this.ds(b + d) });
+      }), ids);
+    }
+  }
+
+  renderVals() {
+    const s = this.S();
+    const { mode, zoom, tasks, themes, sel, collapsed } = s;
+    const dn = (x) => this.dn(x), ds = (x) => this.ds(x);
+    const TK = {
+      light: { bg: '#F4F1F8', text: '#1E1B3A', text2: '#5A5470', fill: 'rgba(255,255,255,0.45)', strong: 'rgba(255,255,255,0.78)', border: 'rgba(255,255,255,0.75)', hl: 'rgba(255,255,255,0.95)', shadow: 'rgba(64,61,136,0.18)', gloss: 'rgba(255,255,255,0.40)', accent: '#403D88', accentText: '#FFFFFF', today: '#AF719D', todayText: '#FFFFFF', grid: 'rgba(64,61,136,0.10)', grid2: 'rgba(64,61,136,0.18)', weekend: 'rgba(64,61,136,0.045)', warn: '#C2410C', blob: 0.55, select: '#8B639B', selRing: 'rgba(139,99,155,0.22)', head: 'rgba(255,255,255,0.55)', seg: 'rgba(64,61,136,0.07)', segOn: '#FFFFFF', btnBg: 'rgba(255,255,255,0.55)', handle: 'rgba(30,27,58,0.55)', ok: '#23955F', rowSel: 'rgba(139,99,155,0.14)', hover: 'rgba(139,99,155,0.07)', inBg: 'rgba(255,255,255,0.6)', inBgF: '#FFFFFF', thumb: 'rgba(64,61,136,0.28)', hoverStrong: 'rgba(139,99,155,0.14)', accentInk: '#403D88', calBand: 'rgba(64,61,136,0.13)', chkBd: 'rgba(90,84,112,0.55)', chkFg: '#FFFFFF', hold: 'rgba(118,116,132,0.16)', holdBar: '#B7B4C3', holdChip: 'rgba(118,116,132,0.18)', doneA: '2B' },
+      dark: { bg: '#12111F', text: '#F3EEF8', text2: '#B9B0CC', fill: 'rgba(28,26,50,0.45)', strong: 'rgba(30,28,54,0.84)', border: 'rgba(255,255,255,0.14)', hl: 'rgba(255,255,255,0.22)', shadow: 'rgba(0,0,0,0.45)', gloss: 'rgba(255,255,255,0.07)', accent: '#F8B2B2', accentText: '#1E1B3A', today: '#F8B2B2', todayText: '#1E1B3A', grid: 'rgba(255,255,255,0.08)', grid2: 'rgba(255,255,255,0.16)', weekend: 'rgba(255,255,255,0.03)', warn: '#FF8A5C', blob: 0.35, select: '#C9A3DB', selRing: 'rgba(201,163,219,0.25)', head: 'rgba(28,26,50,0.55)', seg: 'rgba(255,255,255,0.06)', segOn: 'rgba(255,255,255,0.16)', btnBg: 'rgba(255,255,255,0.07)', handle: 'rgba(30,27,58,0.7)', ok: '#5BD39A', rowSel: 'rgba(201,163,219,0.14)', hover: 'rgba(255,255,255,0.05)', inBg: 'rgba(255,255,255,0.07)', inBgF: 'rgba(255,255,255,0.12)', thumb: 'rgba(255,255,255,0.22)', hoverStrong: 'rgba(255,255,255,0.10)', accentInk: '#F8B2B2', calBand: 'rgba(201,163,219,0.18)', chkBd: 'rgba(255,255,255,0.35)', chkFg: '#1E1B3A', hold: 'rgba(170,168,185,0.11)', holdBar: '#5F5C72', holdChip: 'rgba(255,255,255,0.10)', doneA: '2E' }
+    };
+    const T = TK[mode];
+    const PAL = {
+      light: { c1: ['#F8B2B2', '#AF719D'], c2: ['#AF719D', '#AF719D'], c3: ['#8B639B', '#8B639B'], c4: ['#403D88', '#403D88'] },
+      dark: { c1: ['#F8B2B2', '#F8B2B2'], c2: ['#AF719D', '#C48AB2'], c3: ['#8B639B', '#A47BB5'], c4: ['#8A86D6', '#8A86D6'] }
+    }[mode];
+    const STM = {
+      todo: { label: '未着手', fg: T.text2, bg: 'transparent', bd: mode === 'dark' ? 'rgba(255,255,255,0.28)' : 'rgba(90,84,112,0.45)' },
+      doing: { label: '進行中', fg: mode === 'dark' ? '#E2C6F0' : '#5E3F73', bg: mode === 'dark' ? 'rgba(201,163,219,0.18)' : 'rgba(139,99,155,0.16)', bd: 'transparent' },
+      hold: { label: '保留', fg: T.text2, bg: T.holdChip, bd: 'transparent' },
+      done: { label: '完了', fg: mode === 'dark' ? '#7BE3B0' : '#1B7048', bg: mode === 'dark' ? 'rgba(91,211,154,0.16)' : 'rgba(35,149,95,0.15)', bd: 'transparent' }
+    };
+    const ORDER = ['doing', 'todo', 'hold', 'done'];
+    const glass = `background: ${T.fill}; backdrop-filter: blur(24px) saturate(180%); -webkit-backdrop-filter: blur(24px) saturate(180%); border: 1px solid ${T.border}; box-shadow: inset 0 1px 0 ${T.hl}, 0 8px 32px ${T.shadow};`;
+    const glassStrong = `background: ${T.strong}; backdrop-filter: blur(32px) saturate(180%); -webkit-backdrop-filter: blur(32px) saturate(180%); border: 1px solid ${T.border}; box-shadow: inset 0 1px 0 ${T.hl}, 0 20px 50px ${T.shadow};`;
+    const btn = `background: ${T.btnBg}; border: 1px solid ${T.border}; color: ${T.text}; box-shadow: inset 0 1px 0 ${T.hl};`;
+
+    const PPD = { day: 32, week: 14, month: 4, quarter: 1.6 }[zoom];
+    this._ppd = PPD;
+    const R0 = dn('2026-09-07'), R1 = dn('2026-12-27'), N = R1 - R0 + 1;
+    const W = Math.round(N * PPD);
+    const today = dn('2026-10-30');
+    const todayX = (today - R0 + 0.5) * PPD;
+    this._todayX = todayX;
+
+    const months = [];
+    for (let m = 9; m <= 12; m++) {
+      const mm = String(m).padStart(2, '0');
+      const a = Math.max(R0, dn(`2026-${mm}-01`));
+      const b = Math.min(R1, dn(`2026-${mm}-${new Date(Date.UTC(2026, m, 0)).getUTCDate()}`));
+      const width = (b - a + 1) * PPD;
+      months.push({ left: (a - R0) * PPD, width, label: width > 90 ? `2026年${m}月` : `${m}月` });
+    }
+    const ticks = [], gridLines = [], weekends = [];
+    for (let n = R0; n <= R1; n++) {
+      const d = new Date(n * 86400000), w = d.getUTCDay(), x = (n - R0) * PPD;
+      if (zoom === 'day') ticks.push({ left: x, width: PPD, label: String(d.getUTCDate()), align: 'center', pad: 0, color: (w === 0 || w === 6) ? T.today : T.text2 });
+      else if (zoom === 'week' && w === 1) ticks.push({ left: x, width: 7 * PPD, label: `${d.getUTCMonth() + 1}/${d.getUTCDate()}`, align: 'left', pad: 6, color: T.text2 });
+      else if (zoom === 'month' && w === 1) ticks.push({ left: x, width: 7 * PPD, label: String(d.getUTCDate()), align: 'left', pad: 3, color: T.text2 });
+      if (zoom === 'quarter' ? d.getUTCDate() === 1 : w === 1) gridLines.push({ left: x });
+      if ((zoom === 'day' || zoom === 'week') && w === 6) weekends.push({ left: x, width: 2 * PPD });
+    }
+    if (zoom === 'quarter') ticks.push({ left: 0, width: W, label: '2026 Q3–Q4', align: 'left', pad: 8, color: T.text2 });
+
+    const calOn = `background: ${T.inBgF}; border-color: ${T.select}; box-shadow: 0 0 0 3px ${T.selRing};`;
+    const drag = s.drag;
+    const rows = [], order = [];
+    let y = 0;
+    themes.forEach((th) => {
+      const [solid, bord] = PAL[th.color];
+      const tt = tasks.filter((t) => t.theme === th.id);
+      const exp = !collapsed[th.id];
+      const ids = tt.map((t) => t.id);
+      const nSel = ids.filter((x) => sel.indexOf(x) >= 0).length;
+      const hasSpan = tt.length > 0;
+      const s0 = hasSpan ? Math.min.apply(null, tt.map((t) => dn(t.start))) : 0;
+      const s1 = hasSpan ? Math.max.apply(null, tt.map((t) => dn(t.end))) : 0;
+      const editing = s.editName === th.id;
+      rows.push({
+        isTheme: true, isTask: false, isAdd: false, isBar: false, isMilestone: false, hasSpan,
+        name: th.name || '新しいテーマ', meta: `${tt.length} 件`,
+        color: solid, top: y, h: 40, band: 'transparent', lineColor: T.grid2,
+        anim: s.newId === th.id ? 'rg-new' : '',
+        expanded: exp, chevron: exp ? 90 : 0,
+        collapseLabel: exp ? `${th.name} を折りたたむ` : `${th.name} を展開`,
+        toggle: () => this.setState({ collapsed: Object.assign({}, this.S().collapsed, { [th.id]: exp }) }),
+        checked: ids.length > 0 && nSel === ids.length, chkLabel: `${th.name} のタスクをすべて選択`,
+        chkRef: (el) => { if (el) el.indeterminate = nSel > 0 && nSel < ids.length; },
+        toggleSel: () => { if (ids.length) this.toggleIds(ids); },
+        editing, notEditing: !editing,
+        nameRef: (el) => { if (el && this._focused !== th.id) { this._focused = th.id; el.focus(); el.select(); } },
+        nameH: this.field('tn:' + th.id, th.name, (v) => this.commitName(th.id, v, true), null, true),
+        rename: () => { this._focused = null; this.setState({ editName: th.id }); },
+        add: () => this.addTask(th.id), addLabel: `${th.name} にタスクを追加`,
+        del: () => this.deleteTheme(th), delLabel: `テーマ ${th.name} を削除`,
+        x: (s0 - R0) * PPD, w: (s1 - s0 + 1) * PPD, barTop: y + 16, tint: solid + '40', border: bord
+      });
+      y += 40;
+      if (!exp) return;
+      tt.forEach((t) => {
+        order.push(t.id);
+        const isMs = t.kind === 'milestone';
+        const selected = sel.indexOf(t.id) >= 0;
+        const st = t.status;
+        let a = dn(t.start), b = dn(t.end);
+        let x = (a - R0) * PPD, w = (b - a + 1) * PPD;
+        const dragging = !!(drag && drag.group.indexOf(t.id) >= 0);
+        let tip = '';
+        if (dragging) {
+          const k = this.snapDelta(t, drag.edge, drag.dx);
+          if (drag.edge === 'l') { const dx = Math.min(drag.dx, w - PPD); x += dx; w -= dx; a += k; }
+          else if (drag.edge === 'r') { w = Math.max(PPD, w + drag.dx); b += k; }
+          else { x += drag.dx; a += k; b += k; }
+          tip = isMs ? this.md(ds(a)) : `${this.md(ds(a))} → ${this.md(ds(b))}・${b - a + 1}日`;
+        }
+        const mx = x + PPD / 2;
+        const animOn = s.anim.indexOf(t.id) >= 0;
+        const color = st === 'hold' ? T.holdBar : solid;
+        const borderC = st === 'hold' ? T.holdBar : bord;
+        const gloss = 'linear-gradient(180deg, rgba(255,255,255,.42), rgba(255,255,255,0) 60%)';
+        const fill = st === 'todo' ? `${gloss}, ${solid}${mode === 'dark' ? '59' : '66'}` : `${gloss}, ${color}`;
+        const band0 = st === 'hold' ? T.hold : (st === 'done' ? solid + T.doneA : 'transparent');
+        const band = selected ? `linear-gradient(${T.rowSel}, ${T.rowSel}), ${band0}` : band0;
+        const editing = s.editName === t.id;
+        rows.push({
+          isTheme: false, isTask: true, isAdd: false, isBar: !isMs, isMilestone: isMs, hasSpan: false,
+          id: t.id, name: t.name || '（無題）', top: y, h: 34, band, lineColor: T.grid,
+          anim: s.newId === t.id ? 'rg-new' : '',
+          rowShadow: selected ? `inset 3px 0 0 ${T.select}` : 'none',
+          checked: selected, chkLabel: `${t.name} を選択`,
+          toggleSel: () => this.toggleIds([t.id]),
+          st: STM[st], stAria: `ステータス: ${STM[st].label}（クリックで変更）`,
+          openMenu: (e) => this.openMenu(t.id, e),
+          editing, notEditing: !editing,
+          nameRef: (el) => { if (el && this._focused !== t.id) { this._focused = t.id; el.focus(); el.select(); } },
+          nameH: this.field('n:' + t.id, t.name, (v) => this.commitName(t.id, v, false), null, true),
+          nameColor: st === 'hold' ? T.text2 : T.text,
+          select: (e) => this.rowClick(t.id, e),
+          rename: () => { this._focused = null; this.setState({ editName: t.id }); },
+          calS: !!(s.cal && s.cal.id === t.id && s.cal.field === 'start'), calE: !!(s.cal && s.cal.id === t.id && s.cal.field === 'end'),
+          startCell: s.cal && s.cal.id === t.id && s.cal.field === 'start' ? calOn : '', endCell: s.cal && s.cal.id === t.id && s.cal.field === 'end' ? calOn : '',
+          startLabel: this.md(t.start), endLabel: this.md(t.end),
+          openStart: (e) => this.openCal(t.id, 'start', e), openEnd: (e) => this.openCal(t.id, 'end', e),
+          startH: this.field('s:' + t.id, this.md(t.start), (v) => this.commitStart(t.id, v, 's:' + t.id), (d) => this.shiftDates(t.id, 'start', d)),
+          endH: this.field('e:' + t.id, this.md(t.end), (v) => this.commitEnd(t.id, v, 'e:' + t.id), (d) => this.shiftDates(t.id, 'end', d)),
+          startAria: `${t.name} の開始日（月/日）`, endAria: `${t.name} の終了日（月/日）`,
+          days: isMs ? '◆' : `${dn(t.end) - dn(t.start) + 1}日`,
+          openSheet: () => this.setState({ sheet: t.id, sel: [t.id], anchor: t.id }), openLabel: `${t.name} の詳細を開く`,
+          del: () => this.deleteIds(sel.indexOf(t.id) >= 0 && sel.length > 1 ? sel : [t.id]), delLabel: `${t.name} を削除`,
+          aria: `${t.name}、${this.md(t.start)} から ${this.md(t.end)}、${STM[st].label}。ドラッグで移動、端をドラッグで期間変更`,
+          x, w, barTop: y + 6, fill, border: borderC,
+          shadow: dragging ? `0 10px 26px ${T.shadow}` : 'inset 0 1px 0 rgba(255,255,255,.5)',
+          outline: selected ? `2px solid ${T.select}` : 'none',
+          barCls: dragging ? 'rg-drag' : '', dur: (!dragging && animOn) ? '.26s' : '0s',
+          mx: mx - 8, mTop: y + 9,
+          labelX: isMs ? mx + 14 : x + w + 10, labelTop: y + 8,
+          labelColor: st === 'hold' ? T.text2 : T.text, isDone: st === 'done', isHold: st === 'hold',
+          dragging, tip, tipX: isMs ? mx - 20 : x, tipTop: y - 20,
+          down: (e) => this.barDown(t, e), move: (e) => this.barMove(e), up: (e) => this.barUp(t, e), cancel: () => this.barCancel()
+        });
+        y += 34;
+      });
+      rows.push({ isTheme: false, isTask: false, isAdd: true, isBar: false, isMilestone: false, hasSpan: false, top: y, h: 30, band: 'transparent', lineColor: 'transparent', add: () => this.addTask(th.id), addLabel: `${th.name} にタスクを追加` });
+      y += 30;
+    });
+    this._order = order;
+    const bodyH = Math.max(y + 60, 740);
+
+    const zooms = [['day', '日'], ['week', '週'], ['month', '月'], ['quarter', '四半期']].map(([k, l]) => ({
+      label: l, active: zoom === k,
+      style: zoom === k ? `background: ${T.segOn}; color: ${T.text}; font-weight: 700; box-shadow: 0 1px 4px ${T.shadow};` : `background: transparent; color: ${T.text2};`,
+      pick: () => this.setState({ zoom: k })
+    }));
+
+    let menu = { x: 0, y: 0, items: [], multi: false, note: '' };
+    if (s.menu) {
+      const t = tasks.find((x) => x.id === s.menu.id);
+      const targets = sel.indexOf(s.menu.id) >= 0 && sel.length > 1 ? sel.slice() : [s.menu.id];
+      menu = {
+        x: s.menu.x, y: s.menu.y, multi: targets.length > 1, note: `選択中の ${targets.length} 件に適用`,
+        items: ORDER.map((k) => ({ label: STM[k].label, dot: STM[k].fg, active: !!t && t.status === k && targets.length === 1, bg: t && t.status === k ? T.seg : 'transparent', pick: () => this.setStatus(targets, k) }))
+      };
+    }
+    let cal = null;
+    if (s.cal) {
+      const c = s.cal; const t = tasks.find((x) => x.id === c.id);
+      if (t) {
+        const a = dn(t.start), b = dn(t.end), today0 = dn('2026-10-30');
+        const [yy, mm] = c.ym;
+        const first = Date.UTC(yy, mm - 1, 1) / 86400000;
+        const g0 = first - ((new Date(first * 86400000).getUTCDay() + 6) % 7);
+        const editing = c.field === 'start' ? a : b;
+        const cells = [];
+        for (let i = 0; i < 42; i++) {
+          const n = g0 + i, d = new Date(n * 86400000), col = i % 7;
+          const isSel = n === editing, isOther = t.kind !== 'milestone' && (c.field === 'start' ? n === b : n === a);
+          const inRange = t.kind !== 'milestone' && n >= a && n <= b;
+          const disabled = c.field === 'end' && n < a;
+          const capL = n === a || col === 0, capR = n === b || col === 6;
+          cells.push({
+            label: String(d.getUTCDate()), aria: `${d.getUTCFullYear()}年${d.getUTCMonth() + 1}月${d.getUTCDate()}日${isSel ? '（現在の値）' : ''}`,
+            sel: isSel, disabled, today: n === today0, dot: isSel ? T.accentText : T.today,
+            band: inRange ? T.calBand : 'transparent', bandL: capL ? '4px' : '0', bandR: capR ? '4px' : '0',
+            bandRadius: `${capL ? 16 : 0}px ${capR ? 16 : 0}px ${capR ? 16 : 0}px ${capL ? 16 : 0}px`,
+            bg: isSel ? T.accent : 'transparent', fg: isSel ? T.accentText : (col >= 5 ? T.today : T.text),
+            border: n === c.focus && !isSel ? `1.5px solid ${T.select}` : (isOther ? `1.5px solid ${T.accentInk}` : '1.5px solid transparent'),
+            weight: isSel || isOther ? 700 : 500, opacity: disabled ? 0.28 : (d.getUTCMonth() === mm - 1 ? 1 : 0.42),
+            cursor: disabled ? 'not-allowed' : 'pointer', tab: n === c.focus ? 0 : -1,
+            ref: n === c.focus ? (el) => { if (el && this._calFocusN !== n) { this._calFocusN = n; el.focus({ preventScroll: true }); } } : null,
+            pick: () => this.calPick(n)
+          });
+        }
+        cal = {
+          x: c.x, y: c.y, cells, monthLabel: `${yy}年${mm}月`, swatch: T.calBand,
+          title: c.field === 'start' ? `${t.name} の開始日を選択` : `${t.name} の終了日を選択`,
+          hint: c.field === 'start' ? (t.kind === 'milestone' ? 'マイルストーンの日付を選びます' : `日付を選ぶと期間（${b - a + 1}日）を保って移動します`) : `開始日（${this.md(t.start)}）より前は選べません`,
+          prev: () => this.calMonth(-1), next: () => this.calMonth(1), goToday: () => this.calFocus(today0),
+          onKey: (e) => this.calKey(e)
+        };
+      }
+    }
+    const bulkStatuses = ORDER.map((k) => ({ label: STM[k].label, fg: STM[k].fg, bg: STM[k].bg, bd: STM[k].bd, pick: () => this.setStatus(this.S().sel, k) }));
+
+    const st = s.sheet ? tasks.find((x) => x.id === s.sheet) : null;
+    let sh = { statuses: [] };
+    if (st) {
+      const th = themes.find((h) => h.id === st.theme) || {};
+      sh = {
+        themeName: th.name, solid: (PAL[th.color] || ['#888'])[0], isMs: st.kind === 'milestone',
+        nameH: this.field('sn:' + st.id, st.name, (v) => this.commitName(st.id, v, false)),
+        startLabel: this.md(st.start), endLabel: st.kind === 'milestone' ? '—' : this.md(st.end),
+        startAria: `開始日 ${this.md(st.start)}（クリックでカレンダー）`, endAria: `終了日 ${this.md(st.end)}（クリックでカレンダー）`,
+        startCell: s.cal && s.cal.id === st.id && s.cal.field === 'start' ? calOn : `background: ${T.inBg};`,
+        endCell: s.cal && s.cal.id === st.id && s.cal.field === 'end' ? calOn : `background: ${T.inBg};`,
+        openStart: (e) => this.openCal(st.id, 'start', e), openEnd: (e) => this.openCal(st.id, 'end', e),
+        startH: this.field('ss:' + st.id, this.md(st.start), (v) => this.commitStart(st.id, v, 'ss:' + st.id), (d) => this.shiftDates(st.id, 'start', d)),
+        endH: this.field('se:' + st.id, this.md(st.end), (v) => this.commitEnd(st.id, v, 'se:' + st.id), (d) => this.shiftDates(st.id, 'end', d)),
+        daysH: this.field('sd:' + st.id, String(dn(st.end) - dn(st.start) + 1), (v) => this.commitDays(st.id, v, 'sd:' + st.id), (d) => this.shiftDates(st.id, 'days', d)),
+        statuses: ORDER.map((k) => ({ label: STM[k].label, active: st.status === k, style: st.status === k ? `background: ${T.segOn}; color: ${T.text}; font-weight: 700; box-shadow: 0 1px 4px ${T.shadow};` : `background: transparent; color: ${T.text2};`, pick: () => this.setStatus([st.id], k) })),
+        del: () => this.deleteIds([st.id])
+      };
+    }
+
+    return {
+      T, glass, glassStrong, btn, W, bodyH, months, ticks, gridLines, weekends, rows,
+      todayX, todayChipX: todayX - 30,
+      zooms, isDark: mode === 'dark', isLight: mode !== 'dark',
+      modeLabel: mode === 'dark' ? 'ライトモードに切り替え' : 'ダークモードに切り替え',
+      toggleMode: () => this.setState({ mode: mode === 'dark' ? 'light' : 'dark' }),
+      rootRef: (el) => { this.root = el; },
+      tlRef: (el) => { this.tl = el; }, treeRef: (el) => { this.tr = el; },
+      onTreeScroll: (e) => { const v = e.currentTarget.scrollTop; if (this.tl && Math.abs(this.tl.scrollTop - v) > 0.5) this.tl.scrollTop = v; },
+      onTlScroll: (e) => { const v = e.currentTarget.scrollTop; if (this.tr && Math.abs(this.tr.scrollTop - v) > 0.5) this.tr.scrollTop = v; },
+      onKey: (e) => this.onKey(e),
+      wsH: this.field('ws', s.ws, (v) => this.setState({ ws: String(v).trim() || s.ws })),
+      wsW: Math.min(320, Math.max(80, 16 + Array.from(this.S().edits.ws != null ? this.S().edits.ws : s.ws).reduce((a, c) => a + (c.charCodeAt(0) > 255 ? 14 : 8), 0))),
+      addTheme: () => this.addTheme(),
+      addTaskTop: () => { const f = sel.length ? (tasks.find((t) => t.id === sel[0]) || {}).theme : null; const th = f || (themes[0] && themes[0].id); if (th) this.addTask(th); },
+      allChecked: order.length > 0 && order.every((x) => sel.indexOf(x) >= 0),
+      allRef: (el) => { if (el) el.indeterminate = sel.length > 0 && sel.length < order.length; },
+      toggleAll: () => this.setState({ sel: order.every((x) => this.S().sel.indexOf(x) >= 0) ? [] : order.slice() }),
+      hasMenu: !!s.menu, menu, closeMenu: () => this.setState({ menu: null }),
+      hasCal: !!cal, cal: cal || { cells: [] }, closeCal: () => this.setState({ cal: null }),
+      hasMulti: sel.length > 1, selCount: sel.length, bulkStatuses,
+      deleteSel: () => this.deleteIds(this.S().sel), clearSel: () => this.setState({ sel: [] }),
+      hasToast: !!s.toast, toastText: s.toast ? s.toast.text : '', undo: () => this.undo(),
+      hasSheet: !!st, sh, closeSheet: () => this.setState({ sheet: null })
+    };
+  }
+}
+</script>
+</body>
+</html>

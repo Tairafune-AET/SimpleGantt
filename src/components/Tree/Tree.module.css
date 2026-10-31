@@ -1,0 +1,191 @@
+/* ツリーの行（SPEC 4 章・5 章）。列幅: 字下げ 28 / チェック 16 / ステータス 70 / 名前 残り / 開始 58 / 終了 58 / 削除 28、列間 6 */
+
+.body {
+  position: relative;
+  flex: 1;
+  overflow: auto;
+}
+
+.row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* 行ホバーの淡い面 */
+.row::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--hover);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.16s ease;
+}
+
+.row:hover::after {
+  opacity: 1;
+}
+
+.themeRow {
+  height: 40px;
+  padding: 0 12px 0 6px;
+  border-top: 1px solid var(--grid2);
+}
+
+.taskRow {
+  height: 34px;
+  padding: 0 12px 0 10px;
+}
+
+.addRow {
+  height: 30px;
+  display: flex;
+  align-items: center;
+  padding-left: 74px;
+}
+
+.indent {
+  width: 28px;
+  flex: none;
+}
+
+.chevron {
+  width: 28px;
+  height: 28px;
+  flex: none;
+}
+
+.chevronIcon {
+  transition: transform 0.22s var(--ease);
+}
+
+.expanded .chevronIcon {
+  transform: rotate(90deg);
+}
+
+/* 直径 10、外側に 2px のリング */
+.themeDot {
+  width: 10px;
+  height: 10px;
+  margin-left: 4px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--theme-fill);
+  box-shadow: 0 0 0 2px var(--glass-border);
+}
+
+.name {
+  flex: 1;
+  min-width: 0;
+  height: 30px;
+  padding: 0 4px;
+  border: none;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: default;
+  user-select: none;
+}
+
+.themeName {
+  font-weight: 700;
+}
+
+.holdName {
+  color: var(--text2);
+}
+
+.count {
+  font-size: 12px;
+  color: var(--text2);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* マイルストーンの終了列の「—」（日付ボタンと同じ幅 58・高さ 26） */
+.date {
+  width: 58px;
+  height: 26px;
+  flex: none;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.dateNone {
+  color: var(--text2);
+}
+
+/* 削除は専用列。ホバーかフォーカス時だけ出す */
+.trash {
+  width: 28px;
+  height: 26px;
+  flex: none;
+  color: var(--warn);
+  opacity: 0;
+  transition:
+    opacity 0.16s ease,
+    background-color 0.16s ease;
+}
+
+.row:hover .trash,
+.row:focus-within .trash {
+  opacity: 1;
+}
+
+.addButton {
+  height: 24px;
+  padding: 0 10px;
+  display: flex;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--text2);
+}
+
+/* インライン名前変更 */
+.nameInput {
+  flex: 1;
+  min-width: 0;
+  height: 26px;
+  padding: 0 8px;
+}
+
+.themeNameInput {
+  height: 28px;
+  font-weight: 700;
+}
+
+/* 選択行: 背景の選択色（rowBand.module.css の .selected）に加えて左端に 3px の帯 */
+.selectedRow {
+  box-shadow: inset 3px 0 0 var(--select);
+}
+
+/* 検索で一致しない行。隠さずに薄くする */
+.dimmed {
+  opacity: 0.35;
+}
+
+.taskRow {
+  transition:
+    background-color 0.25s ease,
+    box-shadow 0.2s ease,
+    opacity 0.16s ease;
+}
+
+/* 行の置き場。タイムラインと同じ row.top に絶対配置する */
+.rows {
+  position: relative;
+}
+
+.slot {
+  position: absolute;
+  left: 0;
+  right: 0;
+}

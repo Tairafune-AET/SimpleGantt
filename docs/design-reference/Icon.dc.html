@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>アプリアイコン</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+JP:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}.ic-root *{box-sizing:border-box}</style>
+</helmet>
+<div class="ic-root" style="position: relative; width: 1440px; height: 760px; overflow: hidden; background: #F4F1F8; color: #1E1B3A; font-family: Inter, 'Noto Sans JP', 'Segoe UI Variable Text', 'Yu Gothic UI', sans-serif; font-size: 13px; padding: 32px 48px; display: flex; flex-direction: column; gap: 18px">
+  <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+    <defs>
+      <linearGradient id="ic-plate-l" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"></stop><stop offset="1" stop-color="#ECE6F4"></stop></linearGradient>
+      <linearGradient id="ic-plate-d" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2C2852"></stop><stop offset="1" stop-color="#181530"></stop></linearGradient>
+      <linearGradient id="ic-gloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".55"></stop><stop offset=".5" stop-color="#FFFFFF" stop-opacity="0"></stop></linearGradient>
+    </defs>
+  </svg>
+  <span style="font-size: 16px; font-weight: 700">アプリアイコン案（画面左上の 3 本線をそのままアイコン化）</span>
+  <sc-for list="{{variants}}" as="v" hint-placeholder-count="3">
+    <div style="display: flex; align-items: center; gap: 28px; padding: 16px 20px; border-radius: 18px; background: rgba(255,255,255,0.55); border: 1px solid {{v.frame}}">
+      <div style="width: 220px; flex: none; display: flex; flex-direction: column; gap: 4px">
+        <span style="font-weight: 700; font-size: 14px">{{v.title}}</span>
+        <span style="font-size: 12px; color: #5A5470; line-height: 1.5">{{v.note}}</span>
+      </div>
+      <sc-for list="{{v.sizes}}" as="s" hint-placeholder-count="6">
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 6px">
+          <div style="width: 132px; height: 132px; display: grid; place-items: center; border-radius: 12px; background: {{s.bg}}">
+            <sc-if value="{{s.big}}" hint-placeholder-val="{{ true }}">
+              <svg width="{{s.px}}" height="{{s.px}}" viewBox="0 0 64 64" role="img" aria-label="Research Gantt アイコン">
+                <sc-if value="{{v.plate}}" hint-placeholder-val="{{ true }}">
+                  <rect x="1" y="1" width="62" height="62" rx="14" fill="{{v.plateFill}}" stroke="{{v.plateStroke}}" stroke-width="1"></rect>
+                  <rect x="1" y="1" width="62" height="62" rx="14" fill="url(#ic-gloss)" opacity="{{v.gloss}}"></rect>
+                </sc-if>
+                <rect x="{{v.b1x}}" y="{{v.b1y}}" width="{{v.b1w}}" height="{{v.bh}}" rx="{{v.br}}" fill="#F8B2B2"></rect>
+                <rect x="{{v.b2x}}" y="{{v.b2y}}" width="{{v.b2w}}" height="{{v.bh}}" rx="{{v.br}}" fill="#AF719D"></rect>
+                <rect x="{{v.b3x}}" y="{{v.b3y}}" width="{{v.b3w}}" height="{{v.bh}}" rx="{{v.br}}" fill="{{v.c4}}"></rect>
+              </svg>
+            </sc-if>
+            <sc-if value="{{s.small}}" hint-placeholder-val="{{ false }}">
+              <svg width="{{s.px}}" height="{{s.px}}" viewBox="0 0 16 16" role="img" aria-label="Research Gantt アイコン（小）" shape-rendering="crispEdges">
+                <sc-if value="{{v.plate}}" hint-placeholder-val="{{ true }}">
+                  <rect x="0.5" y="0.5" width="15" height="15" rx="3.5" fill="{{v.plateFill}}" stroke="{{v.plateStroke}}" stroke-width="1" shape-rendering="geometricPrecision"></rect>
+                </sc-if>
+                <rect x="{{v.s1x}}" y="3" width="{{v.s1w}}" height="3" fill="#F8B2B2"></rect>
+                <rect x="{{v.s2x}}" y="7" width="{{v.s2w}}" height="3" fill="#AF719D"></rect>
+                <rect x="{{v.s3x}}" y="11" width="{{v.s3w}}" height="3" fill="{{v.c4}}"></rect>
+              </svg>
+            </sc-if>
+          </div>
+          <span style="font-size: 11px; color: #5A5470; font-variant-numeric: tabular-nums">{{s.label}}</span>
+        </div>
+      </sc-for>
+    </div>
+  </sc-for>
+
+  <span style="font-size: 16px; font-weight: 700; margin-top: 4px">タスクバーでの見え方（案 A）</span>
+  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px">
+    <sc-for list="{{bars}}" as="t" hint-placeholder-count="2">
+      <div style="position: relative; height: 128px; border-radius: 14px; overflow: hidden; background: {{t.desk}}">
+        <sc-if value="{{t.menu}}" hint-placeholder-val="{{ false }}">
+          <div style="position: absolute; left: 50%; bottom: 54px; transform: translateX(-10px); width: 230px; padding: 6px; border-radius: 10px; background: #2B2B2B; color: #FFFFFF; font-size: 12px; border: 1px solid rgba(255,255,255,0.08); box-shadow: 0 8px 24px rgba(0,0,0,0.4)">
+            <div style="padding: 7px 10px; color: rgba(255,255,255,0.6)">Research Gantt</div>
+            <div style="padding: 7px 10px; border-radius: 6px; background: rgba(255,255,255,0.08); display: flex; gap: 8px; align-items: center"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" fill="none" stroke="#FFFFFF" stroke-width="1.3"><path d="M5 1.5h4l-.5 4 2 2H3.5l2-2zM7 7.5V13"></path></svg>タスクバーにピン留めする</div>
+            <div style="padding: 7px 10px">ウィンドウを閉じる</div>
+          </div>
+        </sc-if>
+        <sc-if value="{{t.tip}}" hint-placeholder-val="{{ false }}">
+          <div style="position: absolute; left: 50%; bottom: 56px; transform: translateX(-6px); padding: 5px 10px; border-radius: 6px; background: #F9F9F9; border: 1px solid rgba(0,0,0,0.1); font-size: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.12)">Research Gantt — Workspace1</div>
+        </sc-if>
+        <div style="position: absolute; left: 0; right: 0; bottom: 0; height: 48px; display: flex; justify-content: center; align-items: center; gap: 6px; background: {{t.bar}}; border-top: 1px solid {{t.line}}">
+          <sc-for list="{{t.apps}}" as="a" hint-placeholder-count="5">
+            <div style="position: relative; width: 40px; height: 40px; border-radius: 6px; display: grid; place-items: center; background: {{a.hover}}">
+              <sc-if value="{{a.ours}}" hint-placeholder-val="{{ false }}">
+                <svg width="24" height="24" viewBox="0 0 64 64" role="img" aria-label="Research Gantt"><rect x="1" y="1" width="62" height="62" rx="14" fill="url(#ic-plate-l)" stroke="rgba(64,61,136,0.22)"></rect><rect x="10" y="15" width="32" height="10" rx="5" fill="#F8B2B2"></rect><rect x="22" y="27" width="32" height="10" rx="5" fill="#AF719D"></rect><rect x="14" y="39" width="22" height="10" rx="5" fill="#403D88"></rect></svg>
+                <span style="position: absolute; bottom: 1px; left: 50%; width: 16px; height: 3px; margin-left: -8px; border-radius: 2px; background: {{t.ind}}"></span>
+              </sc-if>
+              <sc-if value="{{a.other}}" hint-placeholder-val="{{ true }}">
+                <span style="width: 22px; height: 22px; border-radius: 5px; background: {{t.ph}}"></span>
+              </sc-if>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </sc-for>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":760}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const sizes = (bgs) => [256, 64, 48, 32, 24, 16].map((px, i) => ({ px: Math.min(px, 128), label: px >= 128 ? `${px} px（縮小表示）` : `${px} px`, big: px > 16, small: px <= 16, bg: bgs[i % bgs.length] }));
+    const glyph = { b1x: 10, b1y: 15, b1w: 32, b2x: 22, b2y: 27, b2w: 32, b3x: 14, b3y: 39, b3w: 22, bh: 10, br: 5, s1x: 2, s1w: 9, s2x: 5, s2w: 9, s3x: 3, s3w: 6 };
+    const bare = { b1x: 6, b1y: 13, b1w: 34, b2x: 20, b2y: 27, b2w: 36, b3x: 11, b3y: 41, b3w: 24, bh: 10, br: 5, s1x: 1, s1w: 9, s2x: 4, s2w: 11, s3x: 2, s3w: 7 };
+    const variants = [
+      Object.assign({ title: 'A. ライトのガラスプレート（推奨）', note: '白→淡紫のプレートに上半分の光沢。明暗どちらのタスクバーでも 3 本線が埋もれない', plate: true, plateFill: 'url(#ic-plate-l)', plateStroke: 'rgba(64,61,136,0.22)', gloss: 1, c4: '#403D88', frame: '#8B639B', sizes: sizes(['#FFFFFF', '#202020']) }, glyph),
+      Object.assign({ title: 'B. ダークプレート', note: 'アプリのダークテーマに合わせた案。c4 はダーク用の #8A86D6 に置換', plate: true, plateFill: 'url(#ic-plate-d)', plateStroke: 'rgba(255,255,255,0.14)', gloss: 0.35, c4: '#8A86D6', frame: 'rgba(255,255,255,0.75)', sizes: sizes(['#FFFFFF', '#202020']) }, glyph),
+      Object.assign({ title: 'C. 3 本線のみ（プレートなし）', note: '画面左上と完全に同じ形。ダークのタスクバーでは #403D88 の線が沈む（コントラスト 1.8）', plate: false, plateFill: 'none', plateStroke: 'none', gloss: 0, c4: '#403D88', frame: 'rgba(255,255,255,0.75)', sizes: sizes(['#FFFFFF', '#202020']) }, bare)
+    ];
+    const apps = (n) => Array.from({ length: n }, (_, i) => ({ ours: i === 3, other: i !== 3, hover: 'transparent' }));
+    const bars = [
+      { desk: 'linear-gradient(135deg, #DCE6F5, #F2E7F0)', bar: 'rgba(243,243,243,0.86)', line: 'rgba(0,0,0,0.06)', ph: 'rgba(0,0,0,0.16)', ind: '#5A5470', apps: apps(6).map((a, i) => Object.assign(a, { hover: i === 3 ? 'rgba(0,0,0,0.05)' : 'transparent' })), tip: true, menu: false },
+      { desk: 'linear-gradient(135deg, #1B2340, #2A1D35)', bar: 'rgba(32,32,32,0.92)', line: 'rgba(255,255,255,0.06)', ph: 'rgba(255,255,255,0.22)', ind: '#B9B0CC', apps: apps(6).map((a, i) => Object.assign(a, { hover: i === 3 ? 'rgba(255,255,255,0.08)' : 'transparent' })), tip: false, menu: true }
+    ];
+    return { variants, bars };
+  }
+}
+</script>
+</body>
+</html>

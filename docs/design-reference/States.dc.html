@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>Research Gantt 状態一覧</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+JP:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 1440px; height: 700px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); font-family: Inter, 'Noto Sans JP', system-ui, sans-serif; font-size: 13px">
+  <sc-for list="{{modes}}" as="m" hint-placeholder-count="2">
+    <div style="position: relative; overflow: hidden; background: {{m.T.bg}}; color: {{m.T.text}}; padding: 32px; box-sizing: border-box">
+      <div aria-hidden="true" style="position: absolute; left: -100px; top: -140px; width: 420px; height: 420px; border-radius: 50%; background: #F8B2B2; filter: blur(80px); opacity: {{m.T.blob}}"></div>
+      <div aria-hidden="true" style="position: absolute; right: -120px; bottom: -160px; width: 460px; height: 420px; border-radius: 50%; background: #403D88; filter: blur(90px); opacity: {{m.T.blob}}"></div>
+      <div aria-hidden="true" style="position: absolute; right: 140px; top: 120px; width: 300px; height: 300px; border-radius: 50%; background: #8B639B; filter: blur(80px); opacity: {{m.T.blob}}"></div>
+      <div style="position: relative; height: 100%; box-sizing: border-box; border-radius: 22px; padding: 22px 26px; display: flex; flex-direction: column; gap: 4px; {{m.glass}}">
+        <h2 style="margin: 0 0 10px; font-size: 18px; font-weight: 700">{{m.title}}</h2>
+        <sc-for list="{{m.items}}" as="s" hint-placeholder-count="10">
+          <div style="position: relative; display: flex; align-items: center; gap: 16px; min-height: 46px; border-top: 1px solid {{m.T.grid}}; background: {{s.band}}; margin: 0 -26px; padding: 0 26px; box-shadow: {{s.rowShadow}}">
+            <span style="width: 190px; flex: none; color: {{m.T.text2}}; font-size: 12px">{{s.label}}</span>
+            <div style="position: relative; flex: 1; height: 40px">
+              <sc-if value="{{s.isBar}}" hint-placeholder-val="{{ true }}">
+                <sc-if value="{{s.pill}}" hint-placeholder-val="{{ true }}">
+                  <span style="position: absolute; left: 0; top: 9px; width: 70px; height: 22px; display: flex; align-items: center; gap: 5px; padding: 0 8px; border-radius: 11px; box-sizing: border-box; font-size: 11px; font-weight: 600; background: {{s.st.bg}}; color: {{s.st.fg}}; border: 1px solid {{s.st.bd}}"><span style="width: 6px; height: 6px; border-radius: 50%; background: {{s.st.fg}}"></span>{{s.st.label}}</span>
+                </sc-if>
+                <div style="position: absolute; left: 92px; top: 9px; width: 170px; height: 22px; box-sizing: border-box; border-radius: 11px; background: {{s.fill}}; border: 1px solid {{s.border}}; outline: {{s.outline}}; outline-offset: 2px; transform: {{s.transform}}; box-shadow: {{s.shadow}}">
+                  <sc-if value="{{s.handles}}" hint-placeholder-val="{{ false }}">
+                    <span style="position: absolute; left: 3px; top: 5px; width: 3px; height: 10px; border-radius: 2px; background: {{m.T.handle}}"></span>
+                    <span style="position: absolute; right: 3px; top: 5px; width: 3px; height: 10px; border-radius: 2px; background: {{m.T.handle}}"></span>
+                  </sc-if>
+                </div>
+                <sc-if value="{{s.dragTip}}" hint-placeholder-val="{{ false }}"><span style="position: absolute; left: 92px; top: -12px; font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: 8px; white-space: nowrap; {{m.glassStrong}}">11/03 → 11/20・18日</span></sc-if>
+                <div style="position: absolute; left: 274px; top: 11px; display: flex; gap: 6px; align-items: center; white-space: nowrap; font-size: 12px; color: {{s.labelColor}}">
+                  <sc-if value="{{s.done}}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 16 16" role="img" aria-label="完了"><circle cx="8" cy="8" r="8" fill="#23955F"></circle><path d="M4.6 8.3 7 10.6l4.4-4.9" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></sc-if>
+                  <span>{{s.text}}</span>
+                  <sc-if value="{{s.hold}}" hint-placeholder-val="{{ false }}"><span style="font-size: 10px; font-weight: 700; padding: 1px 6px; border-radius: 6px; background: {{m.T.holdChip}}; color: {{m.T.text2}}">保留</span></sc-if>
+                </div>
+              </sc-if>
+              <sc-if value="{{s.isMs}}" hint-placeholder-val="{{ false }}">
+                <div style="position: absolute; left: 96px; top: 12px; width: 16px; height: 16px; box-sizing: border-box; border-radius: 3px; transform: rotate(45deg); background: linear-gradient(135deg, rgba(255,255,255,.45), rgba(255,255,255,0) 55%), {{s.solid}}; border: 1px solid {{s.border}}"></div>
+                <span style="position: absolute; left: 124px; top: 11px; font-size: 12px; font-weight: 500">影響の有無を判定</span>
+              </sc-if>
+              <sc-if value="{{s.isSum}}" hint-placeholder-val="{{ false }}">
+                <div style="position: absolute; left: 92px; top: 16px; width: 300px; height: 8px; border-radius: 4px; background: {{s.tint}}; box-shadow: inset 0 0 0 1px {{s.border}}"></div>
+              </sc-if>
+              <sc-if value="{{s.isSave}}" hint-placeholder-val="{{ false }}">
+                <div style="display: flex; gap: 18px; height: 40px; align-items: center; font-size: 12px; color: {{m.T.text2}}">
+                  <span style="display: flex; align-items: center; gap: 6px"><span style="width: 8px; height: 8px; border-radius: 50%; background: {{m.T.ok}}"></span>保存済み</span>
+                  <span style="display: flex; align-items: center; gap: 6px"><span style="width: 8px; height: 8px; border-radius: 50%; box-sizing: border-box; border: 1.5px solid {{m.T.text2}}; border-top-color: transparent"></span>保存中…</span>
+                  <span style="display: flex; align-items: center; gap: 6px; color: {{m.T.warn}}; font-weight: 600"><span style="width: 8px; height: 8px; border-radius: 50%; background: {{m.T.warn}}"></span>保存エラー（再試行）</span>
+                </div>
+              </sc-if>
+              <sc-if value="{{s.isSwatch}}" hint-placeholder-val="{{ false }}">
+                <div style="display: flex; gap: 10px; height: 40px; align-items: center">
+                  <sc-for list="{{m.swatches}}" as="w" hint-placeholder-count="4">
+                    <span style="display: flex; flex-direction: column; gap: 3px">
+                      <span style="width: 92px; height: 18px; box-sizing: border-box; border-radius: 9px; background: linear-gradient(180deg, rgba(255,255,255,.42), rgba(255,255,255,0) 60%), {{w.solid}}; border: 1px solid {{w.border}}"></span>
+                      <span style="font-size: 10px; color: {{m.T.text2}}; font-variant-numeric: tabular-nums">{{w.label}}</span>
+                    </span>
+                  </sc-for>
+                </div>
+              </sc-if>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </sc-for>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":700}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const TK = {
+      light: { bg: '#F4F1F8', text: '#1E1B3A', text2: '#5A5470', fill: 'rgba(255,255,255,0.45)', strong: 'rgba(255,255,255,0.80)', border: 'rgba(255,255,255,0.75)', hl: 'rgba(255,255,255,0.95)', shadow: 'rgba(64,61,136,0.18)', grid: 'rgba(64,61,136,0.10)', warn: '#C2410C', blob: 0.55, select: '#8B639B', rowSel: 'rgba(139,99,155,0.14)', handle: 'rgba(30,27,58,0.55)', ok: '#23955F', hold: 'rgba(118,116,132,0.16)', holdBar: '#B7B4C3', holdChip: 'rgba(118,116,132,0.18)', doneA: '2B' },
+      dark: { bg: '#12111F', text: '#F3EEF8', text2: '#B9B0CC', fill: 'rgba(28,26,50,0.45)', strong: 'rgba(30,28,54,0.85)', border: 'rgba(255,255,255,0.14)', hl: 'rgba(255,255,255,0.22)', shadow: 'rgba(0,0,0,0.45)', grid: 'rgba(255,255,255,0.08)', warn: '#FF8A5C', blob: 0.35, select: '#C9A3DB', rowSel: 'rgba(201,163,219,0.14)', handle: 'rgba(30,27,58,0.7)', ok: '#5BD39A', hold: 'rgba(170,168,185,0.11)', holdBar: '#5F5C72', holdChip: 'rgba(255,255,255,0.10)', doneA: '2E' }
+    };
+    const PAL = {
+      light: [['c1', '#F8B2B2', '#AF719D'], ['c2', '#AF719D', '#AF719D'], ['c3', '#8B639B', '#8B639B'], ['c4', '#403D88', '#403D88']],
+      dark: [['c1', '#F8B2B2', '#F8B2B2'], ['c2', '#AF719D', '#C48AB2'], ['c3', '#8B639B', '#A47BB5'], ['c4 → #8A86D6', '#8A86D6', '#8A86D6']]
+    };
+    const modes = ['light', 'dark'].map((md) => {
+      const T = TK[md]; const dk = md === 'dark';
+      const c4 = dk ? '#8A86D6' : '#403D88';
+      const g = 'linear-gradient(180deg, rgba(255,255,255,.42), rgba(255,255,255,0) 60%)';
+      const ST = {
+        todo: { label: '未着手', fg: T.text2, bg: 'transparent', bd: dk ? 'rgba(255,255,255,0.28)' : 'rgba(90,84,112,0.45)' },
+        doing: { label: '進行中', fg: dk ? '#E2C6F0' : '#5E3F73', bg: dk ? 'rgba(201,163,219,0.18)' : 'rgba(139,99,155,0.16)', bd: 'transparent' },
+        hold: { label: '保留', fg: T.text2, bg: T.holdChip, bd: 'transparent' },
+        done: { label: '完了', fg: dk ? '#7BE3B0' : '#1B7048', bg: dk ? 'rgba(91,211,154,0.16)' : 'rgba(35,149,95,0.15)', bd: 'transparent' }
+      };
+      const base = { isBar: true, isMs: false, isSum: false, isSave: false, isSwatch: false, pill: true, st: ST.doing, band: 'transparent', rowShadow: 'none', fill: `${g}, ${c4}`, border: c4, solid: c4, outline: 'none', transform: 'none', shadow: 'inset 0 1px 0 rgba(255,255,255,.5)', handles: false, labelColor: T.text, text: 'Kory 再現 CST モデル構築', done: false, hold: false, dragTip: false };
+      const only = (k) => ({ isBar: false, isMs: k === 'ms', isSum: k === 'sum', isSave: k === 'save', isSwatch: k === 'sw', band: 'transparent', rowShadow: 'none', solid: c4, border: c4, tint: c4 + '40' });
+      return {
+        T, title: dk ? 'Dark' : 'Light',
+        glass: `background: ${T.fill}; backdrop-filter: blur(24px) saturate(180%); -webkit-backdrop-filter: blur(24px) saturate(180%); border: 1px solid ${T.border}; box-shadow: inset 0 1px 0 ${T.hl}, 0 8px 32px ${T.shadow};`,
+        glassStrong: `background: ${T.strong}; backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); border: 1px solid ${T.border}; color: ${T.text};`,
+        swatches: PAL[md].map(([l, s, b]) => ({ label: l, solid: s, border: b })),
+        items: [
+          Object.assign({}, only('sw'), { label: 'テーマ色（c1–c4）' }),
+          Object.assign({}, base, { label: '未着手（半透明）', st: ST.todo, fill: `${g}, ${c4}${dk ? '59' : '66'}`, text: '理想（軸対称）PPM モデル' }),
+          Object.assign({}, base, { label: '進行中（不透明）' }),
+          Object.assign({}, base, { label: '保留（行ごと薄いグレー）', st: ST.hold, band: T.hold, fill: `${g}, ${T.holdBar}`, border: T.holdBar, labelColor: T.text2, text: 'テストビーム条件決定', hold: true }),
+          Object.assign({}, base, { label: '完了（行をテーマ色で薄く）', st: ST.done, band: c4 + T.doneA, text: 'PPM 先行研究サーベイ', done: true }),
+          Object.assign({}, base, { label: '選択中', band: T.rowSel, rowShadow: `inset 3px 0 0 ${T.select}`, outline: `2px solid ${T.select}` }),
+          Object.assign({}, base, { label: 'ホバー（端でリサイズ）', handles: true }),
+          Object.assign({}, base, { label: 'ドラッグ中（日付を表示）', pill: false, transform: 'translateY(-1px)', shadow: `0 10px 24px ${T.shadow}`, dragTip: true, text: '' }),
+          Object.assign({}, only('ms'), { label: 'マイルストーン' }),
+          Object.assign({}, only('sum'), { label: 'テーマのサマリー（期間のみ）' }),
+          Object.assign({}, only('save'), { label: '保存状態（ツールバー右端）' })
+        ]
+      };
+    });
+    return { modes };
+  }
+}
+</script>
+</body>
+</html>

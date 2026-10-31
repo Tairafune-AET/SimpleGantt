@@ -1,0 +1,31 @@
+/* 押されている面は .seg-thumb（glass.css）を下に敷いて滑らせる。ボタン自身は文字の色と太さだけ変える */
+.group {
+  position: relative;
+  display: flex;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 12px;
+  background: var(--seg);
+  border: 1px solid var(--glass-border);
+  --seg-pad: 3px;
+  --seg-radius: 9px;
+}
+
+.item {
+  position: relative;
+  z-index: 1;
+  height: 30px;
+  min-width: 48px;
+  padding: 0 10px;
+  border: none;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--text2);
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.item[aria-pressed='true'] {
+  color: var(--text);
+  font-weight: 700;
+}

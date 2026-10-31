@@ -1,0 +1,277 @@
+/*
+ * Liquid Glass の面と共通部品（SPEC 9 章）。
+ * backdrop-filter を持つ面は ツールバー・左右ペイン・最前面の 1 枚 の 4 枚以内に抑える（SPEC 12 章）。
+ */
+
+.glass {
+  position: relative;
+  background: var(--glass-fill);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid var(--glass-border);
+  box-shadow:
+    inset 0 1px 0 var(--glass-highlight),
+    0 8px 32px var(--shadow);
+  transition:
+    background-color 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+/* シート・メニュー・一括バー・トースト */
+.glass-strong {
+  background: var(--glass-strong);
+  backdrop-filter: blur(32px) saturate(180%);
+  -webkit-backdrop-filter: blur(32px) saturate(180%);
+  border: 1px solid var(--glass-border);
+  box-shadow:
+    inset 0 1px 0 var(--glass-highlight),
+    0 20px 50px var(--shadow);
+}
+
+/* 上から --glass-gloss → 透明。終点は --gloss-stop（ツールバー 45%、ペイン 30%） */
+.glass-gloss {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(180deg, var(--glass-gloss) 0%, transparent var(--gloss-stop, 30%));
+}
+
+/* ── ボタン ─────────────────────────────── */
+
+.btn {
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 12px;
+  border: 1px solid var(--glass-border);
+  background: var(--btn-bg);
+  color: var(--text);
+  box-shadow: inset 0 1px 0 var(--glass-highlight);
+  font-weight: 500;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  white-space: nowrap;
+  transition:
+    background-color 0.16s ease,
+    filter 0.16s ease,
+    transform 0.12s ease;
+}
+
+.btn:hover {
+  filter: brightness(1.07);
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn-accent {
+  border-color: transparent;
+  background: var(--accent);
+  color: var(--accent-text);
+  box-shadow: none;
+  font-weight: 600;
+}
+
+.btn-square {
+  width: 36px;
+  padding: 0;
+}
+
+/* 枠も面もないアイコンボタン。ホバーで淡い面 */
+.icon-btn {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  transition: background-color 0.16s ease;
+}
+
+.icon-btn:hover {
+  background: var(--in-bg);
+}
+
+/* ── 入力欄（普段は枠なし、ホバーで淡い面、フォーカスで枠とリング） ── */
+
+.in {
+  border: 1px solid transparent;
+  border-radius: 7px;
+  background: transparent;
+  color: inherit;
+  transition:
+    background-color 0.16s ease,
+    border-color 0.16s ease,
+    box-shadow 0.16s ease;
+}
+
+.in:hover {
+  background: var(--in-bg);
+}
+
+.in:focus {
+  outline: none;
+  background: var(--in-bg-focus);
+  border-color: var(--select);
+  box-shadow: 0 0 0 3px var(--select-ring);
+}
+
+/* ── チェックボックス（16 × 16・角丸 5・枠 1.5px） ── */
+
+.chk {
+  appearance: none;
+  -webkit-appearance: none;
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  border-radius: 5px;
+  border: 1.5px solid var(--chk-border);
+  background: var(--in-bg);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition:
+    background-color 0.18s ease,
+    border-color 0.18s ease,
+    box-shadow 0.18s ease;
+}
+
+.chk:hover {
+  border-color: var(--select);
+}
+
+.chk::after {
+  content: '';
+  width: 4px;
+  height: 8px;
+  border: solid var(--chk-mark);
+  border-width: 0 2px 2px 0;
+  transform: translateY(-1px) rotate(45deg) scale(0);
+  transition: transform 0.18s var(--ease);
+}
+
+.chk:checked,
+.chk:indeterminate {
+  background: var(--select);
+  border-color: var(--select);
+}
+
+.chk:checked::after {
+  transform: translateY(-1px) rotate(45deg) scale(1);
+}
+
+.chk:indeterminate::after {
+  width: 8px;
+  height: 0;
+  border-width: 0 0 2px 0;
+  transform: none;
+}
+
+/* ── 細身のスクロールバー（幅 10px） ── */
+
+.scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--thumb) transparent;
+}
+
+.scroll::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+.scroll::-webkit-scrollbar-track,
+.scroll::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+.scroll::-webkit-scrollbar-thumb {
+  background: var(--thumb);
+  border-radius: 6px;
+  border: 3px solid transparent;
+  background-clip: padding-box;
+}
+
+/* セグメント切替のつまみ（src/hooks/useSegmentThumb.ts）。押されているボタンの下に敷いて滑らせる。
+   入れ物は position: relative で、余白と角丸を --seg-pad / --seg-radius で渡す。ボタンは z-index: 1 */
+.seg-thumb {
+  position: absolute;
+  top: var(--seg-pad);
+  bottom: var(--seg-pad);
+  left: 0;
+  border-radius: var(--seg-radius);
+  background: var(--seg-on);
+  box-shadow: 0 1px 4px var(--shadow);
+  pointer-events: none;
+}
+
+.seg-thumb-moving {
+  transition:
+    transform 0.26s var(--ease),
+    width 0.26s var(--ease);
+}
+
+/* ── 透明度を下げる設定・ハイコントラスト（SPEC 12 章） ── */
+
+@media (prefers-reduced-transparency: reduce) {
+  .glass,
+  .glass-strong {
+    background: var(--glass-solid);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .glass,
+  .glass-strong {
+    background: Canvas;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    border-color: CanvasText;
+    box-shadow: none;
+  }
+
+  .glass-gloss {
+    display: none;
+  }
+
+  .seg-thumb {
+    forced-color-adjust: none;
+    background: Highlight;
+    box-shadow: none;
+  }
+
+  .seg-thumb ~ [aria-pressed='true'] {
+    forced-color-adjust: none;
+    color: HighlightText;
+  }
+
+  .btn,
+  .chk {
+    box-shadow: none;
+    border-color: ButtonText;
+  }
+
+  .chk:checked,
+  .chk:indeterminate {
+    background: Highlight;
+    border-color: Highlight;
+  }
+}
+
+/* 使えない間のボタン（SPEC A3: テーマ 0 件の「＋ タスク」など。不透明度 0.45） */
+.btn:disabled,
+.icon-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  filter: none;
+  transform: none;
+}

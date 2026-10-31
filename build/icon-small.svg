@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16" shape-rendering="crispEdges">
+  <!-- 小サイズ用（SPEC A6）。16 / 20 px で使う。光沢なし、線は角なしでピクセル格子に合わせる -->
+  <defs>
+    <linearGradient id="plate" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#ECE6F4"/>
+    </linearGradient>
+  </defs>
+  <rect x="0.5" y="0.5" width="15" height="15" rx="3.5" fill="url(#plate)" stroke="rgba(64,61,136,0.22)" stroke-width="1" shape-rendering="geometricPrecision"/>
+  <rect x="2" y="3" width="9" height="3" fill="#F8B2B2"/>
+  <rect x="5" y="7" width="9" height="3" fill="#AF719D"/>
+  <rect x="3" y="11" width="6" height="3" fill="#403D88"/>
+</svg>

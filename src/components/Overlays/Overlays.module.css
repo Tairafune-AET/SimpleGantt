@@ -1,0 +1,376 @@
+/* 最前面の重ね表示（SPEC 4 章・7 章）: ステータスメニュー・詳細シート・一括バー・Undo トースト */
+
+/* ── ステータスメニュー（幅 168） ── */
+
+.menuBackdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  border: none;
+  background: transparent;
+  cursor: default;
+}
+
+.menu {
+  position: fixed;
+  z-index: 31;
+  width: 168px;
+  padding: 6px;
+  border-radius: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.menuNote {
+  padding: 4px 8px 6px;
+  font-size: 11px;
+  color: var(--text2);
+}
+
+.menuItem {
+  height: 32px;
+  padding: 0 10px;
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+}
+
+.menuItem[aria-checked='true'] {
+  background: var(--seg);
+}
+
+.menuItem:focus-visible {
+  outline-offset: -2px;
+}
+
+.menuLabel {
+  flex: 1;
+  text-align: left;
+}
+
+/* ステータスの色のドット。色は StatusPill と同じトークン */
+.statusDot {
+  width: 8px;
+  height: 8px;
+  flex: none;
+  border-radius: 50%;
+}
+
+.dot-todo {
+  background: var(--st-todo-fg);
+}
+
+.dot-doing {
+  background: var(--st-doing-fg);
+}
+
+.dot-hold {
+  background: var(--st-hold-fg);
+}
+
+.dot-done {
+  background: var(--st-done-fg);
+}
+
+/* ── 詳細シート（幅 360、右 24・上 84・下 24、角丸 22、内側 20） ── */
+
+.sheet {
+  position: fixed;
+  z-index: 12;
+  right: 24px;
+  top: 84px;
+  bottom: 24px;
+  width: 360px;
+  max-width: calc(100% - 48px);
+  border-radius: 22px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  overflow: auto;
+}
+
+.sheetHead {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sheetDot {
+  width: 8px;
+  height: 8px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--theme-fill);
+}
+
+.sheetTheme {
+  flex: 1;
+  min-width: 0;
+  font-size: 11px;
+  color: var(--text2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.close {
+  width: 30px;
+  height: 30px;
+  flex: none;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.fieldLabel {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--text2);
+}
+
+.sheetInput {
+  height: 36px;
+  padding: 0 10px;
+  background: var(--in-bg);
+}
+
+.sheetName {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.dateGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+/* 日数（開始・終了から求めた値を出すだけ。日付ボタンと同じ高さ 36） */
+.days {
+  height: 36px;
+  padding: 0 10px;
+  display: flex;
+  align-items: center;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  color: var(--text2);
+}
+
+.segments {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2px;
+  padding: 3px;
+  border-radius: 12px;
+  background: var(--seg);
+  border: 1px solid var(--glass-border);
+}
+
+.segment {
+  height: 30px;
+  border: none;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--text2);
+  font-size: 12px;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.segment[aria-pressed='true'] {
+  background: var(--seg-on);
+  color: var(--text);
+  font-weight: 700;
+  box-shadow: 0 1px 4px var(--shadow);
+}
+
+.notesField {
+  flex: 1;
+  gap: 8px;
+}
+
+.notes {
+  flex: 1;
+  min-height: 96px;
+  resize: none;
+  padding: 10px 12px;
+  background: var(--in-bg);
+  line-height: 1.6;
+}
+
+.notes::placeholder,
+.sheetInput::placeholder {
+  color: var(--text2);
+}
+
+.dangerButton {
+  height: 36px;
+  border-radius: 12px;
+  border: 1px solid var(--warn);
+  background: transparent;
+  color: var(--warn);
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    background-color 0.16s ease,
+    transform 0.12s ease;
+}
+
+.dangerButton:hover {
+  background: color-mix(in srgb, var(--warn) 10%, transparent);
+}
+
+.dangerButton:active {
+  transform: scale(0.97);
+}
+
+/* ── 一括バー（画面下中央、下から 26px） ── */
+
+.bulk {
+  position: fixed;
+  z-index: 20;
+  left: 50%;
+  bottom: 26px;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 8px 8px 16px;
+  border-radius: 16px;
+  white-space: nowrap;
+}
+
+.bulkCount {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.divider {
+  width: 1px;
+  height: 22px;
+  background: var(--grid2);
+}
+
+.bulkStatus {
+  height: 30px;
+  padding: 0 10px;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  color: var(--pill-fg);
+  background: var(--pill-bg);
+  border: 1px solid var(--pill-border, transparent);
+  transition:
+    filter 0.16s ease,
+    transform 0.12s ease;
+}
+
+.bulkStatus:hover {
+  filter: brightness(1.07);
+}
+
+.bulkStatus:active {
+  transform: scale(0.97);
+}
+
+.bulkStatus::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--pill-fg);
+}
+
+.pill-todo {
+  --pill-fg: var(--st-todo-fg);
+  --pill-bg: var(--st-todo-bg);
+  --pill-border: var(--st-todo-border);
+}
+
+.pill-doing {
+  --pill-fg: var(--st-doing-fg);
+  --pill-bg: var(--st-doing-bg);
+}
+
+.pill-hold {
+  --pill-fg: var(--st-hold-fg);
+  --pill-bg: var(--st-hold-bg);
+}
+
+.pill-done {
+  --pill-fg: var(--st-done-fg);
+  --pill-bg: var(--st-done-bg);
+}
+
+.bulkDelete {
+  height: 30px;
+  padding: 0 12px;
+  border-radius: 10px;
+  font-size: 12px;
+}
+
+.iconClose {
+  width: 30px;
+  height: 30px;
+}
+
+/* ── Undo トースト（左 24・下 26） ── */
+
+.toast {
+  position: fixed;
+  z-index: 21;
+  left: 24px;
+  bottom: 26px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 8px 8px 16px;
+  border-radius: 14px;
+  max-width: calc(100% - 48px);
+}
+
+.toastText {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.toastIcon {
+  flex: none;
+}
+
+.toastIconCircle {
+  fill: var(--done-mark);
+}
+
+.toastIconCheck {
+  stroke: var(--done-mark-fg);
+}
+
+/* お知らせだけのトースト（ボタンなし）は、ボタン付きと同じ高さで左右の余白を揃える */
+.toast:not(:has(button)) {
+  padding: 13px 16px;
+}
+
+.toastButton {
+  height: 30px;
+  padding: 0 12px;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 700;
+}

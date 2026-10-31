@@ -1,0 +1,79 @@
+.toolbar {
+  min-height: 56px;
+  border-radius: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-right: 8px;
+}
+
+.brandText {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.subtitle {
+  font-size: 11px;
+  color: var(--text2);
+}
+
+.logo1 {
+  fill: var(--pal-1);
+}
+
+.logo2 {
+  fill: var(--pal-2);
+}
+
+.logo3 {
+  fill: var(--pal-4);
+}
+
+.divider {
+  width: 1px;
+  height: 28px;
+  background: var(--grid2);
+}
+
+.spacer {
+  flex: 1 1 40px;
+}
+
+/* 「エクスポート」（SPEC A5）: 二次ボタン、左に画像アイコン 18px（デザイン案の余白 12・間隔 7・太さ 600） */
+.exportButton {
+  padding: 0 12px;
+  gap: 7px;
+  font-weight: 600;
+}
+
+/* 書き出し中は押せないが、動いていることが分かるよう薄くしない */
+.exportButton[aria-busy='true'] {
+  opacity: 1;
+  cursor: progress;
+}
+
+.spinner {
+  width: 16px;
+  height: 16px;
+  margin: 1px;
+  flex: none;
+  border-radius: 50%;
+  border: 2px solid var(--grid2);
+  border-top-color: currentColor;
+  animation: export-spin 0.8s linear infinite;
+}
+
+@keyframes export-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

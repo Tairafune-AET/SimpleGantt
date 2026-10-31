@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>エクスポート</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+JP:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}.ex-root *{box-sizing:border-box}</style>
+</helmet>
+<div class="ex-root" style="position: relative; width: 1440px; height: 980px; overflow: hidden; background: #F4F1F8; color: #1E1B3A; font-family: Inter, 'Noto Sans JP', 'Segoe UI Variable Text', 'Yu Gothic UI', sans-serif; font-size: 13px">
+  <div aria-hidden="true" style="position: absolute; left: -120px; top: -160px; width: 620px; height: 620px; border-radius: 50%; background: #F8B2B2; filter: blur(90px); opacity: .55"></div>
+  <div aria-hidden="true" style="position: absolute; right: -140px; top: 120px; width: 560px; height: 560px; border-radius: 50%; background: #8B639B; filter: blur(90px); opacity: .45"></div>
+
+  <div style="position: relative; padding: 32px 48px; display: flex; flex-direction: column; gap: 22px">
+    <div style="display: flex; flex-direction: column; gap: 10px">
+      <span style="font-size: 16px; font-weight: 700">① ツールバーに「エクスポート」ボタンを追加</span>
+      <header style="position: relative; height: 56px; border-radius: 20px; display: flex; align-items: center; gap: 10px; padding: 0 12px; {{glass}}">
+        <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect x="3" y="6" width="14" height="4" rx="2" fill="#F8B2B2"></rect><rect x="8" y="12" width="15" height="4" rx="2" fill="#AF719D"></rect><rect x="5" y="18" width="10" height="4" rx="2" fill="#403D88"></rect></svg>
+        <div style="display: flex; flex-direction: column; line-height: 1.2; padding-right: 8px"><span style="font-weight: 700; font-size: 14px">Workspace1</span><span style="font-size: 11px; color: #5A5470">Research Gantt</span></div>
+        <div style="width: 1px; height: 28px; background: rgba(64,61,136,0.18)"></div>
+        <span style="height: 36px; padding: 0 14px; border-radius: 12px; background: #403D88; color: #FFFFFF; font-weight: 600; display: flex; align-items: center">＋ テーマ</span>
+        <span style="height: 36px; padding: 0 14px; border-radius: 12px; display: flex; align-items: center; {{btn}}">＋ タスク</span>
+        <span style="display: flex; padding: 3px; gap: 2px; border-radius: 12px; background: rgba(64,61,136,0.07); border: 1px solid rgba(255,255,255,0.75)"><span style="height: 30px; min-width: 48px; display: grid; place-items: center; color: #5A5470">日</span><span style="height: 30px; min-width: 48px; display: grid; place-items: center; border-radius: 9px; background: #FFFFFF; font-weight: 700; box-shadow: 0 1px 4px rgba(64,61,136,0.18)">週</span><span style="height: 30px; min-width: 48px; display: grid; place-items: center; color: #5A5470">月</span><span style="height: 30px; min-width: 60px; display: grid; place-items: center; color: #5A5470">四半期</span></span>
+        <span style="flex: 1"></span>
+        <span style="height: 36px; min-width: 200px; padding: 0 12px; border-radius: 12px; display: flex; align-items: center; gap: 6px; color: #5A5470; {{btn}}">
+          <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="7" cy="7" r="4.5"></circle><path d="M10.5 10.5 14 14"></path></svg>タスク・メモを検索</span>
+        <span style="position: relative; height: 36px; padding: 0 12px; border-radius: 12px; display: flex; align-items: center; gap: 7px; font-weight: 600; {{btn}}; box-shadow: 0 0 0 3px rgba(139,99,155,0.30), inset 0 1px 0 rgba(255,255,255,0.95)">
+          <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="14" height="11" rx="2.5"></rect><path d="m2.5 12 3.8-3.8a1 1 0 0 1 1.4 0L10 10.5l1.6-1.6a1 1 0 0 1 1.4 0L15.5 11.5"></path><circle cx="12" cy="6.5" r="1.2"></circle></svg>エクスポート
+          <span style="position: absolute; top: 44px; right: -6px; white-space: nowrap; padding: 6px 10px; border-radius: 9px; font-size: 12px; font-weight: 500; background: #1E1B3A; color: #FFFFFF">表示中の期間を画像（PNG）でエクスポート（Ctrl+Shift+E）</span>
+        </span>
+        <span style="width: 36px; height: 36px; border-radius: 12px; display: grid; place-items: center; {{btn}}"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14.5 11.2A6 6 0 0 1 6.8 3.5a6 6 0 1 0 7.7 7.7z"></path></svg></span>
+        <span style="display: flex; align-items: center; gap: 6px; font-size: 12px; color: #5A5470; padding: 0 6px"><span style="width: 8px; height: 8px; border-radius: 50%; background: #23955F"></span>保存済み</span>
+      </header>
+    </div>
+
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 18px">
+      <div style="display: flex; flex-direction: column; gap: 10px">
+        <span style="font-size: 16px; font-weight: 700">② Windows の「名前を付けて保存」で保存先を選ぶ</span>
+        <div style="border-radius: 14px; padding: 14px 16px; font-size: 12px; line-height: 1.7; color: #5A5470; {{glass}}">
+          OS 標準のダイアログ（エクスプローラー）をそのまま使います。<br>
+          既定のファイル名: <span style="font-family: 'Cascadia Mono', Consolas, monospace; color: #1E1B3A">Workspace1_2026-10-05_2026-12-13.png</span><br>
+          既定のフォルダ: 前回保存したフォルダ（初回は「ピクチャ」）　種類: PNG 画像 (*.png)
+        </div>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 10px">
+        <span style="font-size: 16px; font-weight: 700">③ 保存完了のトースト</span>
+        <div style="display: flex; align-items: center; gap: 12px; padding: 8px 8px 8px 16px; border-radius: 14px; width: max-content; {{glassStrong}}">
+          <svg width="16" height="16" viewBox="0 0 16 16" role="img" aria-label="完了"><circle cx="8" cy="8" r="8" fill="#23955F"></circle><path d="M4.6 8.3 7 10.6l4.4-4.9" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+          <span>画像を保存しました（PNG・2880 × 1180 px）</span>
+          <span style="height: 30px; padding: 0 12px; border-radius: 10px; background: #403D88; color: #FFFFFF; font-size: 12px; font-weight: 700; display: flex; align-items: center">フォルダを開く</span>
+        </div>
+      </div>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 10px; margin-top: 4px">
+      <span style="font-size: 16px; font-weight: 700">エクスポートされる画像のイメージ（表示中の期間 × 展開中の全行、2 倍解像度、現在のテーマ）</span>
+      <div style="width: 1344px; border-radius: 4px; padding: 26px 28px 20px; background: #F7F5FA; box-shadow: 0 10px 40px rgba(64,61,136,0.20); display: flex; flex-direction: column; gap: 16px">
+        <div style="display: flex; align-items: flex-end; gap: 14px">
+          <svg width="26" height="26" viewBox="0 0 28 28" aria-hidden="true"><rect x="3" y="6" width="14" height="4" rx="2" fill="#F8B2B2"></rect><rect x="8" y="12" width="15" height="4" rx="2" fill="#AF719D"></rect><rect x="5" y="18" width="10" height="4" rx="2" fill="#403D88"></rect></svg>
+          <span style="font-size: 20px; font-weight: 700">Workspace1</span>
+          <span style="font-size: 13px; color: #5A5470; padding-bottom: 2px">2026/10/05 – 2026/12/13　週表示</span>
+          <span style="flex: 1"></span>
+          <span style="font-size: 11px; color: #5A5470">エクスポート 2026-10-30 14:32</span>
+        </div>
+        <div style="display: flex; border-radius: 12px; overflow: hidden; background: #FFFFFF; border: 1px solid rgba(64,61,136,0.12)">
+          <div style="width: 430px; flex: none; border-right: 1px solid rgba(64,61,136,0.12)">
+            <div style="height: 44px; display: flex; align-items: flex-end; gap: 8px; padding: 0 14px 7px; font-size: 11px; font-weight: 600; color: #5A5470; border-bottom: 1px solid rgba(64,61,136,0.10)"><span style="width: 66px">ステータス</span><span style="flex: 1">テーマ / タスク</span><span style="width: 44px; text-align: right">開始</span><span style="width: 44px; text-align: right">終了</span></div>
+            <sc-for list="{{rows}}" as="r" hint-placeholder-count="8">
+              <div style="height: {{r.h}}px; display: flex; align-items: center; gap: 8px; padding: 0 14px; background: {{r.band}}; border-top: 1px solid {{r.line}}">
+                <sc-if value="{{r.isTheme}}" hint-placeholder-val="{{ false }}">
+                  <span style="width: 10px; height: 10px; border-radius: 50%; background: {{r.color}}"></span><span style="flex: 1; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{r.name}}</span><span style="font-size: 11px; color: #5A5470">{{r.meta}}</span>
+                </sc-if>
+                <sc-if value="{{r.isTask}}" hint-placeholder-val="{{ true }}">
+                  <span style="width: 66px; height: 20px; display: flex; align-items: center; gap: 4px; padding: 0 7px; border-radius: 10px; font-size: 10.5px; font-weight: 600; background: {{r.pillBg}}; color: {{r.pillFg}}; border: 1px solid {{r.pillBd}}"><span style="width: 5px; height: 5px; border-radius: 50%; background: {{r.pillFg}}"></span>{{r.status}}</span>
+                  <span style="flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: {{r.nameColor}}">{{r.name}}</span>
+                  <span style="width: 44px; text-align: right; font-variant-numeric: tabular-nums; color: #5A5470">{{r.start}}</span><span style="width: 44px; text-align: right; font-variant-numeric: tabular-nums; color: #5A5470">{{r.end}}</span>
+                </sc-if>
+              </div>
+            </sc-for>
+          </div>
+          <div style="position: relative; flex: 1; min-width: 0">
+            <div style="position: relative; height: 44px; border-bottom: 1px solid rgba(64,61,136,0.10)">
+              <sc-for list="{{months}}" as="m" hint-placeholder-count="3"><span style="position: absolute; top: 5px; left: {{m.left}}px; padding-left: 6px; font-size: 11px; font-weight: 700; border-left: 1px solid rgba(64,61,136,0.12); height: 16px">{{m.label}}</span></sc-for>
+              <sc-for list="{{weeks}}" as="w" hint-placeholder-count="10"><span style="position: absolute; top: 25px; left: {{w.left}}px; padding-left: 5px; font-size: 11px; color: #5A5470; font-variant-numeric: tabular-nums">{{w.label}}</span></sc-for>
+            </div>
+            <div style="position: relative; height: {{bodyH}}px">
+              <sc-for list="{{weekends}}" as="w" hint-placeholder-count="10"><div style="position: absolute; top: 0; bottom: 0; left: {{w.left}}px; width: {{w.width}}px; background: rgba(64,61,136,0.04)"></div></sc-for>
+              <sc-for list="{{rows}}" as="r" hint-placeholder-count="8"><div style="position: absolute; left: 0; right: 0; top: {{r.top}}px; height: {{r.h}}px; background: {{r.band}}; border-top: 1px solid {{r.line}}"></div></sc-for>
+              <sc-for list="{{weeks}}" as="w" hint-placeholder-count="10"><div style="position: absolute; top: 0; bottom: 0; left: {{w.left}}px; width: 1px; background: rgba(64,61,136,0.08)"></div></sc-for>
+              <sc-for list="{{rows}}" as="r" hint-placeholder-count="8">
+                <sc-if value="{{r.isTheme}}" hint-placeholder-val="{{ false }}"><div style="position: absolute; left: {{r.x}}px; width: {{r.w}}px; top: {{r.barTop}}px; height: 7px; border-radius: 4px; background: {{r.tint}}; box-shadow: inset 0 0 0 1px {{r.color}}"></div></sc-if>
+                <sc-if value="{{r.isBar}}" hint-placeholder-val="{{ true }}">
+                  <div style="position: absolute; left: {{r.x}}px; width: {{r.w}}px; top: {{r.barTop}}px; height: 20px; border-radius: 10px; background: {{r.fill}}; border: 1px solid {{r.border}}"></div>
+                </sc-if>
+                <sc-if value="{{r.isMs}}" hint-placeholder-val="{{ false }}">
+                  <div style="position: absolute; left: {{r.mx}}px; top: {{r.mTop}}px; width: 14px; height: 14px; border-radius: 3px; transform: rotate(45deg); background: {{r.fill}}; border: 1px solid {{r.border}}"></div>
+                </sc-if>
+                <sc-if value="{{r.isTask}}" hint-placeholder-val="{{ true }}">
+                  <div style="position: absolute; left: {{r.labelX}}px; top: {{r.labelTop}}px; display: flex; align-items: center; gap: 5px; white-space: nowrap; font-size: 11.5px; color: {{r.nameColor}}">
+                    <sc-if value="{{r.done}}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#23955F"></circle><path d="M4.6 8.3 7 10.6l4.4-4.9" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></sc-if>
+                    <span>{{r.name}}</span>
+                    <sc-if value="{{r.hold}}" hint-placeholder-val="{{ false }}"><span style="font-size: 10px; font-weight: 700; padding: 1px 6px; border-radius: 6px; background: rgba(118,116,132,0.18); color: #5A5470">保留</span></sc-if>
+                  </div>
+                </sc-if>
+              </sc-for>
+              <div style="position: absolute; top: 0; bottom: 0; left: {{todayX}}px; width: 2px; margin-left: -1px; background: rgba(175,113,157,0.55)"></div>
+              <span style="position: absolute; top: 4px; left: {{todayX}}px; transform: translateX(-50%); height: 18px; padding: 0 7px; border-radius: 9px; background: #AF719D; color: #FFFFFF; font-size: 10px; font-weight: 700; line-height: 18px; white-space: nowrap">今日 10/30</span>
+            </div>
+          </div>
+        </div>
+        <div style="display: flex; align-items: center; gap: 16px; font-size: 11px; color: #5A5470">
+          <span style="display: flex; align-items: center; gap: 6px"><span style="width: 18px; height: 9px; border-radius: 5px; background: rgba(64,61,136,0.4); border: 1px solid #403D88"></span>未着手</span>
+          <span style="display: flex; align-items: center; gap: 6px"><span style="width: 18px; height: 9px; border-radius: 5px; background: #403D88"></span>進行中</span>
+          <span style="display: flex; align-items: center; gap: 6px"><span style="width: 18px; height: 9px; border-radius: 5px; background: #B7B4C3"></span>保留</span>
+          <span style="display: flex; align-items: center; gap: 6px"><svg width="12" height="12" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#23955F"></circle><path d="M4.6 8.3 7 10.6l4.4-4.9" fill="none" stroke="#FFFFFF" stroke-width="1.8"></path></svg>完了</span>
+          <span style="flex: 1"></span><span>Research Gantt</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":980}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const dn = (s) => Date.UTC(+s.slice(0, 4), +s.slice(5, 7) - 1, +s.slice(8, 10)) / 86400000;
+    const md = (s) => (+s.slice(5, 7)) + '/' + (+s.slice(8, 10));
+    const R0 = dn('2026-10-05'), R1 = dn('2026-12-13'), P = 12.6;
+    const glass = 'background: rgba(255,255,255,0.45); backdrop-filter: blur(24px) saturate(180%); -webkit-backdrop-filter: blur(24px) saturate(180%); border: 1px solid rgba(255,255,255,0.75); box-shadow: inset 0 1px 0 rgba(255,255,255,0.95), 0 8px 32px rgba(64,61,136,0.18);';
+    const glassStrong = 'background: rgba(255,255,255,0.80); backdrop-filter: blur(32px); -webkit-backdrop-filter: blur(32px); border: 1px solid rgba(255,255,255,0.75); box-shadow: inset 0 1px 0 rgba(255,255,255,0.95), 0 20px 50px rgba(64,61,136,0.22);';
+    const btn = 'background: rgba(255,255,255,0.55); border: 1px solid rgba(255,255,255,0.75); box-shadow: inset 0 1px 0 rgba(255,255,255,0.95)';
+    const ST = {
+      todo: ['未着手', '#5A5470', 'transparent', 'rgba(90,84,112,0.45)'], doing: ['進行中', '#5E3F73', 'rgba(139,99,155,0.16)', 'transparent'],
+      hold: ['保留', '#5A5470', 'rgba(118,116,132,0.18)', 'transparent'], done: ['完了', '#1B7048', 'rgba(35,149,95,0.15)', 'transparent']
+    };
+    const C = '#403D88', g = 'linear-gradient(180deg, rgba(255,255,255,.42), rgba(255,255,255,0) 60%)';
+    const tasks = [
+      ['Kory 再現 geometry nominal 案', 'task', '2026-10-02', '2026-10-16', 'done'],
+      ['Kory 再現 CST モデル構築・磁場確認', 'task', '2026-10-19', '2026-11-13', 'doing'],
+      ['理想（軸対称）PPM モデル', 'task', '2026-11-02', '2026-11-20', 'todo'],
+      ['テストビーム条件決定', 'task', '2026-11-09', '2026-11-20', 'hold'],
+      ['磁場差分評価（ε = B⊥/B_pk）', 'task', '2026-11-23', '2026-12-04', 'todo'],
+      ['透過率・中心軌道偏差の評価', 'task', '2026-12-07', '2026-12-23', 'todo'],
+      ['影響の有無を判定', 'milestone', '2026-12-24', '2026-12-24', 'todo']
+    ];
+    const clip = (x0, x1) => { const a = Math.max(R0, x0), b = Math.min(R1, x1); return [(a - R0) * P, Math.max(0, (b - a + 1) * P)]; };
+    const rows = []; let y = 0;
+    const [tx, tw] = clip(dn('2026-09-13'), dn('2026-12-24'));
+    rows.push({ isTheme: true, isTask: false, isBar: false, isMs: false, name: '研究テーマ1：3次元磁界分布が TWT 特性に及ぼす影響', meta: '8 件', color: C, h: 36, top: y, band: 'transparent', line: 'rgba(64,61,136,0.16)', x: tx, w: tw, barTop: y + 15, tint: 'rgba(64,61,136,0.25)' });
+    y += 36;
+    tasks.forEach(([name, kind, s, e, st]) => {
+      const [x, w] = clip(dn(s), dn(e));
+      const visible = dn(e) >= R0 && dn(s) <= R1;
+      const fill = st === 'hold' ? `${g}, #B7B4C3` : st === 'todo' ? `${g}, ${C}66` : `${g}, ${C}`;
+      const [label, fg, bg, bd] = ST[st];
+      rows.push({ isTheme: false, isTask: true, isBar: kind === 'task' && visible, isMs: kind === 'milestone' && visible, name, status: label, pillFg: fg, pillBg: bg, pillBd: bd,
+        nameColor: st === 'hold' ? '#5A5470' : '#1E1B3A', start: md(s), end: kind === 'milestone' ? '—' : md(e),
+        band: st === 'hold' ? 'rgba(118,116,132,0.14)' : st === 'done' ? 'rgba(64,61,136,0.10)' : 'transparent', line: 'rgba(64,61,136,0.08)',
+        h: 32, top: y, x, w, barTop: y + 6, fill, border: st === 'hold' ? '#B7B4C3' : C, mx: x + P / 2 - 7, mTop: y + 9,
+        labelX: visible ? (kind === 'milestone' ? x + P / 2 + 12 : x + w + 8) : 4, labelTop: y + 8, done: st === 'done', hold: st === 'hold' });
+      y += 32;
+    });
+    const months = [], weeks = [], weekends = [];
+    for (let n = R0; n <= R1; n++) {
+      const d = new Date(n * 86400000), w = d.getUTCDay();
+      if (n === R0 || d.getUTCDate() === 1) months.push({ left: (n - R0) * P, label: `2026年${d.getUTCMonth() + 1}月` });
+      if (w === 1) weeks.push({ left: (n - R0) * P, label: `${d.getUTCMonth() + 1}/${d.getUTCDate()}` });
+      if (w === 6) weekends.push({ left: (n - R0) * P, width: 2 * P });
+    }
+    return { glass, glassStrong, btn, rows, months, weeks, weekends, bodyH: y, todayX: (dn('2026-10-30') - R0 + 0.5) * P };
+  }
+}
+</script>
+</body>
+</html>

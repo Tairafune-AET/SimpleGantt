@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>インストーラー</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+JP:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}.in-root *{box-sizing:border-box}</style>
+</helmet>
+<div class="in-root" style="width: 1440px; height: 900px; padding: 32px 48px; display: flex; flex-direction: column; gap: 18px; background: linear-gradient(135deg, #DCE6F5, #F2E7F0); color: #1E1B3A; font-family: Inter, 'Noto Sans JP', 'Segoe UI Variable Text', 'Yu Gothic UI', sans-serif; font-size: 13px">
+  <span style="font-size: 16px; font-weight: 700">インストーラー（ユーザー単位・管理者権限不要・オフライン）</span>
+  <div style="display: grid; grid-template-columns: repeat(2, 640px); gap: 28px 36px">
+    <sc-for list="{{steps}}" as="s" hint-placeholder-count="4">
+      <div style="display: flex; flex-direction: column; gap: 8px">
+        <span style="font-size: 13px; font-weight: 700; color: #5A5470">{{s.cap}}</span>
+        <div style="height: 360px; border-radius: 10px; overflow: hidden; background: #F9F9FB; border: 1px solid rgba(0,0,0,0.12); box-shadow: 0 16px 40px rgba(30,27,58,0.22); display: flex; flex-direction: column">
+          <div style="height: 34px; flex: none; display: flex; align-items: center; gap: 8px; padding: 0 0 0 12px; font-size: 12px; background: #F3F3F5">
+            <svg width="16" height="16" viewBox="0 0 64 64" aria-hidden="true"><rect x="1" y="1" width="62" height="62" rx="14" fill="#FFFFFF" stroke="rgba(64,61,136,0.22)"></rect><rect x="10" y="15" width="32" height="10" rx="5" fill="#F8B2B2"></rect><rect x="22" y="27" width="32" height="10" rx="5" fill="#AF719D"></rect><rect x="14" y="39" width="22" height="10" rx="5" fill="#403D88"></rect></svg>
+            <span style="flex: 1">{{s.winTitle}}</span>
+            <span style="width: 46px; height: 34px; display: grid; place-items: center; color: #5A5470">✕</span>
+          </div>
+          <div style="flex: 1; display: flex; min-height: 0">
+            <sc-if value="{{s.banner}}" hint-placeholder-val="{{ true }}">
+              <div style="position: relative; width: 200px; flex: none; overflow: hidden; background: linear-gradient(160deg, #F8B2B2 0%, #AF719D 45%, #403D88 100%); display: grid; place-items: center">
+                <svg width="96" height="96" viewBox="0 0 64 64" aria-hidden="true"><rect x="1" y="1" width="62" height="62" rx="14" fill="rgba(255,255,255,0.88)" stroke="rgba(255,255,255,0.9)"></rect><rect x="10" y="15" width="32" height="10" rx="5" fill="#F8B2B2"></rect><rect x="22" y="27" width="32" height="10" rx="5" fill="#AF719D"></rect><rect x="14" y="39" width="22" height="10" rx="5" fill="#403D88"></rect></svg>
+              </div>
+            </sc-if>
+            <div style="flex: 1; min-width: 0; padding: 24px 26px; display: flex; flex-direction: column; gap: 12px">
+              <span style="font-size: 18px; font-weight: 700">{{s.head}}</span>
+              <span style="font-size: 12.5px; color: #5A5470; line-height: 1.7">{{s.body}}</span>
+              <sc-for list="{{s.fields}}" as="f" hint-placeholder-count="2">
+                <div style="display: flex; flex-direction: column; gap: 5px">
+                  <span style="font-size: 12px; font-weight: 600">{{f.label}}</span>
+                  <div style="display: flex; gap: 6px"><span style="flex: 1; height: 30px; padding: 0 10px; border-radius: 5px; border: 1px solid rgba(0,0,0,0.16); border-bottom: 1px solid rgba(0,0,0,0.4); background: #FFFFFF; display: flex; align-items: center; font-size: 12px; white-space: nowrap; overflow: hidden">{{f.value}}</span>
+                    <sc-if value="{{f.browse}}" hint-placeholder-val="{{ true }}"><span style="height: 30px; padding: 0 12px; border-radius: 5px; border: 1px solid rgba(0,0,0,0.14); background: #FFFFFF; display: flex; align-items: center; font-size: 12px">参照…</span></sc-if></div>
+                </div>
+              </sc-for>
+              <sc-for list="{{s.checks}}" as="c" hint-placeholder-count="2">
+                <div style="display: flex; align-items: center; gap: 8px; font-size: 12.5px">
+                  <span style="width: 18px; height: 18px; border-radius: 4px; display: grid; place-items: center; background: {{c.bg}}; border: 1px solid {{c.bd}}">
+                    <sc-if value="{{c.on}}" hint-placeholder-val="{{ true }}"><svg width="11" height="11" viewBox="0 0 12 12" aria-hidden="true" fill="none" stroke="#FFFFFF" stroke-width="2"><path d="M2.5 6.2 5 8.5l4.5-5"></path></svg></sc-if>
+                  </span>
+                  <span style="color: {{c.fg}}">{{c.label}}</span>
+                </div>
+              </sc-for>
+              <sc-if value="{{s.progress}}" hint-placeholder-val="{{ false }}">
+                <div style="height: 4px; border-radius: 2px; background: #403D88"></div>
+              </sc-if>
+            </div>
+          </div>
+          <div style="height: 56px; flex: none; display: flex; align-items: center; justify-content: flex-end; gap: 8px; padding: 0 16px; background: #F3F3F5; border-top: 1px solid rgba(0,0,0,0.06)">
+            <sc-for list="{{s.buttons}}" as="b" hint-placeholder-count="2">
+              <span style="min-width: 88px; height: 32px; padding: 0 14px; border-radius: 5px; display: grid; place-items: center; font-size: 12.5px; background: {{b.bg}}; color: {{b.fg}}; border: 1px solid {{b.bd}}">{{b.label}}</span>
+            </sc-for>
+          </div>
+        </div>
+      </div>
+    </sc-for>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const P = (label) => ({ label, bg: '#403D88', fg: '#FFFFFF', bd: '#403D88' });
+    const S = (label) => ({ label, bg: '#FFFFFF', fg: '#1E1B3A', bd: 'rgba(0,0,0,0.14)' });
+    const ck = (label, on, dim) => ({ label, on, bg: on ? '#403D88' : '#FFFFFF', bd: on ? '#403D88' : 'rgba(0,0,0,0.4)', fg: dim ? '#5A5470' : '#1E1B3A' });
+    const steps = [
+      { cap: '1. ようこそ', winTitle: 'Research Gantt 1.0.0 セットアップ', banner: true, head: 'Research Gantt をインストールします', body: '研究テーマとタスクを管理するローカルのガントチャートです。インターネットには接続せず、データはこの PC の中にだけ保存されます。インストール直後は空のワークスペース「Workspace1」から始まります。', fields: [], checks: [], progress: false, buttons: [S('キャンセル'), P('次へ')] },
+      { cap: '2. インストール先とショートカット', winTitle: 'Research Gantt 1.0.0 セットアップ', banner: false, head: 'インストール先', body: 'このユーザーだけにインストールします（管理者権限は不要です）。', fields: [{ label: 'インストール先フォルダー', value: 'C:\\Users\\<ユーザー>\\AppData\\Local\\Programs\\Research Gantt', browse: true }], checks: [ck('スタート メニューに登録する', true, false), ck('デスクトップにショートカットを作る', true, false)], progress: false, buttons: [S('戻る'), P('インストール')] },
+      { cap: '3. 完了', winTitle: 'Research Gantt 1.0.0 セットアップ', banner: true, head: 'インストールが完了しました', body: 'スタート メニューまたはデスクトップのアイコンから起動できます。', fields: [], checks: [ck('Research Gantt を今すぐ起動する', true, false)], progress: true, buttons: [P('完了')] },
+      { cap: '4. アンインストール（設定 → アプリ から実行）', winTitle: 'Research Gantt のアンインストール', banner: false, head: 'Research Gantt を削除します', body: 'アプリ本体とショートカットを削除します。ワークスペースのデータ（%APPDATA%\\Research Gantt）は、チェックを入れたときだけ削除します。', fields: [], checks: [ck('ワークスペースのデータとバックアップも削除する', false, false)], progress: false, buttons: [S('キャンセル'), P('アンインストール')] }
+    ];
+    return { steps };
+  }
+}
+</script>
+</body>
+</html>

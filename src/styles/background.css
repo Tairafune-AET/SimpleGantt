@@ -1,0 +1,52 @@
+/*
+ * 背景のぼかしブロブ（SPEC 9 章）。ぼかしをかけた静止要素で、動かさない（SPEC 12 章）。
+ * c1 左上 620px、c3 右 560px、c4 下中央 680 × 520。
+ */
+
+.bg-blobs {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.bg-blob {
+  position: absolute;
+  border-radius: 50%;
+  opacity: var(--blob-opacity);
+  transition: opacity 0.3s ease;
+}
+
+.bg-blob-c1 {
+  left: -120px;
+  top: -160px;
+  width: 620px;
+  height: 620px;
+  background: var(--pal-1);
+  filter: blur(90px);
+}
+
+.bg-blob-c3 {
+  right: -140px;
+  top: 220px;
+  width: 560px;
+  height: 560px;
+  background: var(--pal-3);
+  filter: blur(90px);
+}
+
+.bg-blob-c4 {
+  left: 32%;
+  bottom: -260px;
+  width: 680px;
+  height: 520px;
+  background: var(--pal-4);
+  filter: blur(100px);
+}
+
+@media (forced-colors: active) {
+  .bg-blobs {
+    display: none;
+  }
+}

@@ -1,0 +1,19 @@
+/* 行の背景（SPEC 9 章「状態別スタイル」）。ツリーの行とタイムラインの行帯で同じ色を使う。
+   テーマ色は要素の --theme-fill（lib/colors.ts の themeColorVars）から取る */
+
+.band {
+  transition: background-color 0.25s ease;
+}
+
+.hold {
+  background: var(--hold-row);
+}
+
+.done {
+  background: color-mix(in srgb, var(--theme-fill) var(--done-row-alpha), transparent);
+}
+
+/* 選択中: 状態の背景の上に選択色を重ねる（.hold / .done の background より後に置く） */
+.selected {
+  background-image: linear-gradient(var(--row-sel), var(--row-sel));
+}

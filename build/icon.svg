@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <!-- Research Gantt のアプリアイコン（SPEC A6・案 A ライトのガラスプレート）。24px 以上で使う -->
+  <defs>
+    <linearGradient id="plate" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#ECE6F4"/>
+    </linearGradient>
+    <linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.55"/>
+      <stop offset="0.5" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect x="1" y="1" width="62" height="62" rx="14" fill="url(#plate)" stroke="rgba(64,61,136,0.22)" stroke-width="1"/>
+  <rect x="1" y="1" width="62" height="62" rx="14" fill="url(#gloss)"/>
+  <rect x="10" y="15" width="32" height="10" rx="5" fill="#F8B2B2"/>
+  <rect x="22" y="27" width="32" height="10" rx="5" fill="#AF719D"/>
+  <rect x="14" y="39" width="22" height="10" rx="5" fill="#403D88"/>
+</svg>

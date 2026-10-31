@@ -1,0 +1,49 @@
+# インストーラーの設定（SPEC A7）。npm run dist で release/Research-Gantt-Setup-1.1.0.exe を作る
+appId: jp.local.research-gantt
+productName: Research Gantt
+copyright: Research Gantt
+# 更新配信なし（SPEC A2・A7）
+publish: null
+directories:
+  output: release
+  buildResources: build
+# ビルド時に Electron をダウンロードしない（node_modules の同じ版を使う）
+electronDist: node_modules/electron/dist
+asar: true
+npmRebuild: false
+# アプリに入れるのは dist/・dist-electron/・package.json だけ。画面の依存は Vite がまとめているので node_modules は入れない。
+# data/・backups/・docs/・tests/・scripts/・ユーザーデータの *.json・.env* は入らない（A8 で npx asar list を確認）
+files:
+  - dist/**
+  - dist-electron/**
+  - package.json
+  - '!**/*.map'
+  - '!node_modules{,/**/*}'
+win:
+  target:
+    - target: nsis
+      arch: x64
+  icon: build/icon.ico
+  # 署名しない（v1.1）。SmartScreen の手順は README.md
+  signAndEditExecutable: true
+nsis:
+  artifactName: Research-Gantt-Setup-${version}.${ext}
+  oneClick: false
+  perMachine: false
+  # インストール先の選択は build/uninstaller.nsh の自前ページ（デスクトップのチェックと同じ画面に置くため。DECISIONS.md）
+  allowToChangeInstallationDirectory: false
+  createStartMenuShortcut: true
+  createDesktopShortcut: true
+  menuCategory: false
+  shortcutName: Research Gantt
+  uninstallDisplayName: Research Gantt
+  runAfterFinish: true
+  installerLanguages:
+    - ja_JP
+  language: '1041'
+  installerIcon: build/icon.ico
+  uninstallerIcon: build/icon.ico
+  installerSidebar: build/installerSidebar.bmp
+  uninstallerSidebar: build/installerSidebar.bmp
+  deleteAppDataOnUninstall: false
+  include: build/uninstaller.nsh

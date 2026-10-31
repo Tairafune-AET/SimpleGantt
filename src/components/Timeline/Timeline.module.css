@@ -1,0 +1,428 @@
+/* タイムライン（SPEC 4 章・6 章・9 章）。バーと罫線は DOM の絶対配置（SVG は使わない） */
+
+.scroll {
+  position: absolute;
+  inset: 0;
+  overflow: auto;
+}
+
+.content {
+  position: relative;
+  cursor: grab;
+  min-width: 100%;
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ズーム切替中だけ、位置と幅を E で補間する（スクロールは Timeline.tsx が同じ曲線・同じ時間で動かす） */
+.morphing :is(.month, .tick, .weekend, .gridLine, .summary, .bar, .milestone, .label, .today) {
+  transition:
+    left 0.32s var(--ease),
+    width 0.32s var(--ease);
+}
+
+/* ── 時間軸ヘッダ（sticky、48px = 24 × 2 段、ガラス面 blur 20px） ── */
+
+.scale {
+  position: sticky;
+  top: 0;
+  z-index: 6;
+  height: 48px;
+  background: var(--head);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  border-bottom: 1px solid var(--grid);
+}
+
+.month {
+  position: absolute;
+  top: 0;
+  height: 24px;
+  padding: 6px 8px 0;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  border-left: 1px solid var(--grid);
+}
+
+.tick {
+  position: absolute;
+  top: 24px;
+  height: 24px;
+  padding-top: 5px;
+  font-size: 11px;
+  color: var(--text2);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.tickDay {
+  text-align: center;
+}
+
+.tickWeek {
+  padding-left: 6px;
+}
+
+.tickMonth {
+  padding-left: 3px;
+}
+
+.tickQuarter {
+  padding-left: 8px;
+}
+
+.tickWeekend {
+  color: var(--today);
+}
+
+/* ── 本体 ── */
+
+/* 行が少なくても網掛けと縦グリッドがペインの下端まで届くよう伸ばす */
+.body {
+  position: relative;
+  flex: 1 0 auto;
+}
+
+.weekend {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background: var(--weekend);
+}
+
+.rowBand {
+  position: absolute;
+  left: 0;
+  right: 0;
+  border-top: 1px solid transparent;
+}
+
+.rowBandTheme {
+  border-top-color: var(--grid2);
+}
+
+.rowBandTask {
+  border-top-color: var(--grid);
+}
+
+.gridLine {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--grid);
+}
+
+/* サマリーバー: 高さ 8・角丸 4、テーマ色 25% の塗り + 1px の内枠 */
+.summary {
+  position: absolute;
+  z-index: 3;
+  height: 8px;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--theme-fill) 25%, transparent);
+  box-shadow: inset 0 0 0 1px var(--theme-border);
+}
+
+/* バー: 高さ 22・角丸 11 */
+.bar {
+  position: absolute;
+  z-index: 4;
+  height: 22px;
+  padding: 0;
+  border-radius: 11px;
+  border: 1px solid var(--bar-border);
+  background: var(--bar-gloss), var(--bar-fill);
+  box-shadow: inset 0 1px 0 var(--bar-highlight);
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  --bar-fill: var(--theme-fill);
+  --bar-border: var(--theme-border);
+}
+
+/* 未着手はテーマ色 40%（ダーク 35%）、保留はグレー */
+.todo {
+  --bar-fill: color-mix(in srgb, var(--theme-fill) var(--todo-alpha), transparent);
+}
+
+.hold {
+  --bar-fill: var(--hold-bar);
+  --bar-border: var(--hold-bar);
+}
+
+/* 端のグリップ（3 × 10、角丸 2）はホバー時だけ。ヒット領域は端から外側 3px を含む幅 12px */
+.edge {
+  position: absolute;
+  top: -3px;
+  bottom: -3px;
+  width: 12px;
+  display: grid;
+  place-items: center;
+  cursor: ew-resize;
+  opacity: 0;
+  transition: opacity 0.16s ease;
+}
+
+.edgeLeft {
+  left: -3px;
+}
+
+.edgeRight {
+  right: -3px;
+}
+
+.bar:hover .edge,
+.bar:focus-visible .edge {
+  opacity: 1;
+}
+
+.grip {
+  width: 3px;
+  height: 10px;
+  border-radius: 2px;
+  background: var(--handle);
+}
+
+/* マイルストーン: 16 × 16 を 45° 回転・角丸 3 */
+.milestone {
+  position: absolute;
+  z-index: 4;
+  width: 16px;
+  height: 16px;
+  padding: 0;
+  border-radius: 3px;
+  transform: rotate(45deg);
+  border: 1px solid var(--bar-border);
+  background: var(--bar-gloss), var(--bar-fill);
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  --bar-fill: var(--theme-fill);
+  --bar-border: var(--theme-border);
+}
+
+/* 名前はバーの右 10px（マイルストーンは 14px）に 12px・太さ 500。クリックで詳細の開閉 */
+.label {
+  position: absolute;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  font-size: 12px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.label:hover .labelName {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.labelName {
+  font-weight: 500;
+}
+
+.labelHold {
+  color: var(--text2);
+}
+
+.doneMark {
+  flex: none;
+}
+
+.doneMarkCircle {
+  fill: var(--done-mark);
+}
+
+.doneMarkCheck {
+  stroke: var(--done-mark-fg);
+}
+
+.holdChip {
+  padding: 1px 6px;
+  border-radius: 6px;
+  font-size: 10px;
+  font-weight: 600;
+  background: var(--st-hold-bg);
+  color: var(--text2);
+}
+
+/* ── 今日線: 幅 14px の透明なホバー領域の中央に 2px の線 ── */
+
+.today {
+  position: absolute;
+  z-index: 3;
+  top: 0;
+  bottom: 0;
+  width: 14px;
+  margin-left: -7px;
+}
+
+.todayLine {
+  position: absolute;
+  left: 6px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  border-radius: 1px;
+  background: var(--today);
+  opacity: 0.42;
+  transition: opacity 0.18s ease;
+}
+
+/* 縦スクロールしても、見えている範囲の上端（時間軸ヘッダの下）に留まる */
+.todayChip {
+  position: sticky;
+  top: 56px;
+  margin-left: 7px;
+  width: max-content;
+  height: 20px;
+  padding: 0 8px;
+  border-radius: 10px;
+  background: var(--today);
+  color: var(--today-text);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 20px;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, -4px);
+  transition:
+    opacity 0.18s ease,
+    transform 0.18s var(--ease);
+}
+
+.today:hover .todayLine {
+  opacity: 0.9;
+}
+
+.today:hover .todayChip {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+@media (forced-colors: active) {
+  .scale {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background: Canvas;
+  }
+
+  .bar,
+  .milestone {
+    border-color: CanvasText;
+  }
+}
+
+/* ── 操作（SPEC 6 章・10 章） ── */
+
+/* ドラッグ中: 遷移なしでカーソルに追従し、少し浮かせて影を強める */
+.dragging {
+  z-index: 5;
+  cursor: grabbing;
+  transform: translateY(-1px);
+  box-shadow: 0 10px 26px var(--shadow);
+  will-change: transform;
+}
+
+.milestone.dragging {
+  transform: rotate(45deg) translate(-1px, -1px);
+}
+
+/* 確定した日付へ滑らせる（操作したタスクだけ、0.26 秒） */
+.anim {
+  transition:
+    left 0.26s var(--ease),
+    width 0.26s var(--ease);
+}
+
+/* 選択中のバー: 2px の選択色アウトライン（オフセット 2px） */
+.selectedBar {
+  outline: 2px solid var(--select);
+  outline-offset: 2px;
+}
+
+.milestone.selectedBar {
+  outline-offset: 3px;
+}
+
+/* 検索で一致しない行 */
+.dimmed {
+  opacity: 0.35;
+}
+
+.dragTip {
+  position: absolute;
+  background: var(--glass-solid);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 8px 24px var(--shadow);
+  z-index: 7;
+  padding: 4px 9px;
+  border-radius: 9px;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+
+/* Windows のハイコントラスト（SPEC 12 章）: ガラスと影を外してシステム色に任せる。
+   グラデーションの塗りは消えるので、バーは状態をシステム色の塗りと枠で描き分ける */
+@media (forced-colors: active) {
+  .bar,
+  .milestone,
+  .summary,
+  .todayLine,
+  .todayChip,
+  .dragTip {
+    forced-color-adjust: none;
+  }
+
+  .bar,
+  .milestone {
+    background: Highlight;
+    border: 1px solid CanvasText;
+    box-shadow: none;
+  }
+
+  .bar.todo,
+  .milestone.todo {
+    background: Canvas;
+  }
+
+  .bar.hold,
+  .milestone.hold {
+    background: GrayText;
+  }
+
+  .selectedBar {
+    outline-color: CanvasText;
+  }
+
+  .summary {
+    background: Canvas;
+    box-shadow: inset 0 0 0 1px CanvasText;
+  }
+
+  .todayLine {
+    background: Mark;
+    opacity: 1;
+  }
+
+  .todayChip,
+  .dragTip {
+    background: Canvas;
+    color: CanvasText;
+    border: 1px solid CanvasText;
+  }
+
+  .grip {
+    background: CanvasText;
+  }
+}

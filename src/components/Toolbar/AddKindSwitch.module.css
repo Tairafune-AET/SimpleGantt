@@ -1,0 +1,82 @@
+/* 「＋」と「タスク｜マイルストーン」の切替を 1 つのボタンの形にまとめる。外枠は .btn と同じ
+   （高さ 36・角丸 12・ガラスの枠と面）。中の部品ごとに反応するので、外枠の明るさ・押し込みは付けない */
+
+.control {
+  height: 36px;
+  padding: 0 3px 0 0;
+  border-radius: 12px;
+  border: 1px solid var(--glass-border);
+  background: var(--btn-bg);
+  color: var(--text);
+  box-shadow: inset 0 1px 0 var(--glass-highlight);
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+}
+
+@media (forced-colors: active) {
+  .control {
+    box-shadow: none;
+    border-color: ButtonText;
+  }
+}
+
+.plus {
+  height: 100%;
+  padding: 0 6px 0 12px;
+  border: none;
+  border-radius: 11px 0 0 11px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.16s ease;
+}
+
+.plus:hover {
+  background: var(--hover);
+}
+
+.plus:active {
+  transform: scale(0.94);
+}
+
+.plus:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  background: transparent;
+  transform: none;
+}
+
+/* 押されている面は .seg-thumb（glass.css）を下に敷いて滑らせる。ボタン自身は文字の色と太さだけ変える */
+.group {
+  position: relative;
+  display: flex;
+  gap: 2px;
+  padding: 2px;
+  border-radius: 9px;
+  background: var(--seg);
+  --seg-pad: 2px;
+  --seg-radius: 7px;
+}
+
+.item {
+  position: relative;
+  z-index: 1;
+  height: 26px;
+  padding: 0 10px;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--text2);
+  font: inherit;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.item[aria-pressed='true'] {
+  color: var(--text);
+  font-weight: 700;
+}

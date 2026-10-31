@@ -1,0 +1,102 @@
+/*
+ * モーション（SPEC 10 章）。標準のイージングは var(--ease) = cubic-bezier(.2,.8,.2,1)。
+ * 「ユーザーが触ったものだけが、決まった時間で動く」。
+ */
+
+/* 新規行（作成直後の 1 行だけ）。名前欄にフォーカスがあり IME の候補窓がずれないよう、
+   transform は掛けずにフェードインだけにする（SPEC 10 章「守ること」、DECISIONS.md） */
+@keyframes rg-row-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* 詳細シート */
+@keyframes rg-sheet-in {
+  from {
+    opacity: 0;
+    transform: translateX(28px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* 一括バー（中央寄せの translateX(-50%) を保つ） */
+@keyframes rg-bulk-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 14px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+/* ステータスメニュー（原点 左上） */
+@keyframes rg-menu-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* トースト・ドラッグチップ */
+@keyframes rg-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.anim-row-in {
+  animation: rg-row-in 0.26s var(--ease);
+}
+
+.anim-sheet-in {
+  animation: rg-sheet-in 0.28s var(--ease);
+}
+
+.anim-bulk-in {
+  animation: rg-bulk-in 0.24s var(--ease);
+}
+
+.anim-menu-in {
+  transform-origin: top left;
+  animation: rg-menu-in 0.16s ease-out;
+}
+
+.anim-fade-in {
+  animation: rg-fade-in 0.2s ease-out;
+}
+
+/* Windows の「アニメーション効果」（prefers-reduced-motion）がオフでも動きは止めない（ユーザー指定、DECISIONS.md） */
+
+/* バーのドラッグ中は文字選択やブラウザのドラッグ画像を出さない（SPEC 12 章） */
+body.is-dragging {
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: grabbing;
+}
+
+/* タイムラインを掴んで動かしている間 */
+body.is-panning {
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: grabbing;
+}
+
+body.is-panning * {
+  cursor: grabbing !important;
+}

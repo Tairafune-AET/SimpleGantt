@@ -1,0 +1,17 @@
+.input {
+  height: 26px;
+  padding: 0 6px;
+  margin-left: -6px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+/* 幅の実測用。入力欄と同じ書体で、見えない位置に置く */
+.measure {
+  position: absolute;
+  visibility: hidden;
+  white-space: pre;
+  font-size: 14px;
+  font-weight: 700;
+  pointer-events: none;
+}

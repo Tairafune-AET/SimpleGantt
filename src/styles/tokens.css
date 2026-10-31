@@ -1,0 +1,208 @@
+/*
+ * デザイントークン（SPEC 9 章）。色はここと lib/colors.ts からだけ参照する。
+ * <html data-theme="light|dark"> で切り替える。system の解決は lib/appearance.ts。
+ */
+
+:root {
+  /* パレット（Color Hunt）の生の色。背景ブロブとロゴに使う */
+  --pal-1: #f8b2b2;
+  --pal-2: #af719d;
+  --pal-3: #8b639b;
+  --pal-4: #403d88;
+
+  /* 完了マーク（ライト・ダーク共通） */
+  --done-mark: #23955f;
+  --done-mark-fg: #ffffff;
+
+  /* バーの光沢（塗りの上に重ねる）と上辺のハイライト（ライト・ダーク共通） */
+  --bar-gloss: linear-gradient(180deg, rgba(255, 255, 255, 0.42), rgba(255, 255, 255, 0) 60%);
+  --bar-highlight: rgba(255, 255, 255, 0.5);
+
+  --font-sans:
+    Inter, 'Noto Sans JP', 'Segoe UI Variable Text', 'Yu Gothic UI', system-ui, sans-serif;
+  --fs-body: 13px;
+
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+:root,
+:root[data-theme='light'] {
+  color-scheme: light;
+
+  /* テーマ色: 塗り / 枠 */
+  --c1-fill: #f8b2b2;
+  --c1-border: #af719d;
+  --c2-fill: #af719d;
+  --c2-border: #af719d;
+  --c3-fill: #8b639b;
+  --c3-border: #8b639b;
+  --c4-fill: #403d88;
+  --c4-border: #403d88;
+
+  --bg: #f4f1f8;
+  --text: #1e1b3a;
+  --text2: #5a5470;
+  --glass-fill: rgba(255, 255, 255, 0.45);
+  --tree-fill: rgba(255, 255, 255, 0.45); /* 左ペイン。ライトは --glass-fill と同じ */
+  --glass-strong: rgba(255, 255, 255, 0.78);
+  --glass-solid: rgb(255, 255, 255); /* --glass-strong の不透明版（透明度を下げる設定用） */
+  --glass-border: rgba(255, 255, 255, 0.75);
+  --glass-highlight: rgba(255, 255, 255, 0.95);
+  --glass-gloss: rgba(255, 255, 255, 0.4);
+  --shadow: rgba(64, 61, 136, 0.18);
+  --accent: #403d88;
+  --accent-text: #ffffff;
+  --today: #af719d;
+  --today-text: #ffffff;
+  --select: #8b639b;
+  --select-ring: rgba(139, 99, 155, 0.22);
+  --cal-range: rgba(64, 61, 136, 0.13); /* カレンダーの期間の帯（SPEC A4） */
+  --cal-dot-on-accent: #ffffff; /* 選択中の日の「今日」の点 */
+  --row-sel: rgba(139, 99, 155, 0.14);
+  --hover: rgba(139, 99, 155, 0.07);
+  --grid: rgba(64, 61, 136, 0.1);
+  --grid2: rgba(64, 61, 136, 0.18);
+  --weekend: rgba(64, 61, 136, 0.045);
+  --head: rgba(255, 255, 255, 0.55);
+  --seg: rgba(64, 61, 136, 0.07);
+  --seg-on: #ffffff;
+  --btn-bg: rgba(255, 255, 255, 0.55);
+  --in-bg: rgba(255, 255, 255, 0.6);
+  --in-bg-focus: #ffffff;
+  --warn: #c2410c;
+  --ok: #23955f;
+  --handle: rgba(30, 27, 58, 0.55);
+  --thumb: rgba(64, 61, 136, 0.28);
+  --chk-border: rgba(90, 84, 112, 0.55);
+  --chk-mark: #ffffff;
+  --blob-opacity: 0.55;
+
+  /* 状態別スタイル（SPEC 9 章「状態別スタイル」） */
+  --todo-alpha: 40%; /* 0x66 */
+  --done-row-alpha: 17%; /* 0x2B */
+  --st-todo-fg: var(--text2);
+  --st-todo-bg: transparent;
+  --st-todo-border: rgba(90, 84, 112, 0.45);
+  --st-doing-fg: #1d4ed8; /* 進行中は青（ユーザー指定、DECISIONS.md） */
+  --st-doing-bg: rgba(37, 99, 235, 0.14);
+  --st-hold-fg: var(--text2);
+  --st-hold-bg: rgba(118, 116, 132, 0.18);
+  --st-done-fg: #1b7048;
+  --st-done-bg: rgba(35, 149, 95, 0.15);
+  --hold-row: rgba(118, 116, 132, 0.16);
+  --hold-bar: #b7b4c3;
+
+  /* PNG エクスポート（SPEC A5）: 外枠とカードは不透明 */
+  --export-bg: #f7f5fa;
+  --export-card: #ffffff;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --c1-fill: #f8b2b2;
+  --c1-border: #f8b2b2;
+  --c2-fill: #af719d;
+  --c2-border: #c48ab2;
+  --c3-fill: #8b639b;
+  --c3-border: #a47bb5;
+  --c4-fill: #8a86d6;
+  --c4-border: #8a86d6;
+
+  --bg: #12111f;
+  --text: #f3eef8;
+  --text2: #c6bed8;
+  --glass-fill: rgba(28, 26, 50, 0.45);
+  /* 左ペインは文字が密なので、背景ブロブが透けて文字が沈まないよう濃くする（DECISIONS.md） */
+  --tree-fill: rgba(20, 18, 38, 0.74);
+  --glass-strong: rgba(30, 28, 54, 0.84);
+  --glass-solid: rgb(30, 28, 54);
+  --glass-border: rgba(255, 255, 255, 0.14);
+  --glass-highlight: rgba(255, 255, 255, 0.22);
+  --glass-gloss: rgba(255, 255, 255, 0.07);
+  --shadow: rgba(0, 0, 0, 0.45);
+  --accent: #f8b2b2;
+  --accent-text: #1e1b3a;
+  --today: #f8b2b2;
+  --today-text: #1e1b3a;
+  --select: #c9a3db;
+  --select-ring: rgba(201, 163, 219, 0.25);
+  --cal-range: rgba(201, 163, 219, 0.18);
+  --cal-dot-on-accent: #ffffff;
+  --row-sel: rgba(201, 163, 219, 0.14);
+  --hover: rgba(255, 255, 255, 0.05);
+  --grid: rgba(255, 255, 255, 0.08);
+  --grid2: rgba(255, 255, 255, 0.16);
+  --weekend: rgba(255, 255, 255, 0.03);
+  --head: rgba(28, 26, 50, 0.55);
+  --seg: rgba(255, 255, 255, 0.06);
+  --seg-on: rgba(255, 255, 255, 0.16);
+  --btn-bg: rgba(255, 255, 255, 0.07);
+  --in-bg: rgba(255, 255, 255, 0.07);
+  --in-bg-focus: rgba(255, 255, 255, 0.12);
+  --warn: #ff8a5c;
+  --ok: #5bd39a;
+  --handle: rgba(30, 27, 58, 0.7);
+  --thumb: rgba(255, 255, 255, 0.22);
+  --chk-border: rgba(255, 255, 255, 0.45);
+  --chk-mark: #1e1b3a;
+  --blob-opacity: 0.35;
+
+  --todo-alpha: 35%; /* 0x59 */
+  --done-row-alpha: 18%; /* 0x2E */
+  --st-todo-fg: var(--text2);
+  --st-todo-bg: transparent;
+  --st-todo-border: rgba(255, 255, 255, 0.4);
+  --st-doing-fg: #93c5fd;
+  --st-doing-bg: rgba(96, 165, 250, 0.18);
+  --st-hold-fg: var(--text2);
+  --st-hold-bg: rgba(255, 255, 255, 0.1);
+  --st-done-fg: #7be3b0;
+  --st-done-bg: rgba(91, 211, 154, 0.16);
+  --hold-row: rgba(170, 168, 185, 0.11);
+  --hold-bar: #5f5c72;
+
+  --export-bg: #14132a;
+  --export-card: #1e1c38;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+html {
+  background: var(--bg);
+}
+
+body {
+  overflow: hidden;
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  background: var(--bg);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--select);
+  outline-offset: 2px;
+}

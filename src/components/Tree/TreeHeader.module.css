@@ -1,0 +1,46 @@
+/* 列ヘッダ（48px、11px・太さ 600・字間 .04em・text2 色）。列幅は SPEC 4 章。ステータス列は見出しの文字を出さない（ユーザー指定） */
+.header {
+  position: relative;
+  height: 48px;
+  flex: none;
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  padding: 0 12px 8px 10px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--text2);
+  border-bottom: 1px solid var(--grid);
+}
+
+.indent {
+  width: 28px;
+  flex: none;
+}
+
+.check {
+  margin-bottom: 1px;
+}
+
+.status {
+  width: 70px;
+  flex: none;
+  padding-left: 4px;
+}
+
+.name {
+  flex: 1;
+  min-width: 0;
+}
+
+.date {
+  width: 58px;
+  flex: none;
+  text-align: center;
+}
+
+.delete {
+  width: 28px;
+  flex: none;
+}

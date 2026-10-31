@@ -1,0 +1,10 @@
+node_modules/
+dist/
+dist-electron/
+data/
+playwright-report/
+test-results/
+*.log
+.tmp/
+release/
+.claude/

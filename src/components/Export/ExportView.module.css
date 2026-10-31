@@ -1,0 +1,437 @@
+/* PNG エクスポートの画像（SPEC A5、デザイン案「エクスポート（PNG）」）。
+   不透明な面だけで描く（ガラス・ぼかし・背景ブロブ・影は使わない）。色はすべてトークンから */
+
+.root {
+  width: max-content;
+  padding: 26px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  background: var(--export-bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: normal;
+}
+
+.head {
+  display: flex;
+  align-items: flex-end;
+  gap: 14px;
+}
+
+/* 3 本線のグリフ 26px（ロゴの 28 × 28 の座標を 26/28 に縮めた位置） */
+.glyph {
+  position: relative;
+  width: 26px;
+  height: 26px;
+  flex: none;
+}
+
+.glyph > span {
+  position: absolute;
+  height: 4px;
+  border-radius: 2px;
+}
+
+.logo1 {
+  left: 3px;
+  top: 6px;
+  width: 13px;
+  background: var(--pal-1);
+}
+
+.logo2 {
+  left: 7px;
+  top: 11px;
+  width: 14px;
+  background: var(--pal-2);
+}
+
+.logo3 {
+  left: 5px;
+  top: 17px;
+  width: 9px;
+  background: var(--pal-4);
+}
+
+.title {
+  font-size: 20px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.period {
+  padding-bottom: 2px;
+  color: var(--text2);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.spacer {
+  flex: 1;
+}
+
+.stamp {
+  font-size: 11px;
+  color: var(--text2);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.card {
+  display: flex;
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--export-card);
+  border: 1px solid var(--grid2);
+}
+
+/* ── 左: ツリー（幅 430） ── */
+
+.tree {
+  width: 430px;
+  flex: none;
+  border-right: 1px solid var(--grid2);
+}
+
+.treeHead {
+  height: 44px;
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  padding: 0 14px 7px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text2);
+  border-bottom: 1px solid var(--grid);
+}
+
+.colStatus {
+  width: 66px;
+  flex: none;
+}
+
+.colName {
+  flex: 1;
+}
+
+.colDate {
+  width: 44px;
+  flex: none;
+  text-align: right;
+  color: var(--text2);
+  font-variant-numeric: tabular-nums;
+}
+
+.treeRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 14px;
+  border-top: 1px solid var(--grid);
+}
+
+.themeRow {
+  border-top-color: var(--grid2);
+}
+
+.themeDot {
+  width: 10px;
+  height: 10px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--theme-fill);
+}
+
+.themeName {
+  flex: 1;
+  min-width: 0;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.meta {
+  font-size: 11px;
+  color: var(--text2);
+  white-space: nowrap;
+}
+
+.pill {
+  width: 66px;
+  height: 20px;
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0 7px;
+  border-radius: 10px;
+  font-size: 10.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--pill-fg);
+  background: var(--pill-bg);
+  border: 1px solid var(--pill-border, transparent);
+}
+
+.pillDot {
+  width: 5px;
+  height: 5px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--pill-fg);
+}
+
+.pill_todo {
+  --pill-fg: var(--st-todo-fg);
+  --pill-bg: var(--st-todo-bg);
+  --pill-border: var(--st-todo-border);
+}
+
+.pill_doing {
+  --pill-fg: var(--st-doing-fg);
+  --pill-bg: var(--st-doing-bg);
+}
+
+.pill_hold {
+  --pill-fg: var(--st-hold-fg);
+  --pill-bg: var(--st-hold-bg);
+}
+
+.pill_done {
+  --pill-fg: var(--st-done-fg);
+  --pill-bg: var(--st-done-bg);
+}
+
+.taskName {
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.muted {
+  color: var(--text2);
+}
+
+/* ── 右: タイムライン ── */
+
+.chart {
+  position: relative;
+  flex: none;
+  overflow: hidden;
+}
+
+.scale {
+  position: relative;
+  height: 44px;
+  border-bottom: 1px solid var(--grid);
+}
+
+.month {
+  position: absolute;
+  top: 5px;
+  height: 16px;
+  padding-left: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  border-left: 1px solid var(--grid2);
+}
+
+.tick {
+  position: absolute;
+  top: 25px;
+  padding-left: 5px;
+  font-size: 11px;
+  color: var(--text2);
+  white-space: nowrap;
+  overflow: hidden;
+  font-variant-numeric: tabular-nums;
+}
+
+.tickDay {
+  padding-left: 0;
+  text-align: center;
+}
+
+.tickWeekend {
+  color: var(--today);
+}
+
+.body {
+  position: relative;
+}
+
+.weekend {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background: var(--weekend);
+}
+
+.band {
+  position: absolute;
+  left: 0;
+  right: 0;
+  border-top: 1px solid transparent;
+}
+
+.bandTheme {
+  border-top-color: var(--grid2);
+}
+
+.bandTask {
+  border-top-color: var(--grid);
+}
+
+.gridLine {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--grid);
+}
+
+/* サマリーバー: 高さ 7・角丸 4、テーマ色 25% + 1px の内枠 */
+.summary {
+  position: absolute;
+  height: 7px;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--theme-fill) 25%, transparent);
+  box-shadow: inset 0 0 0 1px var(--theme-border);
+}
+
+/* バー: 高さ 20・角丸 10。塗りと状態の色は画面のバーと同じ */
+.bar,
+.milestone {
+  position: absolute;
+  border: 1px solid var(--bar-border);
+  background: var(--bar-gloss), var(--bar-fill);
+  --bar-fill: var(--theme-fill);
+  --bar-border: var(--theme-border);
+}
+
+.bar {
+  height: 20px;
+  border-radius: 10px;
+}
+
+/* マイルストーン: 14 × 14 を 45° 回転・角丸 3 */
+.milestone {
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+  transform: rotate(45deg);
+}
+
+.todo {
+  --bar-fill: color-mix(in srgb, var(--theme-fill) var(--todo-alpha), transparent);
+}
+
+.hold {
+  --bar-fill: var(--hold-bar);
+  --bar-border: var(--hold-bar);
+}
+
+.label {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+  font-size: 11.5px;
+}
+
+.doneMark {
+  position: relative;
+  flex: none;
+  border-radius: 50%;
+  background: var(--done-mark);
+}
+
+/* チェック: 右と下の線を 45° 回したもの */
+.doneCheck {
+  position: absolute;
+  left: 34%;
+  top: 18%;
+  width: 30%;
+  height: 52%;
+  border: solid var(--done-mark-fg);
+  border-width: 0 1.6px 1.6px 0;
+  transform: rotate(45deg);
+}
+
+.holdChip {
+  padding: 1px 6px;
+  border-radius: 6px;
+  font-size: 10px;
+  font-weight: 700;
+  background: var(--st-hold-bg);
+  color: var(--text2);
+}
+
+/* 今日線（不透明度 0.55）と「今日 M/D」のチップ。画像では常に出す */
+.todayLine {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  margin-left: -1px;
+  background: var(--today);
+  opacity: 0.55;
+}
+
+.todayChip {
+  position: absolute;
+  top: 4px;
+  height: 18px;
+  padding: 0 7px;
+  border-radius: 9px;
+  transform: translateX(-50%);
+  background: var(--today);
+  color: var(--today-text);
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 18px;
+  white-space: nowrap;
+}
+
+/* ── 下段: 凡例 ── */
+
+.legend {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 11px;
+  color: var(--text2);
+}
+
+.legendItem {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.swatch {
+  width: 18px;
+  height: 9px;
+  border-radius: 5px;
+}
+
+.swatchTodo {
+  background: color-mix(in srgb, var(--c4-fill) var(--todo-alpha), transparent);
+  border: 1px solid var(--c4-border);
+}
+
+.swatchDoing {
+  background: var(--c4-fill);
+}
+
+.swatchHold {
+  background: var(--hold-bar);
+}

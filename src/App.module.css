@@ -1,0 +1,55 @@
+/* 螟門捉 12px繝ｻ髢馴囈 12px・・PEC 4 遶・・*/
+.shell {
+  position: relative;
+  z-index: 1;
+  height: 100%;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.panes {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* 左ペインの面は --tree-fill（.glass より優先させるためクラスを重ねる） */
+.treePane.treePane {
+  background: var(--tree-fill);
+}
+
+.treePane {
+  flex: 0 1 500px;
+  min-width: 300px;
+  height: 100%;
+  border-radius: 18px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.notice {
+  margin: 16px;
+  font-size: 12px;
+  color: var(--warn);
+  white-space: pre-wrap;
+}
+
+.timelinePane {
+  flex: 999 1 480px;
+  min-width: 0;
+  height: 100%;
+  border-radius: 18px;
+  overflow: hidden;
+}
+
+/* 蟾ｦ蜿ｳ繝壹う繝ｳ縺檎ｸｦ縺ｫ遨阪∪繧後ｋ蟷・〒縺ｯ縲√・繧､繝ｳ鬆伜沺縺斐→邵ｦ繧ｹ繧ｯ繝ｭ繝ｼ繝ｫ縺輔○繧・*/
+@media (max-width: 1015px) {
+  .panes {
+    overflow-y: auto;
+  }
+}
