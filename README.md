@@ -4,6 +4,8 @@
 
 ## インストール
 
+インストーラーは [Releases](https://github.com/Tairafune-AET/SimpleGantt/releases/latest) からダウンロードします（`Research-Gantt-Setup-1.1.0.exe`）。ファイルが壊れていないかは、PowerShell の `Get-FileHash .\Research-Gantt-Setup-1.1.0.exe` の値を Release のページの SHA256 と比べて確かめられます。
+
 1. `Research-Gantt-Setup-1.1.0.exe` を実行します。管理者権限は要りません（このユーザーだけにインストールします）。インターネット接続も要りません。
 2. 「ようこそ」→「インストール先」（既定は `%LOCALAPPDATA%\Programs\Research Gantt`。デスクトップのショートカットはチェックで外せます）→「完了」の順に進みます。
 3. 完了画面の「Research Gantt を今すぐ起動する」がオンなら、そのまま起動します。以後はスタート メニューかデスクトップのアイコンから起動します。
