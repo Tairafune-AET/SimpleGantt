@@ -1,0 +1,48 @@
+appId: jp.local.idesk
+productName: iDesk
+asar: true
+npmRebuild: false
+directories:
+  output: release
+publish: null
+files:
+  - 'desktop/*.cjs'
+  - 'renderer/index.html'
+  - 'renderer/touchstone.js'
+  - 'renderer/gantt-controls.js'
+  - 'renderer/theme.css'
+  - 'renderer/theme.js'
+  - 'renderer/motion.js'
+  - 'renderer/motion.css'
+  - 'renderer/copy.js'
+  - 'renderer/math-input.js'
+  - 'renderer/calculator-units.js'
+  - 'renderer/math-layout.js'
+  - 'renderer/math-layout.css'
+  - 'renderer/expression.js'
+  - 'renderer/math-analysis.js'
+  - 'renderer/graph-data.js'
+  - 'renderer/physics.js'
+  - 'renderer/reference-data.js'
+  - 'renderer/reference-model.js'
+  - 'package.json'
+  - '!node_modules{,/**/*}'
+mac:
+  target:
+    - target: dmg
+      arch: [arm64, x64]
+  category: public.app-category.productivity
+  artifactName: 'iDesk-macOS-${arch}-${version}.${ext}'
+win:
+  target:
+    - target: nsis
+      arch: [x64]
+  artifactName: 'iDesk-Windows-${arch}-${version}.${ext}'
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  deleteAppDataOnUninstall: false
+linux:
+  target: dir
+  category: Utility

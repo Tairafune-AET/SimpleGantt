@@ -1,0 +1,20 @@
+:root{--motion-ease:cubic-bezier(.2,.8,.2,1);--motion-control:160ms;--motion-fade:200ms;--motion-layout:260ms;--motion-panel:280ms}
+body{transition:background-color .3s var(--motion-ease),color .3s var(--motion-ease)}
+.toolbar,.panel,.subtle,.readout>div,.preview,dialog{
+ transition:background-color .3s var(--motion-ease),border-color .3s var(--motion-ease),box-shadow .3s var(--motion-ease),color .3s var(--motion-ease)
+}
+button,.drop,select,input,textarea,a,.elTile{
+ transition:background-color var(--motion-control) var(--motion-ease),color var(--motion-control) var(--motion-ease),border-color var(--motion-control) var(--motion-ease),box-shadow var(--motion-control) var(--motion-ease),filter var(--motion-control) var(--motion-ease),transform 120ms var(--motion-ease)
+}
+button:active:not(:disabled){transform:scale(.97)}
+input,textarea,[contenteditable=true]{transform:none}
+svg path,svg circle,svg line,svg text,svg rect{transition:fill .3s var(--motion-ease),stroke .3s var(--motion-ease),color .3s var(--motion-ease)}
+#smithTip{transition:opacity 130ms var(--motion-ease),transform 160ms var(--motion-ease),visibility 0s linear 160ms}
+#smithTip.visible{transition-delay:0s}
+.dragging,.dragging *{transition:none!important}
+.motion-segment{position:relative;isolation:isolate}
+.motion-segment>button{position:relative;z-index:1}
+.motion-thumb{position:absolute;pointer-events:none;z-index:0;border-radius:9px;background:var(--selected);box-shadow:inset 0 1px 0 var(--highlight),0 2px 7px var(--shadow);opacity:0}
+.nav.dock>.motion-thumb{border-radius:12px}
+.motion-segment[data-motion-ready]>.motion-thumb{opacity:1;transition:left var(--motion-layout) var(--motion-ease),top var(--motion-layout) var(--motion-ease),width var(--motion-layout) var(--motion-ease),height var(--motion-layout) var(--motion-ease),background-color .3s var(--motion-ease)}
+.motion-segment[data-motion-ready]>button[aria-current=true],.motion-segment[data-motion-ready]>button[aria-pressed=true]{background:transparent;box-shadow:none}

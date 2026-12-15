@@ -1,0 +1,59 @@
+{
+  "retrievedDate": "2026-12-15",
+  "files": [
+    {
+      "path": "data/upstream/pdg-2026-S000.json",
+      "sha256": "9757113b4a72b1b5817a3d3a5d9cc8b9e5d02a669830292f3fcadb187c80c31b",
+      "edition": "2026",
+      "source": "https://pdgapi.lbl.gov/summaries/S000/2026"
+    },
+    {
+      "path": "data/upstream/pdg-2026-S003.json",
+      "sha256": "fb084c81ca3aa15aa87ad92988e59b29f8b08dd904ae2367d66637effdaba4af",
+      "edition": "2026",
+      "source": "https://pdgapi.lbl.gov/summaries/S003/2026"
+    },
+    {
+      "path": "data/upstream/pdg-2026-S004.json",
+      "sha256": "ceaf12dd84f2d340cf06c8685a184a1f85f4afcb5e6000cf9eef65b3c154537f",
+      "edition": "2026",
+      "source": "https://pdgapi.lbl.gov/summaries/S004/2026"
+    },
+    {
+      "path": "data/upstream/pdg-2026-S008.json",
+      "sha256": "9b6082eec1e35bf720845369bc5f5c321d4ff3d92d810fe9cd0b2a37df8a4da1",
+      "edition": "2026",
+      "source": "https://pdgapi.lbl.gov/summaries/S008/2026"
+    },
+    {
+      "path": "data/upstream/pdg-2026-S009.json",
+      "sha256": "699b05f34c65ff1e1cfc2a0a7021c7f833c14bd9e2e89a5d1e74443f9577c143",
+      "edition": "2026",
+      "source": "https://pdgapi.lbl.gov/summaries/S009/2026"
+    },
+    {
+      "path": "data/upstream/pdg-2026-S010.json",
+      "sha256": "1a994e68323deecd65a9463f2ff5c13b9b0a7b8fd1b86853408c89df15e5998c",
+      "edition": "2026",
+      "source": "https://pdgapi.lbl.gov/summaries/S010/2026"
+    },
+    {
+      "path": "data/upstream/pdg-2026-S016.json",
+      "sha256": "389365b4cb4ae634fd2f367894299857ffb0dd83acb3c0b7de23cda67993c103",
+      "edition": "2026",
+      "source": "https://pdgapi.lbl.gov/summaries/S016/2026"
+    },
+    {
+      "path": "data/upstream/pdg-2026-S017.json",
+      "sha256": "09eb0a6b60532057c201fe4428d5c5e90a0cf67f5a3b8140d6f54cdfc3bc8b57",
+      "edition": "2026",
+      "source": "https://pdgapi.lbl.gov/summaries/S017/2026"
+    },
+    {
+      "path": "data/upstream/pdg-2026-S035.json",
+      "sha256": "17af2b31297770576e9dd32772a642f6d2c63e9a1e6cf95d38066b28021b0736",
+      "edition": "2026",
+      "source": "https://pdgapi.lbl.gov/summaries/S035/2026"
+    }
+  ]
+}

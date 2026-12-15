@@ -1,5 +1,22 @@
 # Research Gantt
 
+## iDesk — 研究ツールを統合した拡張版
+
+GanttにSmith chart・Graph・関数電卓・数式解析・単位換算・粒子データ・周期表を加えた開発版を [idesk/](idesk/README.md) に追加しています。既存のResearch Ganttの起動方法と保存先はそのままです。
+
+Node.js 22.18以上を使い、リポジトリ直下から次の手順で起動します。
+
+```sh
+cd idesk
+npm ci
+npm test
+npm start
+```
+
+iDeskのGanttデータは既存Research Ganttと別に保存します。利用者の計画・実測データ・バックアップはリポジトリに含めません。Gantt JSONはアプリ内から明示的にコピーして取り込みます。
+
+Windowsで単体51件とElectron smokeを確認済みです。Mac実機、インストーラー、署名・公証、同梱データの再配布条件の確認は未完です。詳細は [実装進捗](idesk/docs/PLAN_STATUS.md) と [データ出典](idesk/docs/DATA_SOURCES.md) を参照してください。
+
 研究テーマとタスクを管理する、Windows 11 用のローカル専用ガントチャートです。インターネットには接続せず、データはこの PC の中にだけ保存します。
 
 ## インストール

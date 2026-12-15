@@ -1,0 +1,6 @@
+! Synthetic test data only. Not measured device data.
+! Order: frequency S11 S21 S12 S22; each complex pair is real imaginary.
+# GHz S RI R 50
+270 0.3 -0.4 0.7 0.1 0.01 0 0.2 -0.1
+275 0.1 0 0.8 0 0.02 0 0.1 0
+280 0.3 0.4 0.7 -0.1 0.01 0 0.2 0.1

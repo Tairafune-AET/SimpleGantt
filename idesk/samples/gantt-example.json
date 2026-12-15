@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 2,
+  "revision": 1,
+  "workspace": {
+    "name": "Gantt取込確認（合成データ）",
+    "createdAt": "2026-12-15T00:00:00.000Z",
+    "updatedAt": "2026-12-15T00:00:00.000Z"
+  },
+  "themes": [
+    {
+      "id": "example-theme",
+      "name": "275 GHz TWT 検討",
+      "color": "c4",
+      "order": 0,
+      "collapsed": false
+    }
+  ],
+  "tasks": [
+    {
+      "id": "example-task",
+      "themeId": "example-theme",
+      "name": "解析条件を整理",
+      "kind": "task",
+      "start": "2026-12-15",
+      "end": "2026-12-18",
+      "status": "doing",
+      "order": 0,
+      "notes": "動作確認用の合成データです。"
+    },
+    {
+      "id": "example-milestone",
+      "themeId": "example-theme",
+      "name": "条件確定",
+      "kind": "milestone",
+      "start": "2026-12-18",
+      "end": "2026-12-18",
+      "status": "todo",
+      "order": 1
+    }
+  ],
+  "settings": {
+    "appearance": "system",
+    "zoom": "week"
+  }
+}

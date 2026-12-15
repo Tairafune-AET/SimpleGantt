@@ -1,0 +1,29 @@
+{
+  "name": "idesk",
+  "productName": "iDesk",
+  "description": "iDesk local research tools",
+  "private": true,
+  "version": "0.1.0",
+  "main": "desktop/main.cjs",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test",
+    "smoke": "electron . --smoke",
+    "pack": "npm test && electron-builder --dir --publish never",
+    "dist:mac": "npm test && electron-builder --mac --publish never",
+    "dist:win": "npm test && electron-builder --win --publish never",
+    "prestart": "node scripts/build-core.cjs",
+    "pretest": "node scripts/build-core.cjs",
+    "presmoke": "node scripts/build-core.cjs",
+    "prepack": "node scripts/build-core.cjs",
+    "predist:mac": "node scripts/build-core.cjs",
+    "predist:win": "node scripts/build-core.cjs"
+  },
+  "devDependencies": {
+    "electron": "45.7.0",
+    "electron-builder": "26.18.0"
+  }
+}

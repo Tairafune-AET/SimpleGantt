@@ -1,0 +1,1657 @@
+{
+  "status_code": 200,
+  "status_message": "OK",
+  "request_timestamp": "2026-12-15 00:27:26 PST",
+  "request_url": "https://pdgapi.lbl.gov/summaries/S016",
+  "edition": "2026",
+  "about": "For further information see https://pdg.lbl.gov/api",
+  "pdgid": "S016/2026",
+  "description": "p",
+  "summaries": {
+    "properties": [
+      {
+        "pdgid": "S016AMU/2026",
+        "description": "p MASS (atomic mass units u)",
+        "pdg_values": [
+          {
+            "value": 1.0072764665789,
+            "error_positive": 8.3E-12,
+            "error_negative": 8.3E-12,
+            "value_text": "1.0072764665789+-0.0000000000083",
+            "unit": "u",
+            "comment": "2022 CODATA",
+            "type": "OUR EVALUATION"
+          }
+        ]
+      },
+      {
+        "pdgid": "S016M/2026",
+        "description": "p MASS (MeV)",
+        "pdg_values": [
+          {
+            "value": 938.27208943,
+            "error_positive": 2.9E-7,
+            "error_negative": 2.9E-7,
+            "value_text": "938.27208943+-0.00000029",
+            "unit": "MeV",
+            "comment": "2022 CODATA",
+            "type": "OUR EVALUATION"
+          }
+        ]
+      },
+      {
+        "pdgid": "S016DM/2026",
+        "description": "|mass(p)-mass(pbar)|/mass(p)",
+        "pdg_values": [
+          {
+            "value": 7.000000000000001E-10,
+            "value_text": "<7 E-10",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "BEST LIMIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S016CMR/2026",
+        "description": "pbar/p CHARGE-TO-MASS RATIO, |q(pbar)/mass(pbar)|/(q(p)/mass(p))",
+        "pdg_values": [
+          {
+            "value": 1.000000000002898,
+            "error_positive": 1.55864432592618E-11,
+            "error_negative": 1.55864432592618E-11,
+            "value_text": "1.000000000003+-0.000000000016",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S016DMM/2026",
+        "description": "(|q(pbar)/mass(pbar)|-q(p)/mass(p))/q(p)/mass(p)",
+        "pdg_values": [
+          {
+            "value": 3.0E-12,
+            "error_positive": 1.6E-11,
+            "error_negative": 1.6E-11,
+            "value_text": "0.3+-1.6E-11",
+            "type": "OUR EVALUATION"
+          }
+        ]
+      },
+      {
+        "pdgid": "S016DQ2/2026",
+        "description": "|q(p) + q(pbar)|/e",
+        "pdg_values": [
+          {
+            "value": 7.000000000000001E-10,
+            "value_text": "<7 E-10",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 90.0,
+            "type": "BEST LIMIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S016DQ/2026",
+        "description": "|q_p+q_e|/e",
+        "pdg_values": [
+          {
+            "value": 1.0E-21,
+            "value_text": "<1 E-21",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "type": "BEST LIMIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S016MM/2026",
+        "description": "p MAGNETIC MOMENT",
+        "pdg_values": [
+          {
+            "value": 2.79284734463,
+            "error_positive": 8.2E-10,
+            "error_negative": 8.2E-10,
+            "value_text": "2.7928473446+-0.0000000008",
+            "unit": "mu(N)",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S016MM1/2026",
+        "description": "pbar MAGNETIC MOMENT",
+        "pdg_values": [
+          {
+            "value": -2.7928473441,
+            "error_positive": 4.2E-9,
+            "error_negative": 4.2E-9,
+            "value_text": "-2.792847344+-0.000000004",
+            "unit": "mu(N)",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S016MMD/2026",
+        "description": "(moment(p) + moment(pbar)) / mu(p)",
+        "pdg_values": [
+          {
+            "value": 2.0E-9,
+            "error_positive": 4.0E-9,
+            "error_negative": 4.0E-9,
+            "value_text": "(2+-4)E-9",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S016EDM/2026",
+        "description": "p ELECTRIC DIPOLE MOMENT",
+        "pdg_values": [
+          {
+            "value": 2.1E-25,
+            "value_text": "<2.1 E-25",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "unit": "e cm",
+            "type": "BEST LIMIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S016EPL/2026",
+        "description": "p ELECTRIC POLARIZABILITY alpha_p",
+        "pdg_values": [
+          {
+            "value": 0.001149583094341396,
+            "error_positive": 3.688472931861203E-5,
+            "error_negative": 3.752384031950513E-5,
+            "value_text": "0.00115+-0.00004",
+            "unit": "fm**3",
+            "scale_factor": 1.084286,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S016MPL/2026",
+        "description": "p MAGNETIC POLARIZABILITY beta_p",
+        "pdg_values": [
+          {
+            "value": 2.313596341315436E-4,
+            "error_positive": 2.877115933265485E-5,
+            "error_negative": 2.934517185695601E-5,
+            "value_text": "(2.31+-0.29)E-4",
+            "unit": "fm**3",
+            "scale_factor": 1.094617,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S016A00/2026",
+        "description": "p SPIN POLARIZABILITY gamma_{E1E1}",
+        "pdg_values": [
+          {
+            "value": -3.0E-4,
+            "error_positive": 7.211102550927979E-5,
+            "error_negative": 7.211102550927979E-5,
+            "value_text": "(-3.0+-0.7)E-4",
+            "unit": "fm**4",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S016A01/2026",
+        "description": "p SPIN POLARIZABILITY gamma_{M1M1}",
+        "pdg_values": [
+          {
+            "value": 3.7E-4,
+            "error_positive": 5.099019513592785E-5,
+            "error_negative": 5.099019513592785E-5,
+            "value_text": "(3.7+-0.5)E-4",
+            "unit": "fm**4",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S016A02/2026",
+        "description": "p SPIN POLARIZABILITY gamma_{E1M2}",
+        "pdg_values": [
+          {
+            "value": -1.2E-4,
+            "error_positive": 1.044030650891055E-4,
+            "error_negative": 1.044030650891055E-4,
+            "value_text": "(-1.2+-1.0)E-4",
+            "unit": "fm**4",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S016A03/2026",
+        "description": "p SPIN POLARIZABILITY gamma_{M1E2}",
+        "pdg_values": [
+          {
+            "value": 2.0E-4,
+            "error_positive": 8.062257748298549E-5,
+            "error_negative": 8.062257748298549E-5,
+            "value_text": "(2.0+-0.8)E-4",
+            "unit": "fm**4",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S016CR/2026",
+        "description": "p CHARGE RADIUS",
+        "pdg_values": [
+          {
+            "value": 0.84075,
+            "error_positive": 6.4E-4,
+            "error_negative": 6.4E-4,
+            "value_text": "0.8407+-0.0006",
+            "unit": "fm",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S016MCR/2026",
+        "description": "p MAGNETIC RADIUS",
+        "pdg_values": [
+          {
+            "value": 0.851,
+            "error_positive": 0.026,
+            "error_negative": 0.026,
+            "value_text": "0.851+-0.026",
+            "unit": "fm",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S016T/2026",
+        "description": "p MEAN LIFE",
+        "pdg_values": [
+          {
+            "value": 9.0E29,
+            "value_text": ">9 E29",
+            "is_limit": true,
+            "is_lower_limit": true,
+            "unit": "years",
+            "confidence_level": 90.0,
+            "type": "BEST LIMIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S016TA/2026",
+        "description": "pbar MEAN LIFE"
+      }
+    ],
+    "branching_fractions": [
+      {
+        "pdgid": "S016.6/2026",
+        "description": "N --> e+ pi",
+        "mode_number": 1,
+        "section": "Antilepton + meson",
+        "pdg_values": [
+          {
+            "value_text": ">5300 n, >24000 p",
+            "is_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR LIMIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S016.7/2026",
+        "description": "N --> mu+ pi",
+        "mode_number": 2,
+        "section": "Antilepton + meson",
+        "pdg_values": [
+          {
+            "value_text": ">3500 n, >16000 p",
+            "is_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR LIMIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S016.10/2026",
+        "description": "N --> nu pi",
+        "mode_number": 3,
+        "section": "Antilepton + meson",
+        "pdg_values": [
+          {
+            "value_text": ">1100 n, > 390 p",
+            "is_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR LIMIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S016.22/2026",
+        "description": "p --> e+ eta",
+        "mode_number": 4,
+        "section": "Antilepton + meson",
+        "pdg_values": [
+          {
+            "value_text": ">10000",
+            "is_limit": true,
+            "is_lower_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR LIMIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S016.23/2026",
+        "description": "p --> mu+ eta",
+        "mode_number": 5,
+        "section": "Antilepton + meson",
+        "pdg_values": [
+          {
+            "value_text": ">4700",
+            "is_limit": true,
+            "is_lower_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR LIMIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S016.24/2026",
+        "description": "n --> nu eta",
+        "mode_number": 6,
+        "section": "Antilepton + meson",
+        "pdg_values": [
+          {
+            "value_text": ">158",
+            "is_limit": true,
+            "is_lower_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR LIMIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S016.14/2026",
+        "description": "N --> e+ rho",
+        "mode_number": 7,
+        "section": "Antilepton + meson",
+        "pdg_values": [
+          {
+            "value_text": ">217 n, >720 p",
+            "is_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR LIMIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S016.15/2026",
+        "description": "N --> mu+ rho",
+        "mode_number": 8,
+        "section": "Antilepton + meson",
+        "pdg_values": [
+          {
+            "value_text": ">228 n, >570 p",
+            "is_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR LIMIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S016.25/2026",
+        "description": "N --> nu rho",
+        "mode_number": 9,
+        "section": "Antilepton + meson",
+        "pdg_values": [
+          {
+            "value_text": ">19 n, >162 p",
+            "is_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR LIMIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S016.12/2026",
+        "description": "p --> e+ omega",
+        "mode_number": 10,
+        "section": "Antilepton + meson",
+        "pdg_values": [
+          {
+            "value_text": ">1600",
+            "is_limit": true,
+            "is_lower_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR LIMIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S016.13/2026",
+        "description": "p --> mu+ omega",
+        "mode_number": 11,
+        "section": "Antilepton + meson",
+        "pdg_values": [
+          {
+            "value_text": ">2800",
+            "is_limit": true,
+            "is_lower_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR LIMIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S016.26/2026",
+        "description": "n --> nu omega",
+        "mode_number": 12,
+        "section": "Antilepton + meson",
+        "pdg_values": [
+          {
+            "value_text": ">108",
+            "is_limit": true,
+            "is_lower_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR LIMIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S016.8/2026",
+        "description": "N --> e+ K",
+        "mode_number": 13,
+        "section": "Antilepton + meson",
+        "pdg_values": [
+          {
+            "value_text": ">17 n, >1000 p",
+            "is_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR LIMIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S016.50/2026",
+        "description": "p --> e+ K0S",
+        "mode_number": 14,
+        "section": "Antilepton + meson",
+        "pdg_values": "no summary value"
+      },
+      {
+        "pdgid": "S016.51/2026",
+        "description": "p --> e+ K0L",
+        "mode_number": 15,
+        "section": "Antilepton + meson",
+        "pdg_values": "no summary value"
+      },
+      {
+        "pdgid": "S016.9/2026",
+        "description": "N --> mu+ K",
+        "mode_number": 16,
+        "section": "Antilepton + meson",
+        "pdg_values": [
+          {
+            "value_text": ">26 n, >4500 p",
+            "is_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR LIMIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S016.52/2026",
+        "description": "p --> mu+ K0S",
+        "mode_number": 17,
+        "section": "Antilepton + meson",
+        "pdg_values": "no summary value"
+      },
+      {
+        "pdgid": "S016.53/2026",
+        "description": "p --> mu+ K0L",
+        "mode_number": 18,
+        "section": "Antilepton + meson",
+        "pdg_values": "no summary value"
+      },
+      {
+        "pdgid": "S016.11/2026",
+        "description": "N --> nu K",
+        "mode_number": 19,
+        "section": "Antilepton + meson",
+        "pdg_values": [
+          {
+            "value_text": ">86 n, >5900 p",
+            "is_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR LIMIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S016.99/2026",
+        "description": "n --> nu K0S",
+        "mode_number": 20,
+        "section": "Antilepton + meson",
+        "pdg_values": [
+          {
+            "value_text": ">1560",
+            "is_limit": true,
+            "is_lower_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR LIMIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S016.34/2026",
+        "description": "p --> e+ K^*(892)0",
+        "mode_number": 21,
+        "section": "Antilepton + meson",
+        "pdg_values": [
+          {
+            "value_text": ">84",
+            "is_limit": true,
+            "is_lower_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR LIMIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S016.18/2026",
+        "description": "N --> nu K^*(892)",
+        "mode_number": 22,
+        "section": "Antilepton + meson",
+        "pdg_values": [
+          {
+            "value_text": ">78 n, >51 p",
+            "is_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR LIMIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S016.56/2026",
+        "description": "p --> e+ pi+ pi-",
+        "mode_number": 23,
+        "section": "Antilepton + mesons",
+        "pdg_values": [
+          {
+            "value_text": ">82",
+            "is_limit": true,
+            "is_lower_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR LIMIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S016.57/2026",
+        "description": "p --> e+ pi0 pi0",
+        "mode_number": 24,
+        "section": "Antilepton + mesons",
+        "pdg_values": [
+          {
+            "value_text": ">147",
+            "is_limit": true,
+            "is_lower_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR LIMIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S016.58/2026",
+        "description": "n --> e+ pi- pi0",
+        "mode_number": 25,
+        "section": "Antilepton + mesons",
+        "pdg_values": [
+          {
+            "value_text": ">52",
+            "is_limit": true,
+            "is_lower_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR LIMIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S016.48/2026",
+        "description": "p --> mu+ pi+ pi-",
+        "mode_number": 26,
+        "section": "Antilepton + mesons",
+        "pdg_values": [
+          {
+            "value_text": ">133",
+            "is_limit": true,
+            "is_lower_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR LIMIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S016.59/2026",
+        "description": "p --> mu+ pi0 pi0",
+        "mode_number": 27,
+        "section": "Antilepton + mesons",
+        "pdg_values": [
+          {
+            "value_text": ">101",
+            "is_limit": true,
+            "is_lower_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR LIMIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S016.60/2026",
+        "description": "n --> mu+ pi- pi0",
+        "mode_number": 28,
+        "section": "Antilepton + mesons",
+        "pdg_values": [
+          {
+            "value_text": ">74",
+            "is_limit": true,
+            "is_lower_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR LIMIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S016.61/2026",
+        "description": "n --> e+ K0 pi-",
+        "mode_number": 29,
+        "section": "Antilepton + mesons",
+        "pdg_values": [
+          {
+            "value_text": ">18",
+            "is_limit": true,
+            "is_lower_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR LIMIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S016.29/2026",
+        "description": "n --> e- pi+",
+        "mode_number": 30,
+        "section": "Lepton + meson",
+        "pdg_values": [
+          {
+            "value_text": ">65",
+            "is_limit": true,
+            "is_lower_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR LIMIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S016.30/2026",
+        "description": "n --> mu- pi+",
+        "mode_number": 31,
+        "section": "Lepton + meson",
+        "pdg_values": [
+          {
+            "value_text": ">49",
+            "is_limit": true,
+            "is_lower_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR LIMIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S016.31/2026",
+        "description": "n --> e- rho+",
+        "mode_number": 32,
+        "section": "Lepton + meson",
+        "pdg_values": [
+          {
+            "value_text": ">62",
+            "is_limit": true,
+            "is_lower_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR LIMIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S016.32/2026",
+        "description": "n --> mu- rho+",
+        "mode_number": 33,
+        "section": "Lepton + meson",
+        "pdg_values": [
+          {
+            "value_text": ">7",
+            "is_limit": true,
+            "is_lower_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR LIMIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S016.33/2026",
+        "description": "n --> e- K+",
+        "mode_number": 34,
+        "section": "Lepton + meson",
+        "pdg_values": [
+          {
+            "value_text": ">32",
+            "is_limit": true,
+            "is_lower_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR LIMIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S016.35/2026",
+        "description": "n --> mu- K+",
+        "mode_number": 35,
+        "section": "Lepton + meson",
+        "pdg_values": [
+          {
+            "value_text": ">57",
+            "is_limit": true,
+            "is_lower_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR LIMIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S016.47/2026",
+        "description": "p --> e- pi+ pi+",
+        "mode_number": 36,
+        "section": "Lepton + mesons",
+        "pdg_values": [
+          {
+            "value_text": ">30",
+            "is_limit": true,
+            "is_lower_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR LIMIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S016.39/2026",
+        "description": "n --> e- pi+ pi0",
+        "mode_number": 37,
+        "section": "Lepton + mesons",
+        "pdg_values": [
+          {
+            "value_text": ">29",
+            "is_limit": true,
+            "is_lower_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR LIMIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S016.49/2026",
+        "description": "p --> mu- pi+ pi+",
+        "mode_number": 38,
+        "section": "Lepton + mesons",
+        "pdg_values": [
+          {
+            "value_text": ">17",
+            "is_limit": true,
+            "is_lower_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR LIMIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S016.40/2026",
+        "description": "n --> mu- pi+ pi0",
+        "mode_number": 39,
+        "section": "Lepton + mesons",
+        "pdg_values": [
+          {
+            "value_text": ">34",
+            "is_limit": true,
+            "is_lower_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR LIMIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S016.41/2026",
+        "description": "p --> e- pi+ K+",
+        "mode_number": 40,
+        "section": "Lepton + mesons",
+        "pdg_values": [
+          {
+            "value_text": ">75",
+            "is_limit": true,
+            "is_lower_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR LIMIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S016.42/2026",
+        "description": "p --> mu- pi+ K+",
+        "mode_number": 41,
+        "section": "Lepton + mesons",
+        "pdg_values": [
+          {
+            "value_text": ">245",
+            "is_limit": true,
+            "is_lower_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR LIMIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S016.3/2026",
+        "description": "p --> e+ gamma",
+        "mode_number": 42,
+        "section": "Antilepton + photon(s)",
+        "pdg_values": [
+          {
+            "value_text": ">670",
+            "is_limit": true,
+            "is_lower_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR LIMIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S016.4/2026",
+        "description": "p --> mu+ gamma",
+        "mode_number": 43,
+        "section": "Antilepton + photon(s)",
+        "pdg_values": [
+          {
+            "value_text": ">478",
+            "is_limit": true,
+            "is_lower_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR LIMIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S016.5/2026",
+        "description": "n --> nu gamma",
+        "mode_number": 44,
+        "section": "Antilepton + photon(s)",
+        "pdg_values": [
+          {
+            "value_text": ">550",
+            "is_limit": true,
+            "is_lower_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR LIMIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S016.54/2026",
+        "description": "p --> e+ gamma gamma",
+        "mode_number": 45,
+        "section": "Antilepton + photon(s)",
+        "pdg_values": [
+          {
+            "value_text": ">100",
+            "is_limit": true,
+            "is_lower_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR LIMIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S016.93/2026",
+        "description": "n --> nu gamma gamma",
+        "mode_number": 46,
+        "section": "Antilepton + photon(s)",
+        "pdg_values": [
+          {
+            "value_text": ">219",
+            "is_limit": true,
+            "is_lower_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR LIMIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S016.194/2026",
+        "description": "p --> e+ X",
+        "mode_number": 47,
+        "section": "Antilepton + single massless",
+        "pdg_values": [
+          {
+            "value_text": ">790",
+            "is_limit": true,
+            "is_lower_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR LIMIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S016.195/2026",
+        "description": "p --> mu+ X",
+        "mode_number": 48,
+        "section": "Antilepton + single massless",
+        "pdg_values": [
+          {
+            "value_text": ">410",
+            "is_limit": true,
+            "is_lower_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR LIMIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S016.16/2026",
+        "description": "p --> e+ e+ e-",
+        "mode_number": 49,
+        "section": "Three (or more) leptons",
+        "pdg_values": [
+          {
+            "value_text": ">34000",
+            "is_limit": true,
+            "is_lower_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR LIMIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S016.45/2026",
+        "description": "p --> e+ mu+ mu-",
+        "mode_number": 50,
+        "section": "Three (or more) leptons",
+        "pdg_values": [
+          {
+            "value_text": ">9200",
+            "is_limit": true,
+            "is_lower_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR LIMIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S016.36/2026",
+        "description": "p --> e+ nu nu",
+        "mode_number": 51,
+        "section": "Three (or more) leptons",
+        "pdg_values": [
+          {
+            "value_text": ">170",
+            "is_limit": true,
+            "is_lower_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR LIMIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S016.27/2026",
+        "description": "n --> e+ e- nu",
+        "mode_number": 52,
+        "section": "Three (or more) leptons",
+        "pdg_values": [
+          {
+            "value_text": ">257",
+            "is_limit": true,
+            "is_lower_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR LIMIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S016.37/2026",
+        "description": "n --> mu+ e- nu",
+        "mode_number": 53,
+        "section": "Three (or more) leptons",
+        "pdg_values": [
+          {
+            "value_text": ">83",
+            "is_limit": true,
+            "is_lower_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR LIMIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S016.28/2026",
+        "description": "n --> mu+ mu- nu",
+        "mode_number": 54,
+        "section": "Three (or more) leptons",
+        "pdg_values": [
+          {
+            "value_text": ">79",
+            "is_limit": true,
+            "is_lower_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR LIMIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S016.55/2026",
+        "description": "p --> mu+ e+ e-",
+        "mode_number": 55,
+        "section": "Three (or more) leptons",
+        "pdg_values": [
+          {
+            "value_text": ">23000",
+            "is_limit": true,
+            "is_lower_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR LIMIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S016.196/2026",
+        "description": "p --> mu- e+ e+",
+        "mode_number": 56,
+        "section": "Three (or more) leptons",
+        "pdg_values": [
+          {
+            "value_text": ">19000",
+            "is_limit": true,
+            "is_lower_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR LIMIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S016.17/2026",
+        "description": "p --> mu+ mu+ mu-",
+        "mode_number": 57,
+        "section": "Three (or more) leptons",
+        "pdg_values": [
+          {
+            "value_text": ">10000",
+            "is_limit": true,
+            "is_lower_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR LIMIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S016.38/2026",
+        "description": "p --> mu+ nu nu",
+        "mode_number": 58,
+        "section": "Three (or more) leptons",
+        "pdg_values": [
+          {
+            "value_text": ">220",
+            "is_limit": true,
+            "is_lower_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR LIMIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S016.46/2026",
+        "description": "p --> e- mu+ mu+",
+        "mode_number": 59,
+        "section": "Three (or more) leptons",
+        "pdg_values": [
+          {
+            "value_text": ">11000",
+            "is_limit": true,
+            "is_lower_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR LIMIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S016.21/2026",
+        "description": "n --> 3nu",
+        "mode_number": 60,
+        "section": "Three (or more) leptons",
+        "pdg_values": [
+          {
+            "value_text": ">5 E-4",
+            "is_limit": true,
+            "is_lower_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR LIMIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S016.86/2026",
+        "description": "n --> 5nu",
+        "mode_number": 61,
+        "section": "Three (or more) leptons",
+        "pdg_values": "no summary value"
+      },
+      {
+        "pdgid": "S016.1/2026",
+        "description": "N --> e+ anything",
+        "mode_number": 62,
+        "section": "Inclusive modes",
+        "pdg_values": [
+          {
+            "value_text": ">0.6 n, p",
+            "is_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR LIMIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S016.2/2026",
+        "description": "N --> mu+ anything",
+        "mode_number": 63,
+        "section": "Inclusive modes",
+        "pdg_values": [
+          {
+            "value_text": ">12 n, p",
+            "is_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR LIMIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S016.20/2026",
+        "description": "N --> nu anything",
+        "mode_number": 64,
+        "section": "Inclusive modes",
+        "pdg_values": "no summary value"
+      },
+      {
+        "pdgid": "S016.19/2026",
+        "description": "N --> e+ pi0 anything",
+        "mode_number": 65,
+        "section": "Inclusive modes",
+        "pdg_values": [
+          {
+            "value_text": ">0.6 n, p",
+            "is_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR LIMIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S016.191/2026",
+        "description": "N --> 2 bodies, nu-free",
+        "mode_number": 66,
+        "section": "Inclusive modes",
+        "pdg_values": "no summary value"
+      },
+      {
+        "pdgid": "S016.62/2026",
+        "description": "p p --> pi+ pi+",
+        "mode_number": 67,
+        "section": "DeltaB = 2 dinucleon modes The following are lifetime limits per iron nucleus.",
+        "pdg_values": [
+          {
+            "value_text": ">72.2",
+            "is_limit": true,
+            "is_lower_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR LIMIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S016.63/2026",
+        "description": "p n --> pi+ pi0",
+        "mode_number": 68,
+        "section": "DeltaB = 2 dinucleon modes The following are lifetime limits per iron nucleus.",
+        "pdg_values": [
+          {
+            "value_text": ">170",
+            "is_limit": true,
+            "is_lower_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR LIMIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S016.64/2026",
+        "description": "n n --> pi+ pi-",
+        "mode_number": 69,
+        "section": "DeltaB = 2 dinucleon modes The following are lifetime limits per iron nucleus.",
+        "pdg_values": [
+          {
+            "value_text": ">0.7",
+            "is_limit": true,
+            "is_lower_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR LIMIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S016.65/2026",
+        "description": "n n --> pi0 pi0",
+        "mode_number": 70,
+        "section": "DeltaB = 2 dinucleon modes The following are lifetime limits per iron nucleus.",
+        "pdg_values": [
+          {
+            "value_text": ">404",
+            "is_limit": true,
+            "is_lower_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR LIMIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S016.193/2026",
+        "description": "p p --> K+ K+",
+        "mode_number": 71,
+        "section": "DeltaB = 2 dinucleon modes The following are lifetime limits per iron nucleus.",
+        "pdg_values": [
+          {
+            "value_text": ">170",
+            "is_limit": true,
+            "is_lower_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR LIMIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S016.66/2026",
+        "description": "p p --> e+ e+",
+        "mode_number": 72,
+        "section": "DeltaB = 2 dinucleon modes The following are lifetime limits per iron nucleus.",
+        "pdg_values": [
+          {
+            "value_text": ">5.8",
+            "is_limit": true,
+            "is_lower_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR LIMIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S016.67/2026",
+        "description": "p p --> e+ mu+",
+        "mode_number": 73,
+        "section": "DeltaB = 2 dinucleon modes The following are lifetime limits per iron nucleus.",
+        "pdg_values": [
+          {
+            "value_text": ">3.6",
+            "is_limit": true,
+            "is_lower_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR LIMIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S016.68/2026",
+        "description": "p p --> mu+ mu+",
+        "mode_number": 74,
+        "section": "DeltaB = 2 dinucleon modes The following are lifetime limits per iron nucleus.",
+        "pdg_values": [
+          {
+            "value_text": ">1.7",
+            "is_limit": true,
+            "is_lower_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR LIMIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S016.69/2026",
+        "description": "p n --> e+ nubar",
+        "mode_number": 75,
+        "section": "DeltaB = 2 dinucleon modes The following are lifetime limits per iron nucleus.",
+        "pdg_values": [
+          {
+            "value_text": ">260",
+            "is_limit": true,
+            "is_lower_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR LIMIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S016.70/2026",
+        "description": "p n --> mu+ nubar",
+        "mode_number": 76,
+        "section": "DeltaB = 2 dinucleon modes The following are lifetime limits per iron nucleus.",
+        "pdg_values": [
+          {
+            "value_text": ">200",
+            "is_limit": true,
+            "is_lower_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR LIMIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S016.192/2026",
+        "description": "p n --> tau+ nubar_tau",
+        "mode_number": 77,
+        "section": "DeltaB = 2 dinucleon modes The following are lifetime limits per iron nucleus.",
+        "pdg_values": [
+          {
+            "value_text": ">29",
+            "is_limit": true,
+            "is_lower_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR LIMIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S016.199/2026",
+        "description": "n n --> invisible",
+        "mode_number": 78,
+        "section": "DeltaB = 2 dinucleon modes The following are lifetime limits per iron nucleus.",
+        "pdg_values": [
+          {
+            "value_text": ">1.4",
+            "is_limit": true,
+            "is_lower_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR LIMIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S016.71/2026",
+        "description": "n n --> nu_e nubar_e",
+        "mode_number": 79,
+        "section": "DeltaB = 2 dinucleon modes The following are lifetime limits per iron nucleus.",
+        "pdg_values": [
+          {
+            "value_text": ">1.4",
+            "is_limit": true,
+            "is_lower_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR LIMIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S016.72/2026",
+        "description": "n n --> nu_mu nubar_mu",
+        "mode_number": 80,
+        "section": "DeltaB = 2 dinucleon modes The following are lifetime limits per iron nucleus.",
+        "pdg_values": [
+          {
+            "value_text": ">1.4",
+            "is_limit": true,
+            "is_lower_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR LIMIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S016.101/2026",
+        "description": "p n --> invisible",
+        "mode_number": 81,
+        "section": "DeltaB = 2 dinucleon modes The following are lifetime limits per iron nucleus.",
+        "pdg_values": [
+          {
+            "value_text": "> 0.06",
+            "is_limit": true,
+            "is_lower_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR LIMIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S016.100/2026",
+        "description": "p p --> invisible",
+        "mode_number": 82,
+        "section": "DeltaB = 2 dinucleon modes The following are lifetime limits per iron nucleus.",
+        "pdg_values": [
+          {
+            "value_text": "> 0.11",
+            "is_limit": true,
+            "is_lower_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR LIMIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S016.81/2026",
+        "description": "pbar --> e- gamma",
+        "mode_number": 83,
+        "section": "pbar DECAY MODES                 - - - - - - - - - - - - - - - - - - - - - - - - - - - -",
+        "pdg_values": [
+          {
+            "value_text": ">7 E5",
+            "is_limit": true,
+            "is_lower_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR LIMIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S016.87/2026",
+        "description": "pbar --> mu- gamma",
+        "mode_number": 84,
+        "section": "pbar DECAY MODES                 - - - - - - - - - - - - - - - - - - - - - - - - - - - -",
+        "pdg_values": [
+          {
+            "value_text": ">5 E4",
+            "is_limit": true,
+            "is_lower_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR LIMIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S016.82/2026",
+        "description": "pbar --> e- pi0",
+        "mode_number": 85,
+        "section": "pbar DECAY MODES                 - - - - - - - - - - - - - - - - - - - - - - - - - - - -",
+        "pdg_values": [
+          {
+            "value_text": ">4 E5",
+            "is_limit": true,
+            "is_lower_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR LIMIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S016.88/2026",
+        "description": "pbar --> mu- pi0",
+        "mode_number": 86,
+        "section": "pbar DECAY MODES                 - - - - - - - - - - - - - - - - - - - - - - - - - - - -",
+        "pdg_values": [
+          {
+            "value_text": ">5 E4",
+            "is_limit": true,
+            "is_lower_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR LIMIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S016.83/2026",
+        "description": "pbar --> e- eta",
+        "mode_number": 87,
+        "section": "pbar DECAY MODES                 - - - - - - - - - - - - - - - - - - - - - - - - - - - -",
+        "pdg_values": [
+          {
+            "value_text": ">2 E4",
+            "is_limit": true,
+            "is_lower_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR LIMIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S016.89/2026",
+        "description": "pbar --> mu- eta",
+        "mode_number": 88,
+        "section": "pbar DECAY MODES                 - - - - - - - - - - - - - - - - - - - - - - - - - - - -",
+        "pdg_values": [
+          {
+            "value_text": ">8 E3",
+            "is_limit": true,
+            "is_lower_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR LIMIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S016.84/2026",
+        "description": "pbar --> e- K0S",
+        "mode_number": 89,
+        "section": "pbar DECAY MODES                 - - - - - - - - - - - - - - - - - - - - - - - - - - - -",
+        "pdg_values": [
+          {
+            "value_text": ">900",
+            "is_limit": true,
+            "is_lower_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR LIMIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S016.90/2026",
+        "description": "pbar --> mu- K0S",
+        "mode_number": 90,
+        "section": "pbar DECAY MODES                 - - - - - - - - - - - - - - - - - - - - - - - - - - - -",
+        "pdg_values": [
+          {
+            "value_text": ">4 E3",
+            "is_limit": true,
+            "is_lower_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR LIMIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S016.85/2026",
+        "description": "pbar --> e- K0L",
+        "mode_number": 91,
+        "section": "pbar DECAY MODES                 - - - - - - - - - - - - - - - - - - - - - - - - - - - -",
+        "pdg_values": [
+          {
+            "value_text": ">9 E3",
+            "is_limit": true,
+            "is_lower_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR LIMIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S016.91/2026",
+        "description": "pbar --> mu- K0L",
+        "mode_number": 92,
+        "section": "pbar DECAY MODES                 - - - - - - - - - - - - - - - - - - - - - - - - - - - -",
+        "pdg_values": [
+          {
+            "value_text": ">7 E3",
+            "is_limit": true,
+            "is_lower_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR LIMIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S016.94/2026",
+        "description": "pbar --> e- gamma gamma",
+        "mode_number": 93,
+        "section": "pbar DECAY MODES                 - - - - - - - - - - - - - - - - - - - - - - - - - - - -",
+        "pdg_values": [
+          {
+            "value_text": ">2 E4",
+            "is_limit": true,
+            "is_lower_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR LIMIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S016.92/2026",
+        "description": "pbar --> mu- gamma gamma",
+        "mode_number": 94,
+        "section": "pbar DECAY MODES                 - - - - - - - - - - - - - - - - - - - - - - - - - - - -",
+        "pdg_values": [
+          {
+            "value_text": ">2 E4",
+            "is_limit": true,
+            "is_lower_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR LIMIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S016.96/2026",
+        "description": "pbar --> e- omega",
+        "mode_number": 95,
+        "section": "pbar DECAY MODES                 - - - - - - - - - - - - - - - - - - - - - - - - - - - -",
+        "pdg_values": [
+          {
+            "value_text": ">200",
+            "is_limit": true,
+            "is_lower_limit": true,
+            "confidence_level": 90.0,
+            "type": "OUR LIMIT"
+          }
+        ]
+      }
+    ]
+  }
+}
