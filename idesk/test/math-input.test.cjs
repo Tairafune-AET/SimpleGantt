@@ -19,6 +19,9 @@ test('parentheses stretch without duplicating explicit sizing or text punctuatio
   assert.equal(typeset('2¥*3'),'2\\cdot 3');
   assert.equal(typeset('2*3'),'2\\cdot 3');
   assert.equal(typeset('2\\times3'),'2\\times3');
+  assert.equal(typeset('\\text{D\\^{}*(2010)+-}'),'\\text{D\\^{}*(2010)+-}');
+  assert.equal(typeset('\\text{label * (a)}+2*3'),'\\text{label * (a)}+2\\cdot 3');
+  assert.equal(typeset('IDESKLITERAL0END+\\text{literal}'),'IDESKLITERAL0END+\\text{literal}');
 });
 test('energy constants convert dimensions and retain the requested electron-mass units',()=>{
   const si=Object.fromEntries(constants('J').map(item=>[item.id,item]));

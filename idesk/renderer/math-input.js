@@ -39,7 +39,11 @@ function normalizeMathInput(raw        )         {
 }
 
 function typesetMathInput(raw        )         {
-  const text=normalizeMathInput(raw),protectedPositions=new Set        (),pairs=new Set        (),stack         =[];
+  // Literal particle names may contain stars; they are not multiplication.
+  const literals         =[];
+  let marker='IDESKLITERAL';while(raw.includes(marker))marker+='X';
+  const masked=raw.replace(/\\(?:text|operatorname)\{(?:[^{}]|\{[^{}]*\})*\}/g,value=>{literals.push(value);return marker+(literals.length-1)+'END';});
+  const text=normalizeMathInput(masked).replace(new RegExp(marker+'(\\d+)END','g'),(_,i)=>literals[Number(i)]),protectedPositions=new Set        (),pairs=new Set        (),stack         =[];
   const controls=/\\(?:left|right|big|Big|bigl|bigr|Bigl|Bigr|biggl|biggr|Biggl|Biggr)\s*([()])/g;
   for(const match of text.matchAll(controls))protectedPositions.add(match.index +match[0].length-1);
   // Leave text-mode arguments alone; their parentheses are ordinary punctuation.

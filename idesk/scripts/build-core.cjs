@@ -29,14 +29,37 @@ fs.writeFileSync(path.join(root, 'desktop/gantt-model.cjs'),
   '\nmodule.exports = { parseGantt, initialGantt, decodeGantt };\n');
 // The sandboxed Gantt receives the same palette inline; it cannot fetch local CSS.
 const entryPath=path.join(root,'renderer/index.html');
-const entry=fs.readFileSync(entryPath,'utf8');
+let entry=fs.readFileSync(entryPath,'utf8');
+for(const [id,file,label] of [
+  ['smith','smith-B','Smith'],['plot','plot-A','Graph'],['analysis','analysis-A','Analysis'],
+  ['calc','calc-C','Calculator'],['rel','rel-01','Convertor'],['particle','particle-B','Particle Data'],
+  ['periodic','periodic-A','Periodic Table'],['gantt','gantt-A','Gantt'],
+]){
+  // Each final SVG stays an external local image, preserving its own gradients/IDs.
+  const svgPath=path.join(root,'renderer/assets/tools',file+'.svg');
+  if(!fs.existsSync(svgPath))throw Error('Missing final toolbar SVG: '+file);
+  const button=new RegExp('(<button[^>]*data-tab="'+id+'"[^>]*>)[\\s\\S]*?(</button>)');
+  if(!button.test(entry))throw Error('Missing toolbar button: '+id);
+  entry=entry.replace(button,(_,open,close)=>open.replace(/aria-label="[^"]*"/,'aria-label="'+label+'"').replace(/title="[^"]*"/,'title="'+label+'"')+'<span class="toolTile prism-tile" data-icon="'+file+'"><img src="assets/tools/'+file+'.svg" alt="" draggable="false" width="43" height="43"></span><span class="toolLabel">'+label+'</span>'+close);
+}
 const match=/frame\.srcdoc=("(?:\\.|[^"\\])*")/.exec(entry);
 if(!match)throw Error('Embedded Gantt entry not found');
 let child=JSON.parse(match[1]);
+const appVersion=JSON.parse(fs.readFileSync(path.join(root,'package.json'),'utf8')).version;
+child=child.replace(/version:"iDesk [0-9.]+"/,'version:"iDesk '+appVersion+'"');
 const themeStyle='<style id="idesk-shared-theme">'+fs.readFileSync(path.join(root,'renderer/theme.css'),'utf8')+'</style>';
 child=child.includes('<style id="idesk-shared-theme">')
   ?child.replace(/<style id="idesk-shared-theme">[\s\S]*?<\/style>/,themeStyle)
   :child.replace('</head>',themeStyle+'</head>');
+const ganttStyle='<style id="idesk-gantt-appearance">'+fs.readFileSync(path.join(root,'renderer/gantt-appearance.css'),'utf8')+'</style>';
+child=child.includes('<style id="idesk-gantt-appearance">')
+  ?child.replace(/<style id="idesk-gantt-appearance">[\s\S]*?<\/style>/,ganttStyle)
+  :child.replace('</head>',ganttStyle+'</head>');
+const languageScript='<script id="idesk-language">'+fs.readFileSync(path.join(root,'renderer/i18n.js'),'utf8')+'</script>';
+const controlsCss=fs.readFileSync(path.join(root,'renderer/ui.css'),'utf8').split('dialog{')[1].split('@media(max-width:760px)')[0];
+const controlsStyle='<style id="idesk-shared-controls">dialog{'+controlsCss+'</style>';
+child=child.includes('<style id="idesk-shared-controls">')?child.replace(/<style id="idesk-shared-controls">[\s\S]*?<\/style>/,()=>controlsStyle):child.replace('</head>',controlsStyle+'</head>');
+child=child.includes('<script id="idesk-language">')?child.replace(/<script id="idesk-language">[\s\S]*?<\/script>/,()=>languageScript):child.replace('</body>',languageScript+'</body>');
 const serialized=JSON.stringify(child).replace(/</g,'\\u003c');
 const updated=entry.slice(0,match.index)+'frame.srcdoc='+serialized+entry.slice(match.index+match[0].length);
-if(updated!==entry)fs.writeFileSync(entryPath,updated);
+if(updated!==fs.readFileSync(entryPath,'utf8'))fs.writeFileSync(entryPath,updated);

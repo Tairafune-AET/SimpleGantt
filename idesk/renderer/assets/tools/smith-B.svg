@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="url(#prism-smith-ink)" stroke-width="1.86" stroke-linecap="round" stroke-linejoin="round"><defs><linearGradient id="prism-smith-ink" gradientUnits="userSpaceOnUse" x1="4" y1="3" x2="20" y2="22"><stop offset="0" stop-color="#e2fcff"/><stop offset="0.28" stop-color="#85ecff"/><stop offset="0.76" stop-color="#3c89df"/><stop offset="1" stop-color="#9df5ff"/></linearGradient><linearGradient id="prism-smith-grid" gradientUnits="userSpaceOnUse" x1="3" y1="4" x2="20" y2="20"><stop offset="0" stop-color="#e2fcff"/><stop offset="0.41" stop-color="#85ecff"/><stop offset="1" stop-color="#3c89df"/></linearGradient></defs><circle cx="12" cy="12" r="9" stroke="url(#prism-smith-grid)" stroke-width="1.02" opacity=".76"/>
+<g stroke="url(#prism-smith-grid)" stroke-width=".65" opacity=".4">
+<circle cx="16.5" cy="12" r="4.5"/><circle cx="18" cy="12" r="3"/>
+<path d="M3 12h18M7 4.53A14 14 0 0 0 21 12M7 19.47A14 14 0 0 1 21 12"/>
+</g>
+<path stroke-width="1.42" d="M10.1 16.2C13.45 17.1 17 14.45 16.75 10.75C16.49 7.8 14.07 6.18 11.55 6.34C8.14 6.47 5.2 9 5.45 12.65C5.72 16.76 9.1 18.94 12.03 18.75C14.52 18.63 16.6 16.4 15.98 13.95C15.51 11.97 13.93 10.92 12.57 11.9C11.38 12.76 11.15 14.39 12.52 15.34C14.35 16.59 18.14 15 19.1 11.86"/></svg>

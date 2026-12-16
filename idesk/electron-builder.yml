@@ -4,6 +4,7 @@ asar: true
 npmRebuild: false
 directories:
   output: release
+  buildResources: build
 publish: null
 files:
   - 'desktop/*.cjs'
@@ -12,7 +13,18 @@ files:
   - 'renderer/gantt-controls.js'
   - 'renderer/theme.css'
   - 'renderer/theme.js'
+  - 'renderer/prism.css'
+  - 'renderer/lit-toolbar.css'
+  - 'renderer/ui.css'
+  - 'renderer/ui.js'
+  - 'renderer/i18n.js'
+  - 'renderer/source-links.js'
+  - 'renderer/assets/tools/*.svg'
+  - 'build/iDesk-Prism.png'
+  - 'build/iDesk-Prism.ico'
+  - 'build/iDesk-Prism.icns'
   - 'renderer/motion.js'
+  - 'renderer/drop.js'
   - 'renderer/motion.css'
   - 'renderer/copy.js'
   - 'renderer/math-input.js'
@@ -28,12 +40,14 @@ files:
   - 'package.json'
   - '!node_modules{,/**/*}'
 mac:
+  icon: build/iDesk-Prism.icns
   target:
     - target: dmg
       arch: [arm64, x64]
   category: public.app-category.productivity
   artifactName: 'iDesk-macOS-${arch}-${version}.${ext}'
 win:
+  icon: build/iDesk-Prism.ico
   target:
     - target: nsis
       arch: [x64]

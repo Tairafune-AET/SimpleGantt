@@ -35,5 +35,7 @@ test('frequency, angular frequency and wavelength use 2pi and every advertised s
 test('energy conversion preserves exact defining factors, signs, zero and finite limits',()=>{
  assert.equal(p.convertEnergy(1,'eV','J'),1.602176634e-19);close(p.convertEnergy(1,'MeV','eV'),1e6);
  close(p.convertEnergy(p.convertEnergy(-7,'J','GeV'),'GeV','J'),-7);assert.equal(p.convertEnergy(0,'J','eV'),0);
+ for(const [unit,scale] of Object.entries({kJ:1e3,MJ:1e6,GJ:1e9,mJ:1e-3,'μJ':1e-6,nJ:1e-9}))close(p.convertEnergy(2,unit,'J'),2*scale);
+ close(p.convertEnergy(1,'TeV','GeV'),1000);
  assert.throws(()=>p.convertEnergy(Number.MAX_VALUE,'J','eV'));assert.throws(()=>p.convertEnergy(Number.MIN_VALUE,'eV','J'));assert.throws(()=>p.convertEnergy(1,'invalid','J'));
 });

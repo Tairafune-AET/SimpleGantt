@@ -26,7 +26,7 @@ function masslessParticle(value       ,kind            ){
  return {beta:1,velocity:speedOfLight,gamma:null,energy,momentum:energy,frequency};
 }
 function convertEnergy(value       ,from       ,to       ){
- const factors={eV:joulesPerEV,keV:1e3*joulesPerEV,MeV:1e6*joulesPerEV,GeV:1e9*joulesPerEV,J:1};
+ const factors={eV:joulesPerEV,keV:1e3*joulesPerEV,MeV:1e6*joulesPerEV,GeV:1e9*joulesPerEV,TeV:1e12*joulesPerEV,J:1,kJ:1e3,MJ:1e6,GJ:1e9,mJ:1e-3,'μJ':1e-6,nJ:1e-9};
  if(!Object.hasOwn(factors,from)||!Object.hasOwn(factors,to))throw Error('未対応のエネルギー単位です。');
  finite([value]);const result=value*(factors[from]/factors[to]);finite([result]);
  if(value!==0&&result===0)throw Error('計算可能な数値範囲を下回っています。');return result;

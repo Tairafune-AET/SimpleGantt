@@ -4,13 +4,13 @@
   let frame=0;
   const element=name=>document.createElementNS(namespace,name);
   const operator=node=>node.localName==='mo'&&/^[+−=⋅×,;]$/.test(node.textContent.trim());
-  function wrap(row,available){
+  function wrap(row,available,align='left'){
     const nodes=[...row.children];
     if(nodes.length<3||!nodes.some(operator))return;
     const chunks=[];let chunk=[];
     for(const node of nodes){if(operator(node)&&chunk.length){chunks.push(chunk);chunk=[];}chunk.push(node);}
     if(chunk.length)chunks.push(chunk);if(chunks.length<2)return;
-    const table=element('mtable');table.setAttribute('columnalign','left');table.setAttribute('rowspacing','.3em');row.replaceChildren(table);
+    const table=element('mtable');table.setAttribute('columnalign',align);table.setAttribute('rowspacing','.3em');row.replaceChildren(table);
     const next=()=>{const tr=element('mtr'),cell=element('mtd'),content=element('mrow');cell.append(content);tr.append(cell);table.append(tr);return content;};
     let current=next(),count=0;
     for(const term of chunks){
@@ -31,7 +31,7 @@
     const initial=width();let scale=Math.min(1,available/Math.max(initial,1));
     scale=Math.max(.72,scale);content.style.fontSize=scale+'em';
     if(width()>available+1){
-      for(const row of [...math.querySelectorAll('mrow')].reverse())if(row.getBoundingClientRect().width>available)wrap(row,available);
+      for(const row of [...math.querySelectorAll('mrow')].reverse())if(row.getBoundingClientRect().width>available)wrap(row,available,node.dataset.mathAlign||'left');
       node.dataset.mathWrapped=String(!!math.querySelector('mtable'));
       if(width()>available+1){scale*=available/width();content.style.fontSize=scale+'em';}
     }else delete node.dataset.mathWrapped;
@@ -45,7 +45,7 @@
   }
   const observer=new ResizeObserver(entries=>{for(const entry of entries)schedule(entry.target);});
   function register(node){
-    node.classList.add('mathHost');states.set(node,{html:node.innerHTML,width:-1});observer.observe(node);observed.add(node);fit(node,true);schedule(node);
+    node.classList.add('mathHost');if(node.parentElement.closest('[data-math-align]'))node.dataset.mathAlign=node.parentElement.closest('[data-math-align]').dataset.mathAlign;states.set(node,{html:node.innerHTML,width:-1});observer.observe(node);observed.add(node);fit(node,true);schedule(node);
   }
   function fitAll(){for(const node of document.querySelectorAll('.mathHost'))fit(node,true);}
   document.addEventListener('DOMContentLoaded',()=>{document.fonts.ready.then(fitAll);});

@@ -25,16 +25,16 @@ export function integrateFourier(real:(x:number)=>number,n:number,from:number,to
   const A=Array(n+1).fill(0),B=Array(n+1).fill(0);let avgAbs=0;
   for(let i=0;i<m;i++){
    const u=(i+.5)/m,y=real(from+u*T);
-   if(!Number.isFinite(y))throw Error('指定した周期に実数値を計算できない点があるよ。');
+   if(!Number.isFinite(y))throw Error('指定した周期区間に実数値を計算できない点があります。');
    const w=y/m;A[0]+=w;avgAbs+=Math.abs(w);
    for(let k=1;k<=n;k++){const t=k*2*Math.PI*u;A[k]+=2*w*Math.cos(t);B[k]+=2*w*Math.sin(t);}
   }
-  if(!A.concat(B,avgAbs).every(Number.isFinite))throw Error('係数が計算範囲を超えたよ。');
+  if(!A.concat(B,avgAbs).every(Number.isFinite))throw Error('係数が計算可能な範囲を超えました。');
   return {A,B,avgAbs};
  }
  const coarse=estimate(2048),fine=estimate(4096),{A,B,avgAbs}=fine;
  const delta=Math.max(Math.abs(avgAbs-coarse.avgAbs),...A.map((a,k)=>Math.abs(a-coarse.A[k])),...B.map((b,k)=>Math.abs(b-coarse.B[k])));
- if(delta>0.055*Math.max(avgAbs,coarse.avgAbs,Number.MIN_VALUE))throw Error('積分の分割数を増やすと値が大きく変わったよ。周期区間内の特異点や振動を確認してね。');
+ if(delta>0.055*Math.max(avgAbs,coarse.avgAbs,Number.MIN_VALUE))throw Error('積分の分割数を増やしても結果が安定しません。周期区間内の特異点・振動を確認してください。');
  return {...fine,delta};
 }
 
@@ -69,7 +69,7 @@ function sMultiply(a,b){
 function collectAdditive(a,b,op){
  const terms=new Map();let numeric=0,length=0;
  function take(t,sgn){
-  if(++length>1300)throw Error('式が長すぎるため表示できないよ。');
+  if(++length>1300)throw Error('式が長すぎるため表示できません。');
   if(t.type==='binary'&&(t.op==='+'||t.op==='-')){take(t.a,sgn);take(t.b,t.op==='-'?-sgn:sgn);return}
   if(t.type==='binary'&&t.op==='*'&&t.a.type==='number'){const r=t.a.x;take(t.b,sgn*r);return}
   if(t.type==='number'){numeric+=sgn*t.x;return}
@@ -157,7 +157,7 @@ export const unicodePower=n=>String(n).replace(/[0-9-]/g,c=>'⁰¹²³⁴⁵⁶�
 export function toMath(root){
  let budget=1300;
  function write(n){
-  if(--budget<=0)throw Error('式が長すぎるため、この階数の記号式は表示できないよ。');
+  if(--budget<=0)throw Error('式が長すぎるため、この階数の記号式は表示できません。');
   if(n.type==='number')return {s:String(n.x).replace(/^-/,'−'),p:n.x<0?2:9};
   if(n.type==='var'||n.type==='symbol')return {s:n.x==='pi'?'π':n.x,p:9};
   if(n.type==='call'){

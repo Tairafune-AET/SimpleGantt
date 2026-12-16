@@ -4,13 +4,14 @@
 /** Reference-data semantics are independent of DOM and network access. */
 function particleConverterInput(p    ){
  if(p.mcid===22)return {kind:'massless',massMeV:null};
+ if(p.converterDisabled)return null;
  const mass=p.m;
  if(!mass||mass.limit_type||!(mass.value>0)||!Number.isFinite(mass.value))return null;
  const scales={eV:1e-6,MeV:1,GeV:1e3};
  if(!Object.hasOwn(scales,mass.unit_text))return null;
  return {kind:'massive',massMeV:mass.value*scales[mass.unit_text]};
 }
-function particleValue(property    ,kind        ){
+function particleValue(property    ,kind            ){
  if(!property)return 'No data to show';
  const unit=property.unit_text==='years'?'年':property.unit_text+(kind==='m'?'/c²':'');
  return property.display_value_text.replaceAll('+-',' ± ')+(property.display_power_of_ten?' × 10^'+property.display_power_of_ten:'')+' '+unit;
@@ -40,7 +41,7 @@ function validateReference(data    ){
  const ids=new Set(),pdgIds=new Set(),symbols=new Set();
  for(const p of data.catalog){
   if(!Number.isInteger(p.mcid)||ids.has(p.mcid)||pdgIds.has(p.pid))throw Error('粒子IDが不正または重複しています。');ids.add(p.mcid);pdgIds.add(p.pid);
-  for(const value of [p.m,p.t])if(value){
+  for(const value of [p.m,p.t,p.w])if(value){
    if(!Number.isFinite(value.value)||!(value.value>=0)||typeof value.display_value_text!=='string'||!Number.isInteger(value.display_power_of_ten))throw Error('粒子の物理量が不正です。');
    if(value.limit_type&&!['U','L'].includes(value.limit_type))throw Error('上限・下限の種類が不正です。');
   }

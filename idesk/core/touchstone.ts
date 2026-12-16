@@ -37,7 +37,7 @@ export function parseTouchstone(text: string, filename: string) {
   }
   const width = 1 + 2 * ports * ports;
   if (!tokens.length || tokens.length % width) throw Error('データの列数が一致しません。欠損・ノイズデータは未対応です。');
-  if (tokens.length / width > 20000) throw Error('この段階では20,000点まで対応しています。');
+  if (tokens.length / width > 20000) throw Error('読み込めるデータは20,000点までです。');
   const traces: Record<string, { frequencyHz: number; re: number; im: number }[]> = {};
   for (let row = 1; row <= ports; row++) for (let col = 1; col <= ports; col++) traces[`S${row}${col}`] = [];
   let previous = -1;

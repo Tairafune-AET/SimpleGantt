@@ -76,13 +76,20 @@
     }
   }
   const leave=node=>play(node,[{opacity:getComputedStyle(node).opacity},{opacity:0}],200)?.finished.catch(()=>{});
-  window.iDeskMotion=Object.freeze({enter,tool,frame,flush,cancel,tween,finish,remove,leave});
+  function insert(node){
+    const height=node.getBoundingClientRect().height,style=getComputedStyle(node);
+    return play(node,[
+      {height:'0px',paddingTop:'0px',paddingBottom:'0px',opacity:0,overflow:'clip',transform:'translateY(-8px)'},
+      {height:height+'px',paddingTop:style.paddingTop,paddingBottom:style.paddingBottom,opacity:1,overflow:'clip',transform:'none'},
+    ],340);
+  }
+  window.iDeskMotion=Object.freeze({enter,tool,frame,flush,cancel,tween,finish,remove,leave,insert});
   document.addEventListener('DOMContentLoaded',()=>{
     const tools=[...document.querySelectorAll('main > section')].filter(node=>node.id!=='gantt');
     const shown=tools.find(node=>!node.hidden);if(shown)enter(shown);
     // Gantt-style sliding selection markers in the common dock and mode groups.
     const groups=new Map();
-    for(const [selector,attribute] of [['[data-tab]','aria-current'],['[data-analysis]','aria-pressed'],['[data-conv]','aria-pressed'],['.sourceTabs button','aria-pressed']]){
+    for(const [selector,attribute] of [['[data-tab]','aria-current'],['[data-analysis]','aria-pressed'],['[data-conv]','aria-pressed'],['[data-angle]','aria-pressed'],['[data-energy-unit]','aria-pressed'],['[data-temperature-unit]','aria-pressed'],['.sourceTabs button','aria-pressed']]){
       for(const button of document.querySelectorAll(selector))groups.set(button.parentElement,{selector,attribute});
     }
     for(const [group,{selector,attribute}] of groups){

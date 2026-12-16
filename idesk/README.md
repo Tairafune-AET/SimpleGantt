@@ -1,8 +1,12 @@
 # iDesk | デスクトップアプリ
 
-現在のUI固定版と復元方法は [docs/BASELINE.md](docs/BASELINE.md)、元の実装計画に対する進捗は [docs/PLAN_STATUS.md](docs/PLAN_STATUS.md) を参照してください。Graph・電卓・数式解析・Convertorの計算コア分離と、粒子／周期表のオフライン参照整理、GanttのPNG保存、単体51件／Windowsの画面連携試験まで完了しています。参照データの出典と未確認範囲は [docs/DATA_SOURCES.md](docs/DATA_SOURCES.md) に記録しています。
+0.1.3の操作UI・日本語／英語対応は [docs/UPDATE-0.1.3.md](docs/UPDATE-0.1.3.md) を参照してください。
 
-v13のデザインを変えず、研究用の各ツールを **同じソースから macOS・Windows に配布する** ための開発用プロジェクト。Research Gantt と同じ Electron / electron-builder を採用。既存 Gantt のリポジトリ・アプリ・保存データは変更しない。
+0.1.2のLit Toolbar適用内容と確認範囲は [docs/UPDATE-0.1.2.md](docs/UPDATE-0.1.2.md) を参照してください。
+
+現在のUI固定版と復元方法は [docs/BASELINE.md](docs/BASELINE.md)、元の実装計画に対する進捗は [docs/PLAN_STATUS.md](docs/PLAN_STATUS.md) を参照してください。Graph・電卓・数式解析・Convertorの計算コア分離と、粒子／周期表のオフライン参照整理、GanttのPNG保存、単体52件／Windowsの画面連携試験まで完了しています。参照データの出典と未確認範囲は [docs/DATA_SOURCES.md](docs/DATA_SOURCES.md) に記録しています。
+
+v13の操作仕様を基準に、承認済みのPrismとLiquid Glassの意匠を適用し、研究用の各ツールを **同じソースから macOS・Windows に配布する** ための開発用プロジェクト。Research Gantt と同じ Electron / electron-builder を採用。既存 Gantt のリポジトリ・アプリ・保存データは変更しない。
 
 このフォルダは開発用ソースであり、インストーラーではない。開発用のデスクトップ枠と、v13を基準にした画面を同梱している。v13の画面を使って操作を確認できるが、各ツールの製品実装はこれから。Smith chartは第1段階として **Touchstone 1.x（.s1p/.s2p/.s4p）の実データ読込** を追加済み。TXT・2.xは未対応。Smith chartは起動時に空で、ファイルを読み込むと描画します。進捗と操作確認は [docs/PROGRESS.md](docs/PROGRESS.md) を参照。
 
@@ -44,3 +48,5 @@ Ganttは専用JSON保存と確認付きインポートに対応しました。�
 ## 元のスターターで確認済み（実装開始前）
 
 Linux x64 のクラウドで、単体テスト4件と、開発版・パッケージ済みの両方で起動テストに合格。パッケージはデスクトップの入口・設定・v13の画面のみ。MacとWindowsでのビルド・署名・実機確認は未実施。
+
+0.1.1の調整内容は [docs/UPDATE-0.1.1.md](docs/UPDATE-0.1.1.md) を参照してください。

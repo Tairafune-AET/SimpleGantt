@@ -1,0 +1,66 @@
+/* Approved Prism surfaces and final tool motifs. No review controls. */
+body{background:var(--bg)}
+.toolbar,.panel{background:var(--panel);border:1px solid var(--line);border-radius:13px;box-shadow:none;backdrop-filter:none}
+.panelhead{background:var(--rail)}
+.toolbar{display:flex;justify-content:center;min-height:76px;padding:6px;gap:0;flex-wrap:nowrap}
+.toolbar .nav.dock{display:grid;grid-template-columns:repeat(8,minmax(0,1fr)) 44px;width:min(100%,740px);padding:2px 0;gap:3px;background:transparent;border:0;border-radius:0;box-shadow:none;margin:auto;align-items:center}
+.toolbar .dock button[data-tab]{display:grid;grid-template-rows:36px 12px;justify-items:center;align-content:center;gap:4px;min-width:0;min-height:60px;padding:4px 2px;border:1px solid transparent;border-radius:10px;background:transparent;color:var(--muted);box-shadow:none;line-height:1.15}
+.toolbar .dock button[data-tab]:hover{color:var(--ink);background:var(--seg)}
+.toolbar .dock button[data-tab][aria-current=true]{color:var(--ink);background:var(--seg);border-color:var(--line);box-shadow:none}
+.toolbar .dock [data-tab]:focus-visible{outline:2px solid var(--focus);outline-offset:0}
+.toolbar .dock [data-tab][aria-current=true] .toolTile{outline:1px solid var(--tool-glow);outline-offset:2px}
+.toolTile{display:grid;place-items:center;position:relative;width:36px;height:36px;border-radius:9px;overflow:hidden;color:var(--tool-glow);background:linear-gradient(155deg,var(--tool-top),var(--tool-deep) 61%,color-mix(in srgb,var(--tool-deep),#090812 55%));box-shadow:inset 0 1px 1px #ffffff73,inset 0 -1px 2px #0005,0 2px 5px #0004}
+.toolTile:before{content:"";position:absolute;inset:0;border:1px solid #ffffff35;border-radius:inherit;background:radial-gradient(ellipse at 34% 0,#ffffff25,transparent 62%)}
+.toolbar .dock .toolTile svg{position:relative;width:24px;height:24px;filter:drop-shadow(0 1px .6px #0906168f)}
+.toolTile .h{opacity:.48}.toolTile .f{stroke:none;fill:currentColor}.toolTile .a{color:#b8f2fa;stroke:currentColor}
+.toolLabel{font-size:10px;font-weight:730;letter-spacing:.015em;white-space:nowrap}
+.toolbar .dock>.motion-thumb{display:none}
+.toolbar .dock #themeToggle{margin-left:3px;border-left:1px solid var(--line);border-radius:0;min-height:44px;min-width:0;background:transparent;box-shadow:none}
+.toolbar #themeToggle svg{width:22px;height:22px}
+[data-tab=smith]{--tool-top:#375bb3;--tool-deep:#1b2957;--tool-glow:#abedff}
+[data-tab=plot]{--tool-top:#257b71;--tool-deep:#113f44;--tool-glow:#9fead3}
+[data-tab=analysis]{--tool-top:#8850b5;--tool-deep:#482364;--tool-glow:#efd1ff}
+[data-tab=calc]{--tool-top:#ae711d;--tool-deep:#5c3616;--tool-glow:#ffe39a}
+[data-tab=rel]{--tool-top:#2b6fa4;--tool-deep:#173c5d;--tool-glow:#b8e9ff}
+[data-tab=particle]{--tool-top:#a44983;--tool-deep:#532344;--tool-glow:#ffc2e2}
+[data-tab=periodic]{--tool-top:#75813a;--tool-deep:#343d22;--tool-glow:#e5eea1}
+[data-tab=gantt]{--tool-top:#ab554a;--tool-deep:#552c30;--tool-glow:#ffcab3}
+.drop{border-color:var(--line);background:var(--seg)}
+input:not([type=file]),select{background:var(--in-bg)}
+.chart,#plot .plotInspector,.plotFormulaPreview,.analysisExpressionPreview,.calcPreview{background:var(--canvas)}
+.emptyState{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;padding:24px;pointer-events:none;color:var(--muted)}
+.emptyState button{pointer-events:auto}
+.loadError{font-size:12px;color:var(--error);margin:8px 0;overflow-wrap:anywhere;border-left:3px solid currentColor;padding-left:8px}
+.sourceCopy{display:inline-flex;gap:5px;align-items:center;vertical-align:baseline}
+.sourceCopy .btn{padding:2px 5px;font-size:10px}
+.btn:disabled,button:disabled{cursor:default;opacity:.55}
+@media(max-width:820px){.toolbar .nav.dock{gap:1px;grid-template-columns:repeat(8,minmax(0,1fr)) 40px}.toolbar .dock button[data-tab]{grid-template-rows:30px 12px;min-height:54px;gap:3px}.toolTile{width:30px;height:30px;border-radius:8px}.toolbar .dock .toolTile svg{width:22px;height:22px}}
+@media(max-width:620px){.toolbar .dock .toolLabel{font-size:9px}.toolbar .nav.dock{grid-template-columns:repeat(8,minmax(0,1fr)) 34px}.toolbar .dock button[data-tab]{padding:3px 0}}
+@media(prefers-reduced-motion:reduce){.toolbar .dock button,.toolTile{transition:none}}
+
+.sourceFoot a[data-source-copy]::after{content:" ⧉";font-size:12px;text-decoration:none}
+
+/* Liquid Glass: local surface highlights; page background remains neutral. */
+.toolbar,.panel{background:linear-gradient(180deg,var(--glass-gloss),transparent 120px),var(--glass-fill);border-color:var(--glass-border);backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%);box-shadow:inset 0 1px 0 var(--glass-highlight),0 8px 28px color-mix(in srgb,var(--shadow) 46%,transparent)}
+.panelhead{background:color-mix(in srgb,var(--rail) 82%,transparent)}
+.btn,input:not([type=file]),select,.readout>div,.dataCard,.plotLegendChip,.particleIcon,.sourceTabs,.convModes{border-color:var(--glass-border);box-shadow:inset 0 1px 0 color-mix(in srgb,var(--glass-highlight) 72%,transparent),0 2px 6px color-mix(in srgb,var(--shadow) 22%,transparent);backdrop-filter:blur(16px) saturate(160%)}
+.btn:not(.primary),.particleIcon{background:var(--btn-bg)}
+.toolbar .dock>.motion-thumb{display:block;background:linear-gradient(150deg,var(--glass-highlight),transparent 58%),color-mix(in srgb,var(--seg) 85%,transparent);border:1px solid var(--glass-border);box-shadow:inset 0 1px 0 var(--glass-highlight),inset 0 -1px 0 var(--glass-gloss),0 4px 12px color-mix(in srgb,var(--shadow) 42%,transparent);backdrop-filter:blur(20px) saturate(180%)}
+.toolbar .dock[data-motion-ready] button[data-tab][aria-current=true]{background:transparent;border-color:transparent}
+.toolbar .dock .motion-thumb{transition-timing-function:cubic-bezier(.2,.9,.25,1.08);transition-duration:340ms}
+.drop.over,#plot .plotRowDrop.over{background:color-mix(in srgb,var(--accent) 20%,var(--canvas));border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent),0 0 0 3px color-mix(in srgb,var(--accent) 15%,transparent)}
+.branchRow{align-items:center;min-height:42px}
+.branchRow a{display:block;overflow:visible;min-width:0;text-align:right;padding-block:3px}
+.branchRow a math{margin-inline:auto 0}
+.branchRow .mathHost,.branchRow .math-layout,.branchRow .katex-mathml,.branchVal{overflow:visible;max-height:none;height:auto}
+math{overflow:visible!important}
+@supports(interpolate-size:allow-keywords){
+ details{interpolate-size:allow-keywords}
+ details::details-content{block-size:0;overflow:clip;transition:block-size 280ms var(--motion-ease),content-visibility 280ms allow-discrete}
+ details[open]::details-content{block-size:auto}
+}
+@media(prefers-reduced-motion:reduce){.toolbar .dock .motion-thumb{transition-duration:1ms}details::details-content{transition:none}}
+
+.branchRow a{display:flex;align-items:center;justify-content:flex-end;min-height:34px}
+.branchRow a .mathHost{min-height:1.6em}
+#particleWidth{grid-column:1/-1}

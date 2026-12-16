@@ -54,6 +54,14 @@
       "sha256": "17af2b31297770576e9dd32772a642f6d2c63e9a1e6cf95d38066b28021b0736",
       "edition": "2026",
       "source": "https://pdgapi.lbl.gov/summaries/S035/2026"
+    },
+    {
+      "path": "data/upstream/pdg-2026-expanded.json",
+      "sha256": "a4abc70f88312fc092376ffc9ba469dd102a1fba112a1092035c17b5830c0930",
+      "edition": "2026",
+      "source": "https://pdg.lbl.gov/2026/api/pdg-2026.0.sqlite",
+      "databaseSha256": "40dc2587d9ae912d26fafb6b41f300f341d2a1f4bd620ff5b5f03827c39453fe"
     }
-  ]
+  ],
+  "expandedRetrievedDate": "2026-12-16"
 }
