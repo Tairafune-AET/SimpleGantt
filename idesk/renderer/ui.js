@@ -14,6 +14,9 @@
         select.addEventListener('input',()=>{unitChoices.set(select.dataset.key,select.value);input.dispatchEvent(new Event('input',{bubbles:true}));});}
       if(select.dataset.key!==key){select.dataset.key=key;select.replaceChildren(...list.map(([u])=>new Option(u,u)));select.value=unitChoices.get(key)||(id==='mass'?'MeV/c²':kind==='p'?'MeV/c':kind==='f'?'Hz':'MeV');}
       select.hidden=!list.length;
+      let number=input.closest('.convNumber');
+      if(!number){number=document.createElement('span');number.className='convNumber';input.before(number);number.append(input);}
+      number.classList.add('unifiedNumber');if(select.parentElement!==number)number.append(select);
       if($(id+'Unit'))$(id+'Unit').hidden=!!list.length;
       if(list.length){input.setAttribute('aria-label','値 ('+select.value+')');input.parentElement.style.setProperty('--unit-space','9px');}
     }
@@ -24,17 +27,19 @@
   }
   function resetMassUnit(){unitChoices.set('mass:mass','MeV/c²');if($('massScale'))$('massScale').value='MeV/c²';}
   function resultUnit(box,text,label){
+    box.dataset.displayValue=text;
     const m=text.match(/^([+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?)\s+(eV|keV|MeV|GeV|J|Hz)(\/c)?$/i);
-    if(!m)return;
+    if(!m){const parts=text.match(/^([+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?)\s+(.+)$/i);
+      if(parts){box.querySelector('b').textContent=parts[1];const unit=document.createElement('span');unit.className='staticResultUnit';unit.textContent=parts[2];box.append(unit);}return;}
     const original=Number(m[1]),base=m[2],momentum=!!m[3];
     const list=base==='Hz'?frequency:base==='J'?[['J',1],['kJ',1e3],['MJ',1e6],['GJ',1e9],['mJ',1e-3],['μJ',1e-6],['nJ',1e-9]]:energy.filter(([u])=>u!=='J');
     const scale=list.find(([u])=>u===base)?.[1];if(!scale)return;
     const select=document.createElement('select');select.className='resultUnit';select.setAttribute('aria-label','結果の単位');select.replaceChildren(...list.map(([u])=>new Option(u+(momentum?'/c':''),u)));
     const key=label+':'+base+(momentum?'/c':'');select.value=resultChoices.get(key)||base;
-    const update=()=>{resultChoices.set(key,select.value);const number=Number((original*scale/list.find(([u])=>u===select.value)[1]).toPrecision(10)).toString();box.querySelector('b').textContent=number+' '+select.value+(momentum?'/c':'');box.querySelector('.convCopy')?.remove();box.append(window.iDeskCopy.button(number,label));};
+    const update=()=>{resultChoices.set(key,select.value);const number=Number((original*scale/list.find(([u])=>u===select.value)[1]).toPrecision(10)).toString();box.querySelector('b').textContent=number;box.dataset.displayValue=number+' '+select.value+(momentum?'/c':'');box.querySelector('.convCopy')?.remove();box.append(window.iDeskCopy.button(number,label));};
     select.addEventListener('input',update);box.append(select);update();
   }
-  let dialog,canvas,ctx,hue=205,saturation=.6,brightness=.8,alpha=1,commit;
+  let dialog,canvas,ctx,hue=205,saturation=.6,brightness=.8,alpha=1,commit,originalColor,anchor;
   function rgb(h,s,v){const f=n=>{const k=(n+h/60)%6;return Math.round(255*v*(1-s*Math.max(0,Math.min(k,4-k,1))));};return [f(5),f(3),f(1)];}
   const hex=values=>values.map(v=>Math.round(v).toString(16).padStart(2,'0')).join('');
   function color(){return '#'+hex([...rgb(hue,saturation,brightness),Math.round(alpha*255)]);}
@@ -44,6 +49,7 @@
     ctx.putImageData(pixels,0,0);const a=hue*Math.PI/180,x=c+Math.cos(a)*saturation*(c-2),y=c+Math.sin(a)*saturation*(c-2);
     ctx.strokeStyle='white';ctx.lineWidth=3;ctx.beginPath();ctx.arc(x,y,6,0,Math.PI*2);ctx.stroke();ctx.strokeStyle='#222';ctx.lineWidth=1;ctx.stroke();
     $('colorHex').value=color();$('colorBrightness').value=brightness;$('colorOpacity').value=alpha; $('colorSample').style.background=color();
+    if(dialog.open)commit(color());
   }
   function parse(value){
     if(!/^#[a-f\d]{6}([a-f\d]{2})?$/i.test(value))return false;
@@ -54,15 +60,35 @@
     dialog=document.createElement('dialog');dialog.id='colorDialog';dialog.setAttribute('aria-labelledby','colorHeading');
     dialog.innerHTML='<div class="colorTitle"><h2 id="colorHeading">Colors</h2><button type="button" class="btn" id="colorCancel" aria-label="閉じる">×</button></div><canvas id="colorWheel" class="colorWheel" width="280" height="280" tabindex="0" role="slider" aria-label="色相と彩度" aria-valuemin="0" aria-valuemax="360" aria-valuenow="205"></canvas><label>明るさ<input id="colorBrightness" type="range" min="0" max="1" step="0.01"></label><label>不透明度<input id="colorOpacity" type="range" min="0" max="1" step="0.01"></label><div class="colorFields"><label>HEX<input id="colorHex" maxlength="9" spellcheck="false"></label><div id="colorSample" style="height:36px;border-radius:10px;border:1px solid #888"></div></div><div class="colorSwatches"></div><div class="colorActions"><button class="btn primary" type="button" id="colorApply">適用</button></div>';
     document.body.append(dialog);canvas=$('colorWheel');ctx=canvas.getContext('2d');
-    for(const value of ['#405aba','#bf4c79','#2b958b','#d39429','#8968c9','#61a13f','#ee5544','#333333']){const b=document.createElement('button');b.type='button';b.style.background=value;b.setAttribute('aria-label',value);b.onclick=()=>parse(value);dialog.querySelector('.colorSwatches').append(b);}
-    $('colorCancel').onclick=()=>dialog.close();$('colorApply').onclick=()=>{if(!parse($('colorHex').value)){$('colorHex').focus();return;}commit(color());dialog.close();};
+    const advanced=document.createElement('details');advanced.id='colorAdvanced';advanced.innerHTML='<summary>Advanced</summary>';
+    const fields=dialog.querySelector('.colorFields');
+    for(const control of [canvas,$('colorBrightness').closest('label'),$('colorOpacity').closest('label')])advanced.append(control);
+    dialog.insertBefore(dialog.querySelector('.colorSwatches'),fields);dialog.insertBefore(advanced,fields);
+    const expand=()=>{advanced.open=true;positionColor();};
+    for(const value of ['#405aba','#bf4c79','#2b958b','#d39429','#8968c9','#61a13f','#ee5544','#333333']){const b=document.createElement('button');b.type='button';b.style.background=value;b.setAttribute('aria-label',value);b.onclick=()=>{parse(value);expand();};dialog.querySelector('.colorSwatches').append(b);}
+    dialog.querySelector('.colorSwatches').onclick=e=>{if(e.target.tagName!=='BUTTON')expand();};$('colorSample').onclick=expand;
+    advanced.addEventListener('toggle',()=>{positionColor();setTimeout(positionColor,320);});
+    $('colorCancel').onclick=cancelColor;$('colorApply').onclick=()=>{if(!parse($('colorHex').value)){$('colorHex').focus();return;}commit(color());dialog.close();};
+    document.addEventListener('keydown',e=>{if(dialog.open&&e.key==='Escape'){e.preventDefault();cancelColor();}});
+    document.addEventListener('click',e=>{if(dialog.open&&e.target.closest('[data-tab],.plotRowDelete'))cancelColor();},true);
     $('colorHex').onchange=()=>parse($('colorHex').value);
     $('colorBrightness').oninput=e=>{brightness=Number(e.target.value);draw();};$('colorOpacity').oninput=e=>{alpha=Number(e.target.value);draw();};
     const point=e=>{const r=canvas.getBoundingClientRect(),dx=(e.clientX-r.left)/r.width*280-140,dy=(e.clientY-r.top)/r.height*280-140;hue=(Math.atan2(dy,dx)*180/Math.PI+360)%360;saturation=Math.min(1,Math.hypot(dx,dy)/140);draw();canvas.setAttribute('aria-valuenow',String(Math.round(hue)));};
     canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);point(e);};canvas.onpointermove=e=>{if(canvas.hasPointerCapture(e.pointerId))point(e);};
     canvas.onkeydown=e=>{if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key))return;e.preventDefault();if(e.key==='ArrowLeft'||e.key==='ArrowRight')hue=(hue+(e.key==='ArrowLeft'?-3:3)+360)%360;else saturation=Math.max(0,Math.min(1,saturation+(e.key==='ArrowUp'?.03:-.03)));draw();canvas.setAttribute('aria-valuenow',String(Math.round(hue)));};
   }
-  function openColor(value,callback){if(!dialog)makeDialog();commit=callback;parse(value);dialog.showModal();}
+  function positionColor(){
+    if(!dialog?.open||!anchor?.isConnected)return;
+    const r=anchor.getBoundingClientRect(),panel=anchor.closest('.panel').getBoundingClientRect();
+    const left=Math.max(8,Math.min(r.left,panel.right-278,innerWidth-286))+'px';
+    const top=Math.max(8,Math.min(r.bottom+8,innerHeight-dialog.offsetHeight-8))+'px';
+    if(dialog.style.left!==left)dialog.style.left=left;
+    if(dialog.style.top!==top)dialog.style.top=top;
+  }
+  function cancelColor(){if(!dialog?.open)return;commit(originalColor);dialog.close();anchor?.focus({preventScroll:true});}
+  function openColor(value,callback,button){if(!dialog)makeDialog();if(dialog.open&&anchor===button){cancelColor();return;}if(dialog.open)cancelColor();commit=callback;originalColor=value;anchor=button||document.activeElement;parse(value);$('colorAdvanced').open=false;dialog.show();positionColor();$('colorHex').focus({preventScroll:true});}
+  window.addEventListener('resize',()=>requestAnimationFrame(positionColor));
+  window.addEventListener('scroll',event=>{if(!dialog?.contains(event.target))positionColor();},true);
   window.iDeskUI=Object.freeze({inputValue,resultUnit,refreshInputUnits,resetMassUnit,openColor});
   document.addEventListener('DOMContentLoaded',()=>{
     const bar=document.querySelector('.calcModeBar');bar?.append($('calcPrefixes'));refreshInputUnits();

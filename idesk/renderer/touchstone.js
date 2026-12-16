@@ -66,5 +66,45 @@ function parseTouchstone(text        , filename        ) {
   return { sourceName: filename, ports, format, reference, unit, traces, count: tokens.length / width };
 }
 
-window.parseTouchstone = parseTouchstone;
+/** Uniform positive real reference at all ports. Solve (I-rS) S' = S-rI.
+ * This direct S-domain form also handles ideal open/short/through networks. */
+function renormalizeTouchstone(source    , reference       ) {
+  const old=source.reference,n=source.ports;
+  if(!Number.isFinite(reference)||reference<=0||!Number.isFinite(old)||old<=0||![1,2,4].includes(n))throw Error('基準インピーダンスは正の有限値を指定してください。');
+  const scale=Math.max(old,reference),r=(reference/scale-old/scale)/(reference/scale+old/scale);
+  const traces    =Object.fromEntries(Object.keys(source.traces).map(key=>[key,[]]));
+  const sub=(a         ,b         )=>[a[0]-b[0],a[1]-b[1]];
+  const mul=(a         ,b         )=>[a[0]*b[0]-a[1]*b[1],a[0]*b[1]+a[1]*b[0]];
+  const div=(a         ,b         )=>{
+    const t=Math.max(Math.abs(b[0]),Math.abs(b[1]));
+    const x=b[0]/t,y=b[1]/t,d=x*x+y*y;
+    return [(a[0]/t*x+a[1]/t*y)/d,(a[1]/t*x-a[0]/t*y)/d];
+  };
+  for(let index=0;index<source.count;index++){
+    const matrix=Array.from({length:n},(_,i)=>Array.from({length:n},(_,j)=>{
+      const p=source.traces[`S${i+1}${j+1}`][index];return [p.re,p.im];
+    }));
+    const aug=matrix.map((row,i)=>[
+      ...row.map((z,j)=>[(i===j?1:0)-r*z[0],-r*z[1]]),
+      ...row.map((z,j)=>[z[0]-(i===j?r:0),z[1]]),
+    ]);
+    const norm=Math.max(1,...aug.flatMap(row=>row.slice(0,n).map(z=>Math.hypot(...z))));
+    for(let col=0;col<n;col++){
+      let pivot=col;
+      for(let row=col+1;row<n;row++)if(Math.hypot(...aug[row][col])>Math.hypot(...aug[pivot][col]))pivot=row;
+      if(!(Math.hypot(...aug[pivot][col])>32*Number.EPSILON*norm))throw Error('この基準インピーダンスでは再規格化が特異または数値的に不安定です。');
+      [aug[col],aug[pivot]]=[aug[pivot],aug[col]];
+      const diagonal=aug[col][col];aug[col]=aug[col].map(z=>div(z,diagonal));
+      for(let row=0;row<n;row++)if(row!==col){const factor=aug[row][col];aug[row]=aug[row].map((z,j)=>sub(z,mul(factor,aug[col][j])));}
+    }
+    for(let i=0;i<n;i++)for(let j=0;j<n;j++){
+      const [re,im]=aug[i][n+j];
+      if(![re,im,220+150*re,175-150*im].every(Number.isFinite))throw Error('再規格化後の値が描画可能な範囲を超えています。');
+      traces[`S${i+1}${j+1}`].push({frequencyHz:source.traces[`S${i+1}${j+1}`][index].frequencyHz,re,im});
+    }
+  }
+  return {...source,reference,fileReference:old,traces};
+}
+
+window.parseTouchstone = parseTouchstone;window.renormalizeTouchstone = renormalizeTouchstone;window.renormalizeTouchstone = renormalizeTouchstone;
 })();

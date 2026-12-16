@@ -154,6 +154,8 @@ async function run() {
     (async () => {
       const click = id => document.querySelector('[data-tab="' + id + '"]').click();
       const tabs = document.querySelectorAll('[data-tab]').length;
+      // Assertions below use Japanese captions; keep interrupted test profiles deterministic.
+      window.iDeskLanguage.set('ja');
       const initialAppearance={theme:document.documentElement.dataset.theme,stored:localStorage.getItem('idesk.appearance')};
       const empty=()=>!document.querySelector('#smithSvg *, #smithMini *')&&document.getElementById('smithSave').disabled&&document.getElementById('sp').disabled&&document.getElementById('smithLegendLine').hidden;
       const initiallyEmpty=empty()&&!document.getElementById('smithSample');
@@ -525,7 +527,7 @@ async function run() {
     checks.units=byId('calcEnergyUnits').textContent==='energy: eV';
     tool('rel');document.querySelector('[data-conv="temperature"]').click();
     byId('temperatureFrom').value='C';byId('temperatureValue').value='25';byId('temperatureValue').dispatchEvent(new Event('input',{bubbles:true}));
-    checks.converterTemperature=byId('relOut').querySelector('b').textContent==='298.15 K';
+    checks.converterTemperature=byId('relOut').firstElementChild.dataset.displayValue==='298.15 K';
     expected.push('298.15');await byId('relOut').querySelector('button').onclick();
     byId('temperatureValue').value='-274';byId('temperatureValue').dispatchEvent(new Event('input',{bubbles:true}));
     checks.absoluteZero=!byId('relOut').querySelector('button');
@@ -589,17 +591,17 @@ async function run() {
     checks.reference=counts.particles===46&&counts.elements===118;
     tab('rel');document.querySelector('[data-conv="massive"]').click();
     input('mass',3);input('kind','p');input('rv',4);
-    const text=byId('relOut').textContent;
+    const text=[...byId('relOut').children].map(n=>n.dataset.displayValue).join('|');
     checks.massive=text.includes('5 MeV')&&text.includes('2 MeV')&&text.includes('4 MeV/c');
     document.querySelector('[data-conv="wave"]').click();input('waveKind','f');input('waveUnit','GHz');input('waveValue',1);
-    checks.wave=byId('relOut').textContent.includes('299.792458 mm');
+    checks.wave=[...byId('relOut').children].some(n=>n.dataset.displayValue==='299.792458 mm');
     tab('particle');document.querySelector('#plist [data-particle-key="22"]').click();byId('toRel').click();
     checks.photon=!byId('masslessBody').hidden;
     tab('particle');document.querySelector('#plist [data-particle-key="11"]').click();byId('toRel').click();
     checks.mass=byId('mass').valueAsNumber===.51099895069&&!byId('massiveBody').hidden;
     tab('particle');document.querySelector('[data-particle-cat="meson"]').click();
     document.querySelector('#plist [data-particle-key="111"]').click();
-    checks.excess=byId('branchPieContents').hidden&&byId('branchNote').textContent.includes('100%');
+    checks.excess=byId('branchPieContents').hidden&&byId('branchNote').textContent.includes('100%')&&byId('branchPieEmpty').textContent.includes('100%');
     document.querySelector('#plist [data-particle-key="211"]').click();
     const fractions=[...byId('branchPie').querySelectorAll('[data-fraction]')].map(n=>Number(n.dataset.fraction));
     checks.partition=!byId('branchPieContents').hidden&&Math.abs(fractions.reduce((a,b)=>a+b,0)-1)<1e-8;
@@ -618,8 +620,8 @@ async function run() {
     checks.jouleToEv=byId('relOut').textContent.includes('eV')&&Number(byId('relOut').querySelector('b').textContent.split(' ')[0])>6e18;
     input('energyFrom','MeV');checks.mevToJ=byId('relOut').textContent.includes('J')&&Number(byId('relOut').querySelector('b').textContent.split(' ')[0])<2e-13;
     document.querySelector('[data-conv="temperature"]').click();input('temperatureFrom','K');input('temperatureValue',273.15);
-    checks.kelvinToC=byId('relOut').querySelector('b').textContent==='0 ℃';input('temperatureFrom','C');input('temperatureValue',0);
-    checks.cToKelvin=byId('relOut').querySelector('b').textContent==='273.15 K';
+    checks.kelvinToC=byId('relOut').firstElementChild.dataset.displayValue==='0 ℃';input('temperatureFrom','C');input('temperatureValue',0);
+    checks.cToKelvin=byId('relOut').firstElementChild.dataset.displayValue==='273.15 K';
     tool('smith');const drop=byId('drop'),normal=getComputedStyle(drop).backgroundColor;
     drop.dispatchEvent(new DragEvent('dragenter',{bubbles:true,cancelable:true}));await wait(180);
     const highlighted=getComputedStyle(drop).backgroundColor!==normal&&drop.classList.contains('over');
@@ -774,12 +776,12 @@ async function run() {
     const initial={mass:byId('mass').value,rv:byId('rv').value,kind:byId('kind').value,ml:byId('mlValue').value,mlKind:byId('mlKind').value};
     const input=(id,value)=>{byId(id).value=value;byId(id).dispatchEvent(new Event('input',{bubbles:true}));};
     choose('rel');selectConv('massive');input('kind','e');input('rv',2);input('rvScale','GeV');
-    checks.inputEnergy=[...byId('relOut').querySelectorAll('b')].some(n=>n.textContent==='2000 MeV');
+    checks.inputEnergy=[...byId('relOut').children].some(n=>n.dataset.displayValue==='2000 MeV');
     input('rvScale','MeV');input('kind','g');input('rv',2);input('massScale','kg');input('mass',.511*1.7826619216278976e-30);
-    checks.inputMass=[...byId('relOut').querySelectorAll('b')].some(n=>Math.abs(parseFloat(n.textContent)-1.022)<1e-8&&n.textContent.endsWith('MeV'));
+    checks.inputMass=[...byId('relOut').children].some(n=>Math.abs(parseFloat(n.dataset.displayValue)-1.022)<1e-8&&n.dataset.displayValue.endsWith('MeV'));
     selectConv('massless');input('mlKind','e');input('mlValue',2);input('mlValueScale','MeV');
-    const row=[...byId('relOut').children].find(n=>n.querySelector('b')?.textContent==='2 MeV');row.querySelector('.resultUnit').value='GeV';row.querySelector('.resultUnit').dispatchEvent(new Event('input',{bubbles:true}));
-    checks.outputScale=row.querySelector('b').textContent==='0.002 GeV';await row.querySelector('.convCopy').onclick();
+    const row=[...byId('relOut').children].find(n=>n.dataset.displayValue==='2 MeV');row.querySelector('.resultUnit').value='GeV';row.querySelector('.resultUnit').dispatchEvent(new Event('input',{bubbles:true}));
+    checks.outputScale=row.dataset.displayValue==='0.002 GeV'&&row.querySelector('b').textContent==='0.002';await row.querySelector('.convCopy').onclick();
     checks.outputCopy=row.querySelector('.convCopy').dataset.state==='copied';
     window.iDeskUI.resetMassUnit();input('mass',initial.mass);input('kind',initial.kind);input('rv',initial.rv);input('mlKind',initial.mlKind);input('mlValue',initial.ml);selectConv('massive');
     const positions=[];
@@ -808,6 +810,79 @@ async function run() {
   }
   const untranslatedGantt=await languageChild.executeJavaScript(`(()=>{const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),out=[];let n;while(n=walker.nextNode())if(n.parentElement.getClientRects().length&&!n.parentElement.closest('script,style,input,textarea,[contenteditable]')&&/[ぁ-んァ-ヶ一-龯]/.test(n.data))out.push(n.data);return [...new Set(out)]})()`);
   await fs.writeFile(join(smokeOutput,'gantt-language-review.json'),JSON.stringify(untranslatedGantt,null,2));
+  const screenChecks=await win.webContents.executeJavaScript(`(async()=>{
+    const checks={},byId=id=>document.getElementById(id),wait=ms=>new Promise(r=>setTimeout(r,ms));
+    choose('plot');await wait(350);const old=plotRows[0].color,button=document.querySelector('.plotRowColor');button.click();
+    checks.nonModal=byId('colorDialog').open&&!byId('colorDialog').matches(':modal')&&!byId('colorAdvanced').open;
+    const before=color=>plotRows[0].color===color;
+    byId('colorDialog').querySelector('.colorSwatches').click();checks.blankFrame=before(old)&&byId('colorAdvanced').open;
+    byId('colorDialog').querySelector('[aria-label="#2b958b"]').click();await wait(350);
+    checks.liveColor=plotRows[0].color==='#2b958bff'&&document.querySelector('#plotSvg [data-series]').getAttribute('stroke')==='#2b958bff';
+    document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true}));await wait(350);checks.escapeRestores=before(old)&&!byId('colorDialog').open;
+    const axisGroups=[...document.querySelectorAll('.axisTable .axisRow')];checks.axes=axisGroups.length===4&&byId('rs').closest('#rightBox')&&['xs','ys','xmin','xmax','ymin','ymax','xl','yl','rs','rmin','rmax','rl'].every(id=>document.querySelectorAll('#'+id).length===1);
+    choose('calc');checks.constants=[...byId('calcConstants').children].every(b=>b.querySelector('.constantTop .constantUnit')&&b.lastElementChild.classList.contains('constantValue'));
+    choose('analysis');checks.analysis=!!document.querySelector('.analysisSettings #analysisVar')&&!!document.querySelector('.analysisSettings #analysisCenter')&&!!document.querySelector('.analysisSettings #periodEnd');
+    choose('rel');selectConv('massive');checks.unified=byId('massScale').parentElement.contains(byId('mass'))&&byId('rvScale').parentElement.contains(byId('rv'));
+    byId('massScale').focus();byId('massScale').dispatchEvent(new Event('input',{bubbles:true}));checks.unitFocus=document.activeElement===byId('massScale');
+    await wait(350);checks.resultUnitFit=[...document.querySelectorAll('#relOut .staticResultUnit')].every(n=>n.getBoundingClientRect().left>=n.parentElement.querySelector('b').getBoundingClientRect().right-1);
+    choose('smith');const original=JSON.stringify(smithSource),oldReference=smithSource.reference,display=oldReference===75?50:75;
+    byId('smithDisplayReference').value=display;byId('smithApplyReference').click();
+    checks.smithReference=smithImport.reference===display&&smithPoints.length===smithSource.count&&JSON.stringify(smithSource)===original&&byId('smithMetadata').textContent.includes('Display reference '+display);
+    const valid=smithImport;byId('smithDisplayReference').value=0;byId('smithApplyReference').click();checks.invalidReference=smithImport===valid&&!byId('smithReferenceError').hidden;
+    byId('smithResetReference').click();checks.fileReference=smithImport.reference===oldReference&&JSON.stringify(smithSource)===original;
+    choose('particle');selectP(catalog.findIndex(p=>p.mcid===23));checks.branchReason=byId('branchValues').children.length>0&&!byId('branchPieEmpty').hidden&&byId('branchPieEmpty').textContent.includes('未収録');
+    choose('periodic');checks.periodic=document.querySelectorAll('#ptableGrid button').length===118&&byId('elNumber').classList.contains('atomicNumber');
+    return checks;
+  })()`);
+  if(Object.values(screenChecks).some(value=>!value))throw Error('Screen handoff checks: '+JSON.stringify(screenChecks));
+  result.screenHandoff=screenChecks;
+  await win.webContents.executeJavaScript(`choose('gantt')`);await new Promise(resolve=>setTimeout(resolve,400));
+  const statusCheck=await languageChild.executeJavaScript(`(()=>{
+    const status=document.querySelector('[class*="_pill_2wdop_"]'),name=status?.closest('[class*="_row_x1weo_"]')?.querySelector('[class*="_name_x1weo_"]');
+    if(!status||!name)return {available:false};
+    return {available:true,statusRight:status.getBoundingClientRect().right,nameLeft:name.getBoundingClientRect().left,fit:status.getBoundingClientRect().right<=name.getBoundingClientRect().left+1};
+  })()`);
+  if(!statusCheck.available||!statusCheck.fit)throw Error('Gantt English status spacing: '+JSON.stringify(statusCheck));
+  result.ganttStatusSpacing=statusCheck;
+  await win.webContents.executeJavaScript(`(async()=>{
+    const values=Array.from({length:81},(_,i)=>{const t=i/80,q=.4+4.5*t,r=.55+.12*Math.sin(t*Math.PI);return (.6+.6*t)+' '+r*Math.cos(q)+' '+r*Math.sin(q);});
+    await sampleFile(new File(['# GHz S RI R 50'+String.fromCharCode(10)+values.join(String.fromCharCode(10))],'synthetic-reference-example.s1p'));
+  })()`);
+  for(const theme of ['light','dark']){
+    await win.webContents.executeJavaScript(`window.iDeskTheme.set('${theme}');window.iDeskLanguage.set('en')`);
+    for(const id of ['plot','calc','rel','analysis','smith','particle','periodic','gantt']){
+      await win.webContents.executeJavaScript(`choose('${id}');if('${id}'==='smith'){document.getElementById('smithDisplayReference').value=75;document.getElementById('smithApplyReference').click();document.getElementById('openSmith').click();}`);
+      await new Promise(resolve=>setTimeout(resolve,400));
+      await fs.writeFile(join(smokeOutput,'screen-'+theme+'-'+id+'.png'),(await win.webContents.capturePage()).toPNG());
+    }
+  }
+  await win.webContents.executeJavaScript(`choose('plot');document.querySelector('.plotRowColor').click()`);
+  await new Promise(resolve=>setTimeout(resolve,200));
+  await fs.writeFile(join(smokeOutput,'screen-color-compact.png'),(await win.webContents.capturePage()).toPNG());
+  console.log('Smoke: compact color capture complete');
+  await win.webContents.executeJavaScript(`document.getElementById('colorAdvanced').open=true;document.querySelector('.plotAxes').open=true`);
+  await new Promise(resolve=>setTimeout(resolve,350));
+  await fs.writeFile(join(smokeOutput,'screen-color-advanced.png'),(await win.webContents.capturePage()).toPNG());
+  console.log('Smoke: advanced color capture complete');
+  await win.webContents.executeJavaScript(`document.getElementById('colorCancel').click();document.querySelector('.plotAxes').scrollIntoView({block:'end'})`);
+  await new Promise(resolve=>setTimeout(resolve,300));
+  await fs.writeFile(join(smokeOutput,'screen-axes.png'),(await win.webContents.capturePage()).toPNG());
+  await win.webContents.executeJavaScript(`window.scrollTo(0,0)`);
+  win.setSize(760,640);await new Promise(resolve=>setTimeout(resolve,200));win.webContents.setZoomFactor(1.25);
+  await new Promise(resolve=>setTimeout(resolve,200));
+  await win.webContents.executeJavaScript(`document.querySelector('.plotRowColor').click();document.getElementById('colorAdvanced').open=true`);
+  console.log('Smoke: short viewport requested');
+  await new Promise(resolve=>setTimeout(resolve,500));
+  const colorViewport=await Promise.race([
+    win.webContents.executeJavaScript(`(()=>{const r=document.getElementById('colorDialog').getBoundingClientRect();return r.top>=0&&r.left>=0&&r.right<=innerWidth+1&&r.bottom<=innerHeight+1})()`),
+    new Promise((_,reject)=>setTimeout(()=>reject(Error('Color viewport check timed out')),5000)),
+  ]);
+  if(!colorViewport)throw Error('Advanced color panel is outside the short viewport');
+  result.colorPanelViewport=true;
+  console.log('Smoke: short color bounds PASS');
+  await win.webContents.executeJavaScript(`document.getElementById('colorCancel').click()`);
+  win.webContents.setZoomFactor(1);
+  await win.webContents.executeJavaScript(`window.iDeskTheme.set('light')`);
   await win.webContents.executeJavaScript(`window.iDeskLanguage.set('ja')`);
   await fs.writeFile(join(smokeOutput,'smoke-result.json'),JSON.stringify(result,null,2));
   console.log('Desktop smoke PASS:', process.platform, process.arch, JSON.stringify(result));

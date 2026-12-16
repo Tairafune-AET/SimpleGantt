@@ -1,5 +1,7 @@
 # iDesk | デスクトップアプリ
 
+0.1.4の全8ツール画面調整・Smith再規格化・インストーラーの既存版自動更新は [docs/UPDATE-0.1.4.md](docs/UPDATE-0.1.4.md) を参照してください。
+
 0.1.3の操作UI・日本語／英語対応は [docs/UPDATE-0.1.3.md](docs/UPDATE-0.1.3.md) を参照してください。
 
 0.1.2のLit Toolbar適用内容と確認範囲は [docs/UPDATE-0.1.2.md](docs/UPDATE-0.1.2.md) を参照してください。

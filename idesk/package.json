@@ -3,7 +3,7 @@
   "productName": "iDesk",
   "description": "iDesk local research tools",
   "private": true,
-  "version": "0.1.3",
+  "version": "0.1.5",
   "main": "desktop/main.cjs",
   "engines": {
     "node": ">=22.18.0"

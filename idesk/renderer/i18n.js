@@ -30,8 +30,12 @@
  '式を入力してください。':'Enter an expression.','数式を表示できません。入力を確認してください。':'Cannot render the expression. Check the input.','未定義の記号があります。':'Undefined symbols.','変換できません。数値と単位を確認してください。':'Cannot convert. Check the value and unit.','変換に失敗しました。':'Conversion failed.','保存できるグラフがありません。':'No graph to save.','画像を作成できません。':'Cannot create the image.','パラメータは8個まで。':'Up to 8 parameters are supported.','追加候補はありません。':'No additional parameters found.','式を入力すると表示':'Enter an expression to preview','表示できる系列がありません。':'No series to display.','ファイルを読み込むか、式を入力してください。':'Load a file or enter an expression.','独立変数に x などの識別子を指定してください。':'Use an identifier such as x for the independent variable.','変数に x などの識別子を指定してください。':'Use an identifier such as x for the variable.','実数の範囲で計算できないか、計算範囲外。':'Outside the real-valued or supported calculation range.','ファイルは8 MiB以内にしてください。':'Files must be 8 MiB or smaller.','読み込めるファイルは1 MBまでです。':'Files must be 1 MB or smaller.','データを読み込めませんでした。':'Could not load the data.','コピーしました':'Copied','コピー':'Copy','ダークモードに切り替え':'Switch to dark mode','ライトモードに切り替え':'Switch to light mode',
  '例：電子、μ、proton':'e.g. electron, μ, proton','例：O、酸素、Oxygen、8、deuteron':'e.g. O, Oxygen, 8, deuteron','例：a x':'e.g. a x','例を読み込む':'Load example',
  };
- const reverseEnglish={Results:'結果',Colors:'色',Brightness:'明るさ',Opacity:'不透明度'};
+ const reverseEnglish={Results:'結果',Colors:'色',Brightness:'明るさ',Opacity:'不透明度',Advanced:'詳細',Axis:'軸',Scale:'スケール',Min:'最小',Max:'最大',Label:'ラベル','Left Y':'左Y','Right Y':'右Y','File reference':'ファイルの基準値','Display reference':'表示の基準値','Use file value':'ファイルの値に戻す'};
  Object.assign(dictionary,{
+ '選定した分岐比の合計が100%を超えるため、円グラフは表示しません。':'The selected branching fractions exceed 100%; the pie chart is not shown.','円グラフ用の分岐比の参照に整合性エラーがあります。':'The branching-ratio references for this chart are inconsistent.',
+ '分岐比の一覧があります。この粒子には重複しない円グラフ用の区分が未収録です。':'Branching ratios are listed. No non-overlapping chart partition is available for this particle.','分岐比の一覧が未収録です。':'No branching-ratio entries are available in this extract.',
+ '基準インピーダンスは正の有限値を指定してください。':'Reference impedance must be positive and finite.','この基準インピーダンスでは再規格化が特異または数値的に不安定です。':'Renormalization is singular or numerically unstable at this reference.','再規格化後の値が描画可能な範囲を超えています。':'The renormalized values exceed the supported plotting range.',
+ 'Axis':'Axis','Scale':'Scale','Min':'Min','Max':'Max','Label':'Label',
  '0（標準模型）':'0 (Standard Model)','このフレーバーの質量・寿命の数値は、この抜粋には収録していません。':'This extract contains no numerical mass or lifetime for this flavor.','クォーク質量は定義・スケールに依存。換算への自動入力は行いません。':'Quark masses depend on definition and scale; they are not sent automatically to Convertor.','質量は直接測定の値。':'The mass is a direct measurement.','単独の自由粒子としての換算は行いません。':'Not converted as an isolated free particle.','質量は共通のK⁰の値。寿命は各状態の収録値。':'Mass uses the common K⁰ value; lifetimes are specific to each state.','寿命はCPTを仮定した値。':'The lifetime assumes CPT.','質量・幅は中性ρの e⁺e⁻ 測定の値。':'Mass and width use neutral-ρ measurements in e⁺e⁻.','質量は上限値。':'The mass is an upper limit.','換算では光子を質量0として扱う。':'The photon is treated as massless in Convertor.',
  '（構成原子の質量和、結合による差を無視）':' (sum of constituent atomic masses; binding mass defect omitted)','代表同位体の中性原子':'Neutral atom of a representative isotope','同位体の中性原子':'Neutral isotopic atom','（中性原子）':' (neutral atom)','（²Hの原子核、CODATA 2022）':' (²H nucleus, CODATA 2022)','質量数':'Mass number','フッ素分子':'Fluorine molecule','塩素分子':'Chlorine molecule','臭素分子':'Bromine molecule','ヨウ素分子':'Iodine molecule','窒素分子':'Nitrogen molecule','酸素分子':'Oxygen molecule','オゾン':'Ozone',
  'テーマ / タスク':'Theme / Task','タスク・メモを検索':'Search tasks and notes','タスク·メモを検索':'Search tasks and notes','を追加':' (add)',
@@ -56,18 +60,20 @@
  'データを読み込めませんでした。':'Could not load data.','Ganttの応答を確認できません。タブを開き直してください。':'Gantt is not responding. Reopen the tab.','Ganttの読込・保存エラーを解消してから取り込んでください。':'Resolve Gantt load/save errors before importing.','作成中の項目の名前を確定してから取り込んでください。':'Finish naming the new item before importing.','保存が完了してから、もう一度取り込んでください。':'Wait for saving to finish, then retry the import.','旧プレビューの保存データはありません。':'No saved data from the previous preview.','画面の再読込が完了しません。データは保存済みです。':'The view did not finish reloading. Data has been saved.','コピーを取り込みました。':'Imported the copy.'
  });
  const replacements=[['表示中：','Displaying: '],['読込エラー（','Load error ('],['保存エラー：','Save error: '],['未設定のパラメータ：','Unset parameters: '],['未定義の記号：','Undefined symbols: '],['候補：','Candidates: '],['系列を表示中','series displayed'],['を挿入',': insert'],['件一致','matches'],['原子番号 Z = ','Atomic number Z = '],['質量数 A = ','Mass number A = '],['右Y）','right Y)'],['左Y）','left Y)'],['（直前の式を表示中）','(showing previous expression)']];
+ const fragments=Object.entries(dictionary).filter(([key])=>key.length>=3&&/[ぁ-んァ-ヶ一-龯]/.test(key)).sort((a,b)=>b[0].length-a[0].length);
  function translate(text){
    const trimmed=text.trim(),padding=text.match(/^\s*/)[0],tail=text.match(/\s*$/)[0];
    if(language==='ja')return reverseEnglish[trimmed]?padding+reverseEnglish[trimmed]+tail:text;
    let result=dictionary[trimmed];
    if(result!==undefined)return padding+result+tail;
+   if(!/[ぁ-んァ-ヶ一-龯]/.test(text))return text;
    const particle=window.iDeskReference?.catalog?.find(p=>p.name===trimmed);if(particle)return padding+particle.label+tail;
    const element=window.iDeskReference?.elements?.find(p=>p[3]===trimmed);if(element)return padding+element[2]+tail;
    result=text;
    for(const [a,b] of replacements)result=result.split(a).join(b);
    // Handle dynamic quantities without translating user-entered expressions or filenames.
    result=result.replace(/^(\s*)物理定数\s*·/,'$1Physical constants ·').replace(/^(\s*)[＋+] 系列を追加/,'$1+ Add series');
-   for(const [a,b] of Object.entries(dictionary).sort((a,b)=>b[0].length-a[0].length))if(a.length>=3&&/[ぁ-んァ-ヶ一-龯]/.test(a))result=result.split(a).join(b);
+   for(const [a,b] of fragments)result=result.split(a).join(b);
    result=result.replace(/(\d+)元素/g,'$1 elements').replace(/([spdf])ブロック/g,'$1-block').replace(/(\d+)点/g,'$1 points').replace(/中心 /g,'Center ').replace(/（同位体による）/g,'(depends on isotope)');
    const months=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
    result=result.replace(/(\d{4})年(\d{1,2})月/g,(_,year,month)=>months[Number(month)-1]+' '+year).replace(/^(\d{1,2})月$/,(_,month)=>months[Number(month)-1]);

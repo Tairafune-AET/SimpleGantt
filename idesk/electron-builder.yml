@@ -16,6 +16,8 @@ files:
   - 'renderer/prism.css'
   - 'renderer/lit-toolbar.css'
   - 'renderer/ui.css'
+  - 'renderer/screen.css'
+  - 'renderer/screen.js'
   - 'renderer/ui.js'
   - 'renderer/i18n.js'
   - 'renderer/source-links.js'
@@ -53,9 +55,10 @@ win:
       arch: [x64]
   artifactName: 'iDesk-Windows-${arch}-${version}.${ext}'
 nsis:
-  oneClick: false
+  oneClick: true
   perMachine: false
-  allowToChangeInstallationDirectory: true
+  allowToChangeInstallationDirectory: false
+  runAfterFinish: false
   deleteAppDataOnUninstall: false
 linux:
   target: dir

@@ -1,6 +1,11 @@
 /* Outer Gantt surface and header only. Timeline data/status colors are untouched. */
 .bg-blobs{display:none!important}
 html,body,#root{background:var(--bg)!important}
+/* A status occupies its own grid column; English labels never cover task names. */
+[class*="_status_1h1wj_"]{width:104px!important;min-width:104px;flex:0 0 104px!important}
+[class*="_pill_2wdop_"]{width:104px!important;min-width:104px;flex:0 0 104px!important}
+[class*="_status_1r3oj_"]{min-width:96px;max-width:100%;white-space:nowrap;box-sizing:border-box;font-size:11px}
+[class*="_colStatus_abivl_"]{width:104px!important;min-width:104px;flex:0 0 104px!important}
 .idesk-gantt-toolbar{grid-template-columns:minmax(0,1fr) minmax(160px,200px) auto;gap:12px 18px}
 .idesk-gantt-title{grid-area:1/1/2/-1;min-width:0;width:100%}
 .idesk-gantt-title input{width:100%!important;max-width:none!important;min-width:0;font-size:16px}
