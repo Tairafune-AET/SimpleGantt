@@ -1,0 +1,419 @@
+{
+  "status_code": 200,
+  "status_message": "OK",
+  "request_timestamp": "2026-12-15 00:27:30 PST",
+  "request_url": "https://pdgapi.lbl.gov/summaries/S017",
+  "edition": "2026",
+  "about": "For further information see https://pdg.lbl.gov/api",
+  "pdgid": "S017/2026",
+  "description": "n",
+  "summaries": {
+    "properties": [
+      {
+        "pdgid": "S017AMU/2026",
+        "description": "n MASS (atomic mass units u)",
+        "pdg_values": [
+          {
+            "value": 1.00866491606,
+            "error_positive": 4.0E-10,
+            "error_negative": 4.0E-10,
+            "value_text": "1.0086649161+-0.0000000004",
+            "unit": "u",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S017M/2026",
+        "description": "n MASS (MeV)",
+        "pdg_values": [
+          {
+            "value": 939.56542194,
+            "error_positive": 4.8E-7,
+            "error_negative": 4.8E-7,
+            "value_text": "939.5654219+-0.0000005",
+            "unit": "MeV",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S017M1/2026",
+        "description": "nbar MASS",
+        "pdg_values": [
+          {
+            "value": 939.485,
+            "error_positive": 0.051,
+            "error_negative": 0.051,
+            "value_text": "939.49+-0.05",
+            "unit": "MeV",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S017DMM/2026",
+        "description": "(mass(n)-mass(nbar) )/ mass(n)",
+        "pdg_values": [
+          {
+            "value": 9.0E-5,
+            "error_positive": 5.0E-5,
+            "error_negative": 5.0E-5,
+            "value_text": "9+-5E-5",
+            "type": "OUR EVALUATION"
+          }
+        ]
+      },
+      {
+        "pdgid": "S017D/2026",
+        "description": "mass(n)-mass(p)",
+        "pdg_values": [
+          {
+            "value": 1.29333251,
+            "error_positive": 3.8E-7,
+            "error_negative": 3.8E-7,
+            "value_text": "1.2933325+-0.0000004",
+            "unit": "MeV",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S017T/2026",
+        "description": "n MEAN LIFE",
+        "pdg_values": [
+          {
+            "value": 878.347449550673,
+            "error_positive": 0.4357406107292319,
+            "error_negative": 0.4128178886402047,
+            "value_text": "878.3+-0.4",
+            "unit": "s",
+            "scale_factor": 1.811531,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S017MM/2026",
+        "description": "n MAGNETIC MOMENT",
+        "pdg_values": [
+          {
+            "value": -1.91304276,
+            "error_positive": 4.5E-7,
+            "error_negative": 4.5E-7,
+            "value_text": "-1.9130428+-0.0000005",
+            "unit": "mu(N)",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S017EDM/2026",
+        "description": "n ELECTRIC DIPOLE MOMENT",
+        "pdg_values": [
+          {
+            "value": 1.8E-26,
+            "value_text": "< 1.8 E-26",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "unit": "e cm",
+            "confidence_level": 90.0,
+            "type": "BEST LIMIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S017MCR/2026",
+        "description": "n MEAN-SQUARE CHARGE RADIUS",
+        "pdg_values": [
+          {
+            "value": -0.1154674827850038,
+            "error_positive": 0.001744594888116415,
+            "error_negative": 0.001744594888116415,
+            "value_text": "-0.1155+-0.0017",
+            "unit": "fm**2",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S017MRD/2026",
+        "description": "n MAGNETIC RADIUS",
+        "pdg_values": [
+          {
+            "value": 0.8641226853122503,
+            "error_positive": 0.008620436566990361,
+            "error_negative": 0.007729879516809971,
+            "value_text": "0.864+0.009-0.008",
+            "unit": "fm",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S017EPL/2026",
+        "description": "n ELECTRIC POLARIZABILITY alpha_n",
+        "pdg_values": [
+          {
+            "value": 0.00117973422848463,
+            "error_positive": 1.067052555587827E-4,
+            "error_negative": 1.100561196242911E-4,
+            "value_text": "0.00118+-0.00011",
+            "unit": "fm**3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S017MPL/2026",
+        "description": "n MAGNETIC POLARIZABILITY beta_n",
+        "pdg_values": [
+          {
+            "value": 3.662439470611781E-4,
+            "error_positive": 1.174748388222438E-4,
+            "error_negative": 1.200216457648687E-4,
+            "value_text": "(3.7+-1.2)E-4",
+            "unit": "fm**3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S017Q/2026",
+        "description": "n CHARGE",
+        "pdg_values": [
+          {
+            "value": -2.5E-22,
+            "error_positive": 7.778174593052023E-22,
+            "error_negative": 7.778174593052023E-22,
+            "value_text": "(-2+-8)E-22",
+            "unit": "e",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S017NAN/2026",
+        "description": "Mean Time for n nbar Transition",
+        "pdg_values": [
+          {
+            "value": 8.6E7,
+            "value_text": ">8.6 E7",
+            "is_limit": true,
+            "is_lower_limit": true,
+            "unit": "s",
+            "confidence_level": 90.0,
+            "type": "BEST LIMIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S017NOS/2026",
+        "description": "LIMIT ON n n' OSCILLATIONS",
+        "pdg_values": [
+          {
+            "value": 448.0,
+            "value_text": "> 448",
+            "is_limit": true,
+            "is_lower_limit": true,
+            "unit": "s",
+            "confidence_level": 90.0,
+            "type": "BEST LIMIT"
+          }
+        ]
+      },
+      {
+        "pdgid": "S017AV/2026",
+        "description": "lambda==electron g-factor(A) / electron g-factor(V)",
+        "pdg_values": [
+          {
+            "value": -1.275335139239493,
+            "error_positive": 0.001258305002377871,
+            "error_negative": 0.00126821271092031,
+            "value_text": "-1.2753+-0.0013",
+            "scale_factor": 2.653579,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S017BA/2026",
+        "description": "e- ASYMMETRY PARAMETER A",
+        "pdg_values": [
+          {
+            "value": -0.1195819025235538,
+            "error_positive": 2.090514594922004E-4,
+            "error_negative": 2.116907101257735E-4,
+            "value_text": "-0.11958+-0.00021",
+            "scale_factor": 1.158459,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S017NA/2026",
+        "description": "nubar_e ASYMMETRY PARAMETER B",
+        "pdg_values": [
+          {
+            "value": 0.980672083240681,
+            "error_positive": 0.00299912571278553,
+            "error_negative": 0.00299912571278553,
+            "value_text": "0.9807+-0.0030",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S017APC/2026",
+        "description": "PROTON ASYMMETRY PARAMETER C",
+        "pdg_values": [
+          {
+            "value": -0.2377,
+            "error_positive": 0.0026,
+            "error_negative": 0.0026,
+            "value_text": "-0.2377+-0.0026",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S017BNC/2026",
+        "description": "e-nubar_e ANGULAR CORRELATION COEFFICIENT a(0)",
+        "pdg_values": [
+          {
+            "value": -0.1044314209509338,
+            "error_positive": 7.457626268372413E-4,
+            "error_negative": 7.457626268372413E-4,
+            "value_text": "-0.1044+-0.0007",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S017F/2026",
+        "description": "phi(AV), PHASE OF electron g-factor(A) RELATIVE TO electron g-factor(V)",
+        "pdg_values": [
+          {
+            "value": 180.0171301425011,
+            "error_positive": 0.02618789541352136,
+            "error_negative": 0.02618789541352136,
+            "value_text": "180.017+-0.026",
+            "unit": "degrees",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S017D1/2026",
+        "description": "TRIPLE CORRELATION COEFFICIENT D",
+        "pdg_values": [
+          {
+            "value": -1.211379671126209E-4,
+            "error_positive": 2.010013630715218E-4,
+            "error_negative": 2.010013630715218E-4,
+            "value_text": "(-1.2+-2.0)E-4",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S017TCC/2026",
+        "description": "TRIPLE CORRELATION COEFFICIENT R",
+        "pdg_values": [
+          {
+            "value": 0.004,
+            "error_positive": 0.013,
+            "error_negative": 0.013,
+            "value_text": "0.004+-0.013",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S017A00/2026",
+        "description": "FIERZ INTERFERENCE TERM b",
+        "pdg_values": [
+          {
+            "value": 0.017,
+            "error_positive": 0.02022374841615669,
+            "error_negative": 0.02022374841615669,
+            "value_text": "0.017+-0.020",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      }
+    ],
+    "branching_fractions": [
+      {
+        "pdgid": "S017.1/2026",
+        "description": "n --> p e- nubar_e",
+        "mode_number": 1,
+        "pdg_values": [
+          {
+            "value_text": "(100)E-2",
+            "type": "OUR EVALUATION"
+          }
+        ]
+      },
+      {
+        "pdgid": "S017.4/2026",
+        "description": "n --> p e- nubar_e gamma",
+        "mode_number": 2,
+        "pdg_values": [
+          {
+            "value": 0.00917,
+            "error_positive": 6.835202996254026E-4,
+            "error_negative": 6.835202996254026E-4,
+            "value_text": "(9.2+-0.7)E-3",
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S017.3/2026",
+        "description": "n --> hydrogen-atom nubar_e",
+        "mode_number": 3,
+        "pdg_values": [
+          {
+            "value": 0.0027,
+            "value_text": "<2.7 E-3",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 95.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S017.2/2026",
+        "description": "n --> p nu_e nubar_e",
+        "mode_number": 4,
+        "section": "Charge conservation (Q) violating mode",
+        "pdg_values": [
+          {
+            "value": 8.0E-27,
+            "value_text": "<8 E-27",
+            "is_limit": true,
+            "is_upper_limit": true,
+            "confidence_level": 68.0,
+            "type": "OUR AVERAGE"
+          }
+        ]
+      },
+      {
+        "pdgid": "S017.5/2026",
+        "description": "n --> e+ e- invisible",
+        "mode_number": 5,
+        "section": "Baryon number violating decay",
+        "pdg_values": "no summary value"
+      },
+      {
+        "pdgid": "S017.6/2026",
+        "description": "n --> gamma invisible",
+        "mode_number": 6,
+        "section": "Baryon number violating decay",
+        "pdg_values": "no summary value"
+      }
+    ]
+  }
+}

@@ -1,0 +1,25 @@
+'use strict';
+const fs=require('node:fs/promises'),path=require('node:path');
+module.exports=async(win,out)=>{
+ await require('./integrated-interaction-smoke.cjs')(win,out);
+ const js=code=>win.webContents.executeJavaScript(code),wait=ms=>new Promise(r=>setTimeout(r,ms)),checks={};
+ win.setSize(1900,1010);await wait(200);await js(`window.iDeskQuickStage.go('calc')`);await wait(100);
+ checks.wideClientEdge=await js(`(()=>{const r=document.getElementById('quickStage').getBoundingClientRect();return Math.abs(innerWidth-r.right-20)<1&&Math.abs(r.width/r.height-16/9)<.01})()`);
+ win.setSize(1360,920);await js(`choose('plot');document.querySelector('.plotAxes').open=true;window.iDeskGraphLayout.resize();window.iDeskMotion.finish()`);await wait(200);
+ const divider=await js(`(()=>{const n=document.getElementById('plotDivider'),r=n.getBoundingClientRect();return {x:r.left+30,y:r.top+r.height/2,before:Number(n.getAttribute('aria-valuenow'))}})()`);
+ for(const [type,y,buttons] of [['mouseMoved',divider.y,0],['mousePressed',divider.y,1],['mouseMoved',divider.y+50,1],['mouseReleased',divider.y+50,0]])await win.webContents.debugger.sendCommand('Input.dispatchMouseEvent',{type,x:divider.x,y,button:buttons||type==='mouseReleased'?'left':'none',buttons,clickCount:type==='mouseMoved'?0:1});
+ await wait(100);checks.splitPointer=await js(`Number(document.getElementById('plotDivider').getAttribute('aria-valuenow'))>${divider.before+25}`);
+ checks.independentTargets=await js(`(async()=>{const $=id=>document.getElementById(id),wait=ms=>new Promise(r=>setTimeout(r,ms));document.querySelector('.plotRowAxis').click();await wait(240);const oldCurve=plotRows[0].color,oldAxis=$('plotSvg').querySelector('[data-y-axis="right"]')?.getAttribute('stroke');document.querySelector('[data-label-color="right"]').click();$('colorHex').value='#55ee99ff';$('colorApply').click();window.iDeskMotion.finish();const onlyLabel=plotRows[0].color===oldCurve&&$('plotSvg').querySelector('[data-y-label="right"]').getAttribute('fill')==='#55ee99ff'&&$('plotSvg').querySelector('[data-y-axis="right"]').getAttribute('stroke')===oldAxis;document.querySelector('.plotRowColor').click();$('colorHex').value='#8844ccff';$('colorApply').click();window.iDeskMotion.finish();const onlyCurve=$('plotSvg').querySelector('[data-y-label="right"]').getAttribute('fill')==='#55ee99ff'&&plotRows[0].color==='#8844ccff';document.querySelector('[data-label-color="left"]').click();$('colorHex').value='#ee2211ff';$('colorHex').dispatchEvent(new Event('change'));await window.iDeskQuickStage.go('calc');return onlyLabel&&onlyCurve&&window.iDeskGraphLayout.labels().left.color===null})()`);
+ win.setSize(1440,560);await wait(200);await js(`window.iDeskQuickStage.go('rel')`);await wait(100);
+ const short=await js(`(()=>{const r=document.getElementById('quickStage').getBoundingClientRect(),l=window.iDeskQuickStage.state().limits;return {x:r.x,y:r.y,width:r.width,height:r.height,max:l.max,threshold:l.threshold,nominal:document.querySelector('main').getBoundingClientRect().width*.55,visible:!document.getElementById('quickStage').hidden}})()`);
+ checks.shortCard=short.visible&&Math.abs(short.width/short.height-16/9)<.01&&short.y>=0;
+ checks.shortThreshold=short.threshold<short.nominal&&Math.abs(short.threshold-short.max)<.01;
+ const grip=await js(`(()=>{const r=document.querySelector('.quickResize').getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2}})()`),end={x:Math.max(5,grip.x-short.max),y:Math.max(130,grip.y-150)};
+ for(const [type,p,buttons] of [['mouseMoved',grip,0],['mousePressed',grip,1],['mouseMoved',end,1]])await win.webContents.debugger.sendCommand('Input.dispatchMouseEvent',{type,...p,button:buttons?'left':'none',buttons,clickCount:type==='mousePressed'?1:0});await wait(150);
+ checks.thresholdWaitsForRelease=await js(`window.iDeskQuickStage.state().active==='rel'&&!document.querySelector('.quickThreshold').hidden`);
+ await win.webContents.debugger.sendCommand('Input.dispatchMouseEvent',{type:'mouseReleased',...end,button:'left',buttons:0,clickCount:1});
+ for(let i=0;i<40;i++){if(await js(`window.iDeskQuickStage.state().active==='calc'`))break;await wait(80);}await wait(350);
+ checks.shortReleaseSwitch=await js(`window.iDeskQuickStage.state().active==='calc'&&Math.abs(document.getElementById('quickStage').getBoundingClientRect().width-300)<1`);
+ if(Object.values(checks).some(v=>!v))throw Error('Morning interaction '+JSON.stringify(checks)+' short='+JSON.stringify(short));
+ const dpr=await js('devicePixelRatio');await fs.writeFile(path.join(out,'morning-interactions-'+dpr+'.json'),JSON.stringify({checks,short,dpr},null,2));console.log('Morning interaction PASS',JSON.stringify(checks));
+};

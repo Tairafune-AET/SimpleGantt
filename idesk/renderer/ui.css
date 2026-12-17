@@ -1,0 +1,42 @@
+/* Stable layout and common Liquid Glass controls. */
+html{scrollbar-gutter:stable}
+.toolbar .nav.dock.idesk-prism-nav{flex-basis:940px;width:min(100%,940px)}
+.toolbar .idesk-prism-nav button[data-tab]{grid-template-rows:var(--prism-tile) 26px;min-height:calc(var(--prism-tile) + 49px);padding:8px 3px;gap:7px}
+.toolbar .idesk-prism-nav .toolLabel{white-space:normal;text-align:center;max-width:100%;line-height:12px;align-self:center}
+#languageControl{order:2;flex:0 0 68px;width:68px;font-size:11px;margin:0}
+.toolbar{gap:8px}
+.calcModeBar{gap:10px}.calcModeBar .calcUnitSwitch,.calcModeBar .calcAngle{position:relative;background:var(--seg);border:1px solid var(--glass-border);border-radius:99px;padding:3px;gap:0;box-shadow:inset 0 1px 2px var(--shadow)}
+.calcModeBar .calcUnitSwitch .btn,.calcModeBar .calcAngle .btn{border:0;border-radius:99px;background:transparent;box-shadow:none;min-width:40px;z-index:1}
+.calcModeBar .motion-thumb{border-radius:99px;background:var(--selected);box-shadow:0 2px 6px var(--shadow)}
+#plot .plotInputHead{grid-template-columns:12px 26px minmax(60px,80px) minmax(64px,1fr) 27px 24px;gap:4px}
+#plot .plotInputType{grid-template-columns:1fr;gap:0;font-size:9px}
+#plot .plotRowAxis{font-size:10px;line-height:1.2;padding:4px;white-space:normal;min-height:36px}
+#plot .plotRowColor{width:26px;height:26px;min-width:26px;padding:0;color:var(--row-color);border-radius:50%;font-size:25px;line-height:1;background:var(--canvas);border:1px solid var(--glass-border)}
+#plot .plotRowDelete{display:grid;place-items:center;align-self:center;justify-self:center;box-sizing:border-box;appearance:none;background:#ce344a;color:white;border:0;border-radius:50%;width:22px;height:22px;min-width:22px;min-height:22px;padding:0;margin:0;line-height:0}
+#plot .plotRowDelete>svg{display:block;width:100%;height:100%;padding:0;margin:0;pointer-events:none}
+#plot .plotTexPreview,.analysisExpressionPreview,.calcPreview{background:color-mix(in srgb,var(--accent) 6%,var(--canvas));border:1px solid var(--glass-border);border-radius:8px;padding:8px;margin-block:7px;overflow:visible}
+.branchRow{grid-template-columns:10px minmax(0,1fr) minmax(100px,35%);align-items:center}
+.branchRow a{justify-content:flex-start;text-align:left}.branchRow a math{margin-inline:0 auto}
+.branchRow .branchVal{text-align:left;justify-self:stretch;min-width:0}.branchVal math{margin-inline:0 auto}
+#branchLegend>div{overflow:visible;white-space:normal;min-height:28px}
+#branchLegend>div>span{min-width:0;flex:1}#branchLegend .mathHost,#branchLegend .math-layout,#branchLegend .katex-mathml{overflow:visible;min-height:24px;height:auto}
+#branchLegend math{margin-inline:0 auto}
+#picked{display:none!important}
+.convInputUnit{max-width:140px;margin-top:5px}.convResultRow .resultUnit{grid-column:1;grid-row:3;justify-self:start;min-width:82px;font-size:12px;margin:3px 0 0}
+dialog{max-width:min(94vw,440px);color:var(--ink);background:linear-gradient(150deg,var(--glass-highlight),transparent 45%),var(--glass-fill);border:1px solid var(--glass-border);border-radius:20px;box-shadow:0 22px 70px #0005,inset 0 1px 0 var(--glass-highlight);backdrop-filter:blur(32px) saturate(180%);padding:20px}
+dialog::backdrop{background:#1113;backdrop-filter:blur(6px)}
+dialog[open]{animation:glass-dialog-in 220ms var(--motion-ease)}
+@keyframes glass-dialog-in{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}
+.colorTitle{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}.colorTitle h2{font-size:16px;margin:0}
+.colorWheel{display:block;width:min(100%,280px);height:auto;touch-action:none;margin:auto;cursor:crosshair;border-radius:50%}
+.colorFields{display:grid;grid-template-columns:1fr 90px;gap:10px;align-items:end}.colorFields input{width:100%;margin:0}.colorFields label{margin-top:10px}
+.colorSwatches{display:grid;grid-template-columns:repeat(8,1fr);gap:8px;margin-top:14px}.colorSwatches button{height:24px;min-width:0;border:1px solid #8888;border-radius:7px}
+.colorActions{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
+@supports (appearance:base-select){
+ select,select::picker(select){appearance:base-select}
+ select{border-radius:10px;align-items:center}
+ select::picker(select){color:var(--ink);background:linear-gradient(145deg,var(--glass-highlight),transparent),var(--glass-fill);border:1px solid var(--glass-border);border-radius:12px;box-shadow:0 12px 32px #0004;backdrop-filter:blur(28px) saturate(180%);padding:5px;max-height:300px;overflow:auto}
+ option{border-radius:7px;padding:5px 9px}option:hover,option:checked{background:var(--selected);color:var(--ink)}
+}
+@media(max-width:760px){.toolbar .idesk-prism-nav .toolLabel{font-size:9px}#languageControl{flex-basis:58px;width:58px;padding:4px}.toolbar{gap:5px}}
+@media(prefers-reduced-motion:reduce){dialog[open]{animation:none}}

@@ -1,0 +1,266 @@
+[
+  {
+    "file": "renderer\\index.html",
+    "before": "式が長すぎるため、この階数の記号式は表示できないよ。",
+    "after": "式が長すぎるため、この階数の記号式は表示できません。",
+    "occurrences": 1
+  },
+  {
+    "file": "renderer\\index.html",
+    "before": "未定義の記号があるよ。",
+    "after": "未定義の記号があります。",
+    "occurrences": 1
+  },
+  {
+    "file": "renderer\\index.html",
+    "before": "独立変数には x などを指定してね。",
+    "after": "独立変数に x などの識別子を指定してください。",
+    "occurrences": 1
+  },
+  {
+    "file": "renderer\\index.html",
+    "before": "Fourier部分和をこの範囲で描画できないよ。",
+    "after": "この表示範囲ではFourier部分和を描画できません。",
+    "occurrences": 1
+  },
+  {
+    "file": "renderer\\index.html",
+    "before": "結果の曲線をこの範囲で描画できないよ。",
+    "after": "この表示範囲では結果の曲線を描画できません。",
+    "occurrences": 1
+  },
+  {
+    "file": "renderer\\index.html",
+    "before": "変数には x などの識別子を使ってね。",
+    "after": "変数に x などの識別子を指定してください。",
+    "occurrences": 1
+  },
+  {
+    "file": "renderer\\index.html",
+    "before": " の整数で指定してね。",
+    "after": " の整数で指定してください。",
+    "occurrences": 1
+  },
+  {
+    "file": "renderer\\index.html",
+    "before": "表示のX範囲を確認してね。",
+    "after": "X範囲は下限 < 上限となる有限値を指定してください。",
+    "occurrences": 1
+  },
+  {
+    "file": "renderer\\index.html",
+    "before": "1周期は下端 < 上端で指定してね。",
+    "after": "周期区間は下端 < 上端で指定してください。",
+    "occurrences": 1
+  },
+  {
+    "file": "renderer\\index.html",
+    "before": "展開点を入力してね。",
+    "after": "展開点に有限の数値を入力してください。",
+    "occurrences": 1
+  },
+  {
+    "file": "renderer\\index.html",
+    "before": "展開点でこの次数のTaylor係数を計算できないよ。",
+    "after": "指定した展開点と次数ではTaylor係数を計算できません。",
+    "occurrences": 1
+  },
+  {
+    "file": "renderer\\index.html",
+    "before": "収束範囲は自動判定しないよ。",
+    "after": "収束範囲の自動判定は行いません。",
+    "occurrences": 1
+  },
+  {
+    "file": "renderer\\index.html",
+    "before": "その範囲に結果の曲線を描画できないよ。",
+    "after": "指定した範囲に描画できる結果がありません。",
+    "occurrences": 1
+  },
+  {
+    "file": "renderer\\index.html",
+    "before": "縦軸の計算範囲を超えたよ。表示範囲を狭めてね。",
+    "after": "Y軸の計算範囲を超えました。表示範囲を狭めてください。",
+    "occurrences": 1
+  },
+  {
+    "file": "renderer\\index.html",
+    "before": "比較線を描画できない範囲があるよ。",
+    "after": "比較線を描画できない区間があります。",
+    "occurrences": 1
+  },
+  {
+    "file": "renderer\\index.html",
+    "before": "独立変数には x などの識別子を指定してね。",
+    "after": "独立変数に x などの識別子を指定してください。",
+    "occurrences": 1
+  },
+  {
+    "file": "renderer\\index.html",
+    "before": "候補ボタンから追加できるよ。",
+    "after": "「パラメータ候補を表示」から追加してください。",
+    "occurrences": 1
+  },
+  {
+    "file": "renderer\\index.html",
+    "before": "試作では1 MBまで。",
+    "after": "読み込めるファイルは1 MBまでです。",
+    "occurrences": 1
+  },
+  {
+    "file": "renderer\\index.html",
+    "before": "ファイルまたは式を選ぶと描画されるよ。",
+    "after": "ファイルを読み込むか、式を入力してください。",
+    "occurrences": 1
+  },
+  {
+    "file": "renderer\\index.html",
+    "before": "Xの範囲を確認してね（対数軸は正の値）。",
+    "after": "X軸の範囲が不正です。対数軸には正の範囲を指定してください。",
+    "occurrences": 1
+  },
+  {
+    "file": "renderer\\index.html",
+    "before": "左Yの範囲を確認してね（対数軸は正の値）。",
+    "after": "左Y軸の範囲が不正です。対数軸には正の範囲を指定してください。",
+    "occurrences": 1
+  },
+  {
+    "file": "renderer\\index.html",
+    "before": "右軸の範囲、または対数表示に使える正の値を確認してね。",
+    "after": "右Y軸の範囲を確認してください。対数軸には正のデータが必要です。",
+    "occurrences": 1
+  },
+  {
+    "file": "renderer\\index.html",
+    "before": "式を入力してね。",
+    "after": "式を入力してください。",
+    "occurrences": 1
+  },
+  {
+    "file": "renderer\\index.html",
+    "before": "数値と単位を確認してね。",
+    "after": "変換できません。数値と単位を確認してください。",
+    "occurrences": 1
+  },
+  {
+    "file": "renderer\\index.html",
+    "before": "描画してから保存してね。",
+    "after": "保存できるグラフがありません。",
+    "occurrences": 1
+  },
+  {
+    "file": "renderer/index.html",
+    "before": "カーブにカーソルを重ねるか、タップして値を表示。小さい方を選ぶと入れ替わるよ。Pick Max/Min をオンにすると、直交座標の Min / Max を選べるよ。",
+    "after": "常設文を削除。キーボード／読み上げ説明は維持。",
+    "occurrences": 1
+  },
+  {
+    "file": "renderer/index.html",
+    "before": "実務で使う前に精度・単位設定を検証してね。",
+    "after": "削除。単位と計算前提は維持。",
+    "occurrences": 1
+  },
+  {
+    "file": "core\\touchstone.ts",
+    "before": "この段階では20,000点まで対応しています。",
+    "after": "読み込めるデータは20,000点までです。",
+    "occurrences": 1
+  },
+  {
+    "file": "core\\graph-data.ts",
+    "before": "ASCII文字だけのテキストを選んでね。",
+    "after": "ASCII文字のみのテキストファイルを選択してください。",
+    "occurrences": 1
+  },
+  {
+    "file": "core\\graph-data.ts",
+    "before": "行目：同じ形式の数値2列または3列にしてね。",
+    "after": "行目：他の行と同じ数値列を指定してください（2列または3列）。",
+    "occurrences": 1
+  },
+  {
+    "file": "core\\graph-data.ts",
+    "before": "試作では15,000行まで。",
+    "after": "読み込める数値データは15,000行までです。",
+    "occurrences": 1
+  },
+  {
+    "file": "core\\graph-data.ts",
+    "before": "数値データを2行以上入れてね。",
+    "after": "数値データは2行以上必要です。",
+    "occurrences": 1
+  },
+  {
+    "file": "core\\expression.ts",
+    "before": "式は400文字以内にしてね。",
+    "after": "式は400文字以内で入力してください。",
+    "occurrences": 1
+  },
+  {
+    "file": "core\\expression.ts",
+    "before": "関数の引数は ( ) または { } で囲んでね。",
+    "after": "関数の引数は ( ) または { } で囲んでください。",
+    "occurrences": 1
+  },
+  {
+    "file": "core\\expression.ts",
+    "before": "括弧の対応を確認してね。",
+    "after": "括弧の対応を確認してください。",
+    "occurrences": 1
+  },
+  {
+    "file": "core\\expression.ts",
+    "before": "log の底を指定してね。ln、log₁₀、または ",
+    "after": "対数の底を指定してください。使用できる形式：ln、log₁₀、",
+    "occurrences": 1
+  },
+  {
+    "file": "core\\expression.ts",
+    "before": " が使えるよ。",
+    "after": "。",
+    "occurrences": 1
+  },
+  {
+    "file": "core\\expression.ts",
+    "before": "数式の構文を確認してね。",
+    "after": "数式の構文を確認してください。",
+    "occurrences": 1
+  },
+  {
+    "file": "core\\expression.ts",
+    "before": "式の末尾を確認してね。",
+    "after": "式の末尾に解釈できない記号があります。",
+    "occurrences": 1
+  },
+  {
+    "file": "core\\math-analysis.ts",
+    "before": "式が長すぎるため、この階数の記号式は表示できないよ。",
+    "after": "式が長すぎるため、この階数の記号式は表示できません。",
+    "occurrences": 1
+  },
+  {
+    "file": "core\\math-analysis.ts",
+    "before": "指定した周期に実数値を計算できない点があるよ。",
+    "after": "指定した周期区間に実数値を計算できない点があります。",
+    "occurrences": 1
+  },
+  {
+    "file": "core\\math-analysis.ts",
+    "before": "係数が計算範囲を超えたよ。",
+    "after": "係数が計算可能な範囲を超えました。",
+    "occurrences": 1
+  },
+  {
+    "file": "core\\math-analysis.ts",
+    "before": "積分の分割数を増やすと値が大きく変わったよ。周期区間内の特異点や振動を確認してね。",
+    "after": "積分の分割数を増やしても結果が安定しません。周期区間内の特異点・振動を確認してください。",
+    "occurrences": 1
+  },
+  {
+    "file": "core\\math-analysis.ts",
+    "before": "式が長すぎるため表示できないよ。",
+    "after": "式が長すぎるため表示できません。",
+    "occurrences": 1
+  }
+]

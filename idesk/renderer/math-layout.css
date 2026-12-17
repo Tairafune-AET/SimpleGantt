@@ -1,0 +1,11 @@
+.mathHost{display:block;min-width:0;max-width:100%;width:100%}
+.math-layout{display:block;min-width:0;max-width:100%;line-height:1.5}
+.math-layout>.katex,.math-layout .katex-mathml{display:block;max-width:100%}
+.math-layout math{display:block;width:max-content;max-width:none;margin-inline:auto}
+#calcPreview,#analysisPreviewMath,#analysisResultEq,.plotTexPreview{overflow:visible!important;max-height:none!important;min-width:0}
+#calcConstants{grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+#calcConstants .btn{display:flex;flex-direction:column;align-items:stretch;gap:5px;padding:9px;min-width:0;overflow:visible;white-space:normal}
+#calcConstants .btn>small{display:block;width:100%;max-width:100%;overflow:visible;white-space:normal;font-size:11px;line-height:1.5}
+#calcConstants .constantUnit{display:block;font-size:12px;line-height:1.4;overflow-wrap:anywhere;white-space:normal;color:var(--muted)}
+.calcUnits{display:flex;align-items:baseline;gap:6px 18px;flex-wrap:wrap;margin:12px 0;color:var(--muted);font-size:12px}
+.calcUnits strong{font-weight:600;color:var(--ink)}

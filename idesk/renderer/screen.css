@@ -1,0 +1,55 @@
+/* Screen handoff: preserve shared Prism tokens and tool identities. */
+#colorDialog{position:fixed;inset:auto;margin:0;width:270px;max-width:calc(100vw - 16px);max-height:calc(100vh - 16px);overflow:auto;padding:12px;border-radius:20px;z-index:50}
+#colorDialog::backdrop{display:none}
+#colorDialog .colorTitle{margin-bottom:8px}#colorDialog .colorTitle h2{font-size:13px}
+#colorDialog .colorSwatches{margin:4px 0 8px;padding:5px;border:1px solid var(--glass-border);border-radius:8px;gap:4px;cursor:pointer}
+#colorDialog .colorSwatches button{height:20px;border-radius:6px}
+#colorDialog .colorWheel{width:145px;height:145px;margin:12px auto 6px}
+#colorDialog #colorAdvanced>summary{cursor:pointer;font-size:12px}
+#colorDialog #colorAdvanced>label{font-size:10px;margin:5px 0}
+#colorDialog .colorFields{grid-template-columns:minmax(0,1fr) 90px;gap:8px}
+#colorDialog #colorSample{cursor:pointer}#colorDialog .colorFields input{font-size:11px}
+#colorDialog .colorActions{margin-top:8px}
+#plot .plotRowColor{border-radius:7px;width:52px;font-size:10px;color:white;background:var(--row-color);text-shadow:0 1px 2px #0008}
+#plot .plotInputHead{grid-template-columns:10px 26px minmax(46px,70px) minmax(64px,1fr) 52px 24px}
+.axisRow{display:grid;grid-template-columns:52px minmax(70px,.7fr) minmax(58px,.65fr) minmax(58px,.65fr) minmax(80px,3fr);gap:5px;align-items:center;margin:5px 0}
+.axisRow label{margin:0;min-width:0}.axisRow input,.axisRow select{width:100%;margin:0;padding:5px 7px}
+.axisHead{color:var(--muted);font-size:10px}.axisRow strong{font-size:12px}
+.axisTable{margin-bottom:12px}.axisTable #rightBox[hidden]{display:none}
+.axisTable #rightBox{border:0;margin:0;padding:0;background:none}.axisTable #rightHint:empty{display:none}
+#calc #tex{height:66px;min-height:66px}
+#calc .calcModeBar{margin-top:8px;gap:6px}#calc .keyGrid{gap:4px;margin-block:8px}
+#calc #calcKeys button{min-height:30px;padding:3px}
+#calc #calcFunctions{gap:4px}#calc #calcFunctions button{padding:3px;min-height:48px}
+#calc #calcConstants{grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:5px}
+#calc #calcConstants .btn{padding:4px;gap:2px;min-height:40px}
+#calc #calcConstants .constantTop{display:flex;align-items:center;justify-content:space-between;gap:3px;min-width:0;width:100%}
+#calc .constantTop .mathHost{width:auto;min-width:0;flex:1}
+#calc #calcConstants .constantUnit{font-size:9px;white-space:normal;text-align:right}
+#calc #calcConstants .constantValue{font-size:9px;min-height:14px;overflow:visible}
+.analysisSettings{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:7px 10px}
+.analysisSettings>label,.analysisSettings .fields>label{margin:0}.analysisSettings .fields{display:contents}
+.analysisSettings .fields[hidden]{display:none}.analysisSettings>.fields:last-child{display:grid;grid-column:1/-1;grid-template-columns:1fr 1fr;gap:10px}
+.analysisSettings input{margin:4px 0 0;width:100%}
+#rel.mainGrid.twoPlot{grid-template-columns:minmax(280px,34%) minmax(0,1fr)}
+#rel .unifiedNumber{display:flex;align-items:stretch;border:1px solid var(--glass-border);border-radius:9px;background:var(--in-bg);overflow:clip;min-width:0;width:100%;margin-top:4px}
+#rel .unifiedNumber input{flex:1;min-width:0;width:0;margin:0;border:0;border-radius:0;box-shadow:none;background:transparent;padding:7px 9px}
+#rel .unifiedNumber select{flex:0 1 auto;width:auto;max-width:125px;margin:0;border:0;border-left:1px solid var(--glass-border);border-radius:0;box-shadow:none;font-size:11px;color:var(--accent)}
+#rel .unifiedNumber:focus-within{outline:2px solid var(--focus);outline-offset:1px}
+#rel .unifiedNumber input:focus-visible,#rel .unifiedNumber select:focus-visible{outline:none}
+#rel .unifiedNumber .convUnit{display:none}
+#relOut .convResultRow{grid-template-columns:minmax(0,1fr) auto 30px;gap:4px 10px}
+#relOut .convResultRow>span{grid-column:1/-1}#relOut .convResultRow>b{grid-column:1;grid-row:2}
+#relOut .resultUnit{grid-column:2;grid-row:2;margin:0;min-width:82px;width:auto}
+#relOut .convResultRow>.staticResultUnit{grid-column:2;grid-row:2;font-size:12px;color:var(--muted);align-self:center}
+#relOut .convCopy{grid-column:3;grid-row:2}
+.referencePanel{padding:10px;border:1px solid var(--glass-border);border-radius:12px;margin:8px 0 12px}
+.referencePanel>div:first-child{display:flex;justify-content:space-between;color:var(--muted)}
+.referencePanel>label{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px}
+.referenceInput{display:flex;align-items:center;gap:8px}.referenceInput input{width:88px;margin:0}
+.referenceActions{display:flex;justify-content:space-between;gap:8px;margin-top:10px}
+#elementPanel .atomicNumber{display:inline-block;padding:3px 7px;border:1px solid var(--glass-border);border-radius:6px;color:var(--ink);font-variant-numeric:tabular-nums}
+#elementPanel .massKind{font-weight:650;line-height:1.5;margin-bottom:4px}
+#elementPanel .elMassNumber{border-top:1px solid var(--line);padding-top:6px;margin-top:6px}
+@media(max-width:900px){#rel.mainGrid.twoPlot{grid-template-columns:1fr}.axisRow{grid-template-columns:42px minmax(65px,.8fr) minmax(48px,.6fr) minmax(48px,.6fr) minmax(55px,1fr)}}
+@media(max-width:550px){.axisRow{grid-template-columns:40px minmax(0,1fr) minmax(0,1fr)}.axisRow .axisCell:last-child{grid-column:2/-1}.axisHead{display:none}#calc #calcConstants{grid-template-columns:repeat(3,minmax(0,1fr))}}

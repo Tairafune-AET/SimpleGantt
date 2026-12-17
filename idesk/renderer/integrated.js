@@ -1,0 +1,43 @@
+'use strict';
+(() => {
+ const $=id=>document.getElementById(id),closeSVG='<svg viewBox="0 0 22 22" aria-hidden="true" focusable="false"><path d="M7 7L15 15M15 7L7 15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
+ const read=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key))??fallback;}catch{return fallback;}},save=(key,value)=>{try{localStorage.setItem(key,JSON.stringify(value));}catch{}};
+ const dock=document.querySelector('.dock');
+ const settingsButton=document.createElement('button');settingsButton.type='button';settingsButton.dataset.settings='';settingsButton.setAttribute('aria-label','Settings');settingsButton.setAttribute('aria-controls','settingsPanel');settingsButton.setAttribute('aria-expanded','false');settingsButton.innerHTML='<span class="toolTile prism-tile" data-icon="settings-C"><img src="assets/tools/settings-C.svg" alt="" draggable="false" width="43" height="43"></span><span class="toolLabel">Settings</span>';dock.append(settingsButton);
+ const panel=document.createElement('section');panel.id='settingsPanel';panel.className='glassPopover';panel.hidden=true;panel.setAttribute('aria-label','Settings');panel.innerHTML='<div class="settingsHeading"><strong>Settings</strong><button type="button" class="iconClose" id="settingsClose" aria-label="閉じる">'+closeSVG+'</button></div><label>外観<span class="settingsAppearance"><button type="button" class="btn" data-appearance="light">Light</button><button type="button" class="btn" data-appearance="dark">Dark</button></span></label><label id="settingsLanguage">Language</label><label class="quickSetting">Quick Stage<input type="checkbox" id="quickEnabled" role="switch"></label><small id="quickHelp"></small><div class="settingsVersion">Version <span id="runningVersion"></span></div>';document.body.append(panel);
+ let active=document.querySelector('[data-tab][aria-current="true"]')?.dataset.tab||'smith';
+ function syncNav(){for(const b of dock.querySelectorAll('[data-tab],[data-settings]'))b.dataset.navCurrent=String(panel.hidden?b.dataset.tab===active:b===settingsButton);settingsButton.setAttribute('aria-expanded',String(!panel.hidden));}
+ function positionSettings(){const r=settingsButton.getBoundingClientRect();panel.style.right=Math.max(8,innerWidth-r.right)+'px';panel.style.top=Math.max(8,Math.min(r.bottom+9,innerHeight-panel.offsetHeight-8))+'px';}
+ function settings(open){window.iDeskUI.cancelColor();if(open)window.iDeskQuickStage?.cancelNavigation();panel.hidden=!open;syncNav();if(open){positionSettings();window.iDeskMotion.enter(panel);}}
+ settingsButton.onclick=()=>settings(settingsButton.getAttribute('aria-expanded')!=='true');$('settingsClose').onclick=()=>{settings(false);settingsButton.focus();};
+ for(const b of panel.querySelectorAll('[data-appearance]'))b.onclick=()=>{window.iDeskTheme.set(b.dataset.appearance);syncTheme();};
+ function syncTheme(){for(const b of panel.querySelectorAll('[data-appearance]'))b.setAttribute('aria-pressed',String(b.dataset.appearance===document.documentElement.dataset.theme));}
+ new MutationObserver(syncTheme).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});syncTheme();
+ const quick=window.iDeskQuick.create({initial:active,beforeNavigate:()=>settings(false),navigate:id=>choose(id)});
+ window.iDeskQuickStage=quick;
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden){settings(false);settingsButton.focus();}});
+ document.addEventListener('pointerdown',e=>{if(!panel.hidden&&!panel.contains(e.target)&&!settingsButton.contains(e.target))settings(false);
+  for(const dialog of document.querySelectorAll('dialog[open]:not(#colorDialog)')){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom){const event=new Event('cancel',{cancelable:true});if(dialog.dispatchEvent(event))dialog.close();}}
+ },true);
+ window.addEventListener('blur',()=>{if(document.activeElement?.tagName==='IFRAME'&&!panel.hidden)settings(false);});
+ window.addEventListener('resize',()=>{if(!panel.hidden)positionSettings();});
+ const valid=e=>e&&typeof e.raw==='string'&&e.raw.trim()&&e.raw.length<=400&&typeof e.result==='string'&&e.result.trim()&&e.result.length<=128&&Number.isFinite(Number(e.result))&&['rad','deg'].includes(e.angle)&&['J','eV'].includes(e.energy)&&['K','C'].includes(e.temperature);
+ let history=read('idesk.calculator.history',[]);history=Array.isArray(history)?history.filter(valid).slice(0,10):[];
+ const historyBox=document.createElement('div');historyBox.id='calcHistory';historyBox.setAttribute('aria-label','計算履歴');const historyPanel=document.createElement('section');historyPanel.id='calcHistoryPanel';historyPanel.innerHTML='<h3>History</h3>';const empty=document.createElement('p');empty.id='calcHistoryEmpty';empty.textContent='履歴なし';historyPanel.append(historyBox,empty);document.querySelector('.calcUnits').after(historyPanel);
+ function renderHistory(){historyBox.replaceChildren();for(const entry of history){const row=document.createElement('button');row.type='button';row.className='calcHistoryRow';const formula=document.createElement('span'),result=document.createElement('strong'),context=document.createElement('small');paintTex(formula,formatMathSource(entry.raw),false);result.textContent='= '+entry.result;context.textContent=entry.angle.toUpperCase()+' · '+entry.energy+' · '+(entry.temperature==='K'?'K':'°C');row.append(formula,result,context);row.onclick=()=>window.iDeskCalculatorSession.restore(entry);historyBox.append(row);}historyBox.hidden=!history.length;$('calcHistoryEmpty').hidden=!!history.length;}
+ function record(entry){if(!valid(entry))return;const last=history[0];if(last&&['angle','energy','temperature','result'].every(k=>last[k]===entry[k])&&last.raw.trim()===entry.raw.trim())return;history.unshift({...entry});history=history.slice(0,10);save('idesk.calculator.history',history);renderHistory();}
+ const waveSelect=$('waveOutUnit'),waveOriginalLabel=waveSelect.closest('label');waveOriginalLabel.hidden=true;const waveParking=document.createElement('div');waveParking.hidden=true;document.body.append(waveParking);waveParking.append(waveSelect);
+ let waveRow=null;
+ function waveResult(){const out=$('relOut');if(!waveRow?.isConnected){waveRow=document.createElement('div');waveRow.className='convResultRow waveResultRow';waveRow.append(document.createElement('span'),document.createElement('b'),waveSelect);out.replaceChildren(waveRow);}const kind=$('waveKind').value,unit=$('waveUnit').value,resultUnit=waveSelect.value,target=kind==='l'?(Object.hasOwn(window.iDeskPhysics.waveScales.w,resultUnit)?'w':'f'):'l';
+  $('convNote').textContent='真空中の電磁波：λ = c/f = 2πc/ω。ω は角周波数、f は通常の周波数。';
+  waveRow.querySelector('span').textContent=({l:'波長 λ',f:'周波数 f',w:'角周波数 ω'})[target];waveRow.querySelector('.convCopy')?.remove();
+  try{const value=Number(window.iDeskPhysics.convertWave($('waveValue').valueAsNumber,kind,unit,target,resultUnit).toPrecision(9)).toString();waveRow.querySelector('b').textContent=value;waveRow.dataset.displayValue=value+' '+resultUnit;waveRow.append(window.iDeskCopy.button(value,waveRow.querySelector('span').textContent));}catch(error){waveRow.querySelector('b').textContent=error.message;delete waveRow.dataset.displayValue;}
+ }
+ const closeIcons=root=>{for(const button of root.querySelectorAll('button'))if(['×','✕','✖'].includes(button.textContent.trim())&&!button.closest('#calcKeys')){button.innerHTML=closeSVG;button.classList.add('iconClose');}};
+ closeIcons(document);new MutationObserver(records=>{for(const record of records)for(const node of record.addedNodes)if(node.nodeType===1){if(node.matches('button')&&node.textContent.trim()==='×'){node.innerHTML=closeSVG;node.classList.add('iconClose');}closeIcons(node);}}).observe(document.body,{subtree:true,childList:true});
+ window.iDeskIntegrated=Object.freeze({record,waveResult,parkWave(){if(waveSelect.closest('#relOut'))waveParking.append(waveSelect);},beforeChoose(id){if(!document.querySelector('[data-tab="'+id+'"]'))return;settings(false);quick.beforeChoose(id);},afterChoose(id){active=id;syncNav();if(id==='plot')window.iDeskGraphLayout?.resize();quick.afterChoose(id);}});
+ function language(){const ja=window.iDeskLanguage?.get()!=='en';$('quickHelp').textContent=ja?'直前のツールを右下に表示します。':'Show the previous tool in the lower right.';}
+ window.addEventListener('idesk-language-change',language);
+ document.addEventListener('DOMContentLoaded',()=>{$('settingsLanguage').append($('languageControl'));$('themeToggle').hidden=true;$('runningVersion').textContent=window.iDeskBuildVersion;language();syncNav();renderHistory();rel();});
+ syncNav();
+})();
