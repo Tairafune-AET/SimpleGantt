@@ -1,5 +1,11 @@
 # iDesk | デスクトップアプリ
 
+0.1.8の12月17日朝の差分（Balanced Windowsアイコン、16:9 Quick Stage、Graph軸設定、My parameters）は [docs/UPDATE-0.1.8.md](docs/UPDATE-0.1.8.md) を参照してください。
+
+0.1.7の作業画面プレビュー型Quick Stageと表示調整は [docs/UPDATE-0.1.7.md](docs/UPDATE-0.1.7.md) を参照してください。
+
+0.1.6のSettings・Quick Stage・計算履歴・統合UI対応は [docs/UPDATE-0.1.6.md](docs/UPDATE-0.1.6.md) を参照してください。
+
 0.1.4の全8ツール画面調整・Smith再規格化・インストーラーの既存版自動更新は [docs/UPDATE-0.1.4.md](docs/UPDATE-0.1.4.md) を参照してください。
 
 0.1.3の操作UI・日本語／英語対応は [docs/UPDATE-0.1.3.md](docs/UPDATE-0.1.3.md) を参照してください。

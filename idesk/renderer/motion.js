@@ -5,7 +5,7 @@
   let scheduled=0;
   const visible=node=>node?.isConnected&&!node.closest('[hidden]')&&node.getClientRects().length>0;
   function play(node,frames,duration){
-    if(!visible(node)||document.readyState==='loading')return null;
+    if(document.documentElement.hasAttribute('data-quick-swapping')||matchMedia('(prefers-reduced-motion: reduce)').matches||!visible(node)||document.readyState==='loading')return null;
     animations.get(node)?.cancel();
     const animation=node.animate(frames,{duration,easing:ease});animations.set(node,animation);
     animation.finished.catch(()=>{}).then(()=>{if(animations.get(node)===animation)animations.delete(node);});
@@ -49,8 +49,12 @@
     state.frame=requestAnimationFrame(step);
   }
   function finish(){
-    for(const [key,state] of [...tweens]){cancel(key);state.finish();}
-    for(const key of [...jobs.keys()])flush(key);
+    // A queued render can create a geometry tween. Settle that work too before
+    // a screenshot or a completed-interaction assertion reads the final frame.
+    for(let pass=0;pass<8&&(jobs.size||tweens.size);pass++){
+      for(const key of [...jobs.keys()])flush(key);
+      for(const [key,state] of [...tweens]){cancel(key);state.finish();}
+    }
     for(const animation of animations.values())animation.finish();
     animations.clear();
   }
@@ -60,20 +64,16 @@
   }
   function remove(node,commit){
     if(!node?.isConnected)return;
-    const siblings=[...node.parentElement.children].filter(element=>element!==node&&visible(element));
-    const before=siblings.map(element=>[element,element.getBoundingClientRect()]);
-    const bounds=node.getBoundingClientRect(),ghost=node.cloneNode(true);
+    const bounds=node.getBoundingClientRect(),style=getComputedStyle(node),ghost=node.cloneNode(true),space=document.createElement('div');
     for(const element of [ghost,...ghost.querySelectorAll('*')]){element.removeAttribute('id');element.removeAttribute('data-plot-row');}
     ghost.inert=true;ghost.setAttribute('aria-hidden','true');
-    Object.assign(ghost.style,{position:'fixed',left:bounds.left+'px',top:bounds.top+'px',width:bounds.width+'px',height:bounds.height+'px',margin:'0',zIndex:'20',pointerEvents:'none'});
-    document.body.append(ghost);commit();
-    const animation=play(ghost,[{opacity:1,transform:'none'},{opacity:0,transform:'translateY(-4px)'}],160);
-    if(animation)animation.finished.catch(()=>{}).then(()=>ghost.remove());else ghost.remove();
-    for(const [element,old] of before){
-      if(!visible(element)||element.contains(document.activeElement))continue;
-      const current=element.getBoundingClientRect();
-      play(element,[{transform:`translate(${old.left-current.left}px,${old.top-current.top}px)`},{transform:'none'}],260);
-    }
+    Object.assign(ghost.style,{position:'fixed',left:bounds.left+'px',top:bounds.top+'px',width:bounds.width+'px',height:bounds.height+'px',margin:'0',zIndex:'20',pointerEvents:'none',overflow:'clip',boxSizing:'border-box'});
+    Object.assign(space.style,{height:bounds.height+'px',marginTop:style.marginTop,marginBottom:style.marginBottom,pointerEvents:'none'});space.setAttribute('aria-hidden','true');
+    node.before(space);document.body.append(ghost);commit();
+    const collapse=play(ghost,[{height:bounds.height+'px',paddingTop:style.paddingTop,paddingBottom:style.paddingBottom,opacity:1,transform:'none'},{height:'0px',paddingTop:'0px',paddingBottom:'0px',opacity:0,transform:'translateY(-8px)'}],340);
+    const gap=play(space,[{height:bounds.height+'px',marginTop:style.marginTop,marginBottom:style.marginBottom},{height:'0px',marginTop:'0px',marginBottom:'0px'}],340);
+    if(collapse)collapse.finished.catch(()=>{}).then(()=>ghost.remove());else ghost.remove();
+    if(gap)gap.finished.catch(()=>{}).then(()=>space.remove());else space.remove();
   }
   const leave=node=>play(node,[{opacity:getComputedStyle(node).opacity},{opacity:0}],200)?.finished.catch(()=>{});
   function insert(node){
@@ -89,7 +89,7 @@
     const shown=tools.find(node=>!node.hidden);if(shown)enter(shown);
     // Gantt-style sliding selection markers in the common dock and mode groups.
     const groups=new Map();
-    for(const [selector,attribute] of [['[data-tab]','aria-current'],['[data-analysis]','aria-pressed'],['[data-conv]','aria-pressed'],['[data-angle]','aria-pressed'],['[data-energy-unit]','aria-pressed'],['[data-temperature-unit]','aria-pressed'],['.sourceTabs button','aria-pressed']]){
+    for(const [selector,attribute] of [['[data-tab],[data-settings]','data-nav-current'],['[data-analysis]','aria-pressed'],['[data-conv]','aria-pressed'],['[data-angle]','aria-pressed'],['[data-energy-unit]','aria-pressed'],['[data-temperature-unit]','aria-pressed'],['.sourceTabs button','aria-pressed']]){
       for(const button of document.querySelectorAll(selector))groups.set(button.parentElement,{selector,attribute});
     }
     for(const [group,{selector,attribute}] of groups){

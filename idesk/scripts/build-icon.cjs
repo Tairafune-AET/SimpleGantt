@@ -1,0 +1,4 @@
+'use strict';
+// Run with Electron: render the vector at 1024px before producing platform sizes.
+const {app,BrowserWindow}=require('electron'),fs=require('node:fs'),path=require('node:path');
+app.whenReady().then(async()=>{const win=new BrowserWindow({show:false,webPreferences:{sandbox:true}});await win.loadURL('about:blank');const svg=fs.readFileSync(path.join(__dirname,'../build/iDesk-Prism.svg'),'utf8');const png=await win.webContents.executeJavaScript(`(async()=>{const image=new Image();image.src='data:image/svg+xml;base64,'+${JSON.stringify(Buffer.from(svg).toString('base64'))};await image.decode();const canvas=document.createElement('canvas');canvas.width=canvas.height=1024;canvas.getContext('2d').drawImage(image,0,0,1024,1024);return canvas.toDataURL('image/png')})()`);fs.writeFileSync(path.join(__dirname,'../build/iDesk-Prism.png'),Buffer.from(png.split(',')[1],'base64'));app.exit();}).catch(error=>{console.error(error);app.exit(1)});

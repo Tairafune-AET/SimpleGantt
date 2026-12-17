@@ -11,6 +11,7 @@ const { allowFrameNavigation, windowPreferences } = require('./policy.cjs');
 const preview = join(__dirname, '..', 'renderer', 'index.html');
 const entryUrl = pathToFileURL(preview).href;
 const smoke = process.argv.includes('--smoke');
+if(smoke&&['1','1.25'].includes(process.env.IDESK_TEST_SCALE))app.commandLine.appendSwitch('force-device-scale-factor',process.env.IDESK_TEST_SCALE);
 let mainWindow;
 let ganttStorage;
 let smokeDirectory=smoke?(process.env.IDESK_SMOKE_PROFILE?resolve(process.env.IDESK_SMOKE_PROFILE):require('node:fs').mkdtempSync(join(app.getPath('temp'),'idesk-smoke-'))):undefined;
@@ -24,6 +25,7 @@ app.setPath('userData',smoke?smokeDirectory:join(app.getPath('appData'),'Lab Des
 app.setName('iDesk');
 
 async function setupGantt() {
+  require('./quick-preview.cjs')({ipcMain,getWindow:()=>mainWindow,entryUrl});
   const exportPng=createPngExporter({
     choose:async name=>{
       if(smoke){smokePngRequests.push(name);return smokePngChoices.shift()||{canceled:true};}
@@ -103,7 +105,7 @@ function window() {
     show: false,
     autoHideMenuBar: true,
     backgroundColor: '#eeedf0',
-    icon: join(__dirname,'..','build','iDesk-Prism.png'),
+    icon: join(__dirname,'..','build',process.platform==='win32'?'iDesk-Prism-Windows.png':'iDesk-Prism.png'),
     title: 'iDesk',
     webPreferences
   });
@@ -150,9 +152,15 @@ async function run() {
   });
   await win.loadFile(preview);
   if (!smoke) return;
+  await fs.mkdir(smokeOutput,{recursive:true});
+  if(process.argv.includes('--morning-interactions')){await require('./morning-interaction-smoke.cjs')(win,smokeOutput);app.exit(0);return;}
+  if(process.argv.includes('--morning')){await require('./morning-smoke.cjs')(win,smokeOutput);app.exit(0);return;}
+  if(process.argv.includes('--quick-stage')){await require('./quick-stage-smoke.cjs')(win,smokeOutput);app.exit(0);return;}
+  if(process.argv.includes('--integrated-interactions')){await require('./integrated-interaction-smoke.cjs')(win,smokeOutput);app.exit(0);return;}
+  const integratedChecks=await require('./integrated-smoke.cjs')(win,smokeOutput);
   const result = await win.webContents.executeJavaScript(`
     (async () => {
-      const click = id => document.querySelector('[data-tab="' + id + '"]').click();
+      const click = id => choose(id);
       const tabs = document.querySelectorAll('[data-tab]').length;
       // Assertions below use Japanese captions; keep interrupted test profiles deterministic.
       window.iDeskLanguage.set('ja');
@@ -278,7 +286,7 @@ async function run() {
   const themeChecks=[];
   for(const desired of ['light','dark']){
     await win.webContents.executeJavaScript(`(()=>{
-      if(document.documentElement.dataset.theme!==${JSON.stringify(desired)})document.getElementById('themeToggle').click();
+      document.querySelector('[data-settings]').click();document.querySelector('[data-appearance='+${JSON.stringify(desired)}+']').click();document.getElementById('settingsClose').click();
     })()`);
     await new Promise(resolve=>setTimeout(resolve,350));
     const shared=await win.webContents.executeJavaScript(`(()=>{
@@ -286,7 +294,7 @@ async function run() {
       return {theme:document.documentElement.dataset.theme,bg:style.getPropertyValue('--bg').trim(),
         ink:style.getPropertyValue('--ink').trim(),accent:style.getPropertyValue('--accent').trim(),
         glass:style.getPropertyValue('--glass').trim(),stored:localStorage.getItem('idesk.appearance'),
-        dock:button.parentElement.matches('header.toolbar')&&!button.closest('nav.dock'),svg:!!button.querySelector('svg'),
+        dock:button.hidden&&document.querySelectorAll('.dock>[data-settings]').length===1,svg:!!document.querySelector('[data-settings] img'),
         switches:document.querySelectorAll('#themeToggle').length};
     })()`);
     const embedded=await child.executeJavaScript(`(()=>{
@@ -311,7 +319,7 @@ async function run() {
   win.showInactive();
   result.motion=await win.webContents.executeJavaScript(`(async()=>{
     const motion=window.iDeskMotion,byId=id=>document.getElementById(id);
-    const click=id=>document.querySelector('[data-tab="'+id+'"]').click();
+    const click=id=>choose(id);
     const frames=()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve())));
     const checks={};
     const tools=['smith','plot','analysis','calc','particle','rel','periodic'];
@@ -367,7 +375,7 @@ async function run() {
   if(Object.values(result.motion).some(value=>!value))throw Error('Tool motion: '+JSON.stringify(result.motion));
   const graphCheck=await win.webContents.executeJavaScript(`(async()=>{
     const byId=id=>document.getElementById(id);
-    document.querySelector('[data-tab="plot"]').click();window.iDeskMotion.finish();
+    choose('plot');window.iDeskMotion.finish();
     const baselineCount=document.querySelectorAll('#plotSvg [data-series]').length;
     const baselineRight=!!document.querySelector('#plotSvg [data-y-label="right"]');
     byId('addPlotLayer').click();
@@ -405,27 +413,27 @@ async function run() {
   const prismLayouts=[];
   await fs.mkdir(smokeOutput,{recursive:true});
   for(const theme of ['light','dark']){
-    await win.webContents.executeJavaScript(`window.iDeskTheme.set('${theme}');document.querySelector('[data-tab="plot"]').click();window.iDeskMotion.finish();`);
+    await win.webContents.executeJavaScript(`window.iDeskTheme.set('${theme}');choose('plot');window.iDeskMotion.finish();`);
     await new Promise(resolve=>setTimeout(resolve,350));
     await fs.writeFile(join(smokeOutput,'idesk-prism-plot-'+theme+'.png'),(await win.webContents.capturePage()).toPNG());
     for(const [width,zoom] of [[1360,1],[760,1],[760,1.25],[760,1.5]]){
       win.setSize(width,920);win.webContents.setZoomFactor(zoom);
       await new Promise(resolve=>setTimeout(resolve,160));
       const layout=await win.webContents.executeJavaScript(`(()=>{
-        const dock=document.querySelector('.dock'),themeButton=document.getElementById('themeToggle'),toolButtons=[...dock.querySelectorAll('[data-tab]')];
-        const buttons=[...toolButtons,themeButton],rects=buttons.map(b=>b.getBoundingClientRect());
+        const dock=document.querySelector('.dock'),themeButton=dock.querySelector('[data-settings]'),toolButtons=[...dock.querySelectorAll('[data-tab],[data-settings]')];
+        const buttons=[...toolButtons],rects=buttons.map(b=>b.getBoundingClientRect());
         const overlap=rects.some((r,i)=>rects.some((s,j)=>j>i&&Math.min(r.right,s.right)-Math.max(r.left,s.left)>1&&Math.min(r.bottom,s.bottom)-Math.max(r.top,s.top)>1));
         const colors=[...document.querySelectorAll('#plotSvg [data-series]')].map(n=>n.getAttribute('stroke'));
-        const motifs=[...dock.querySelectorAll('[data-tab]')].map(b=>b.querySelector('.toolTile')?.dataset.icon);
+        const motifs=[...dock.querySelectorAll('[data-tab],[data-settings]')].map(b=>b.querySelector('.toolTile')?.dataset.icon);
         const validNames=buttons.every(b=>b.getAttribute('aria-label'));
         const labelFit=buttons.filter(b=>b.dataset.tab).every(b=>{const label=b.querySelector('.toolLabel'),r=label.getBoundingClientRect(),p=b.getBoundingClientRect();return r.left>=p.left-1&&r.right<=p.right+1;});
-        const expectedTile=innerWidth>760?50:innerWidth>510?42:38,expectedMark=innerWidth>760?43:innerWidth>510?36:33;
+        const expectedTile=50,expectedMark=43;
         const images=toolButtons.map(b=>b.querySelector('.toolTile img'));
         const imagesLoaded=images.every(img=>img&&img.complete&&img.naturalWidth>0&&img.getAttribute('src').startsWith('assets/tools/'));
         const iconFit=toolButtons.every(b=>{const tile=b.querySelector('.toolTile').getBoundingClientRect(),mark=b.querySelector('img').getBoundingClientRect();return Math.abs(tile.width-expectedTile)<.6&&Math.abs(mark.width-expectedMark)<.6&&mark.left>=tile.left&&mark.right<=tile.right&&mark.top>=tile.top&&mark.bottom<=tile.bottom;});
         const navRows=new Set(toolButtons.map(b=>Math.round(b.getBoundingClientRect().top))).size;
         const toolbar=document.querySelector('.toolbar').getBoundingClientRect(),insideToolbar=rects.every(r=>r.top>=toolbar.top&&r.bottom<=toolbar.bottom&&r.left>=toolbar.left&&r.right<=toolbar.right);
-        const themeSeparate=themeButton.parentElement===dock.parentElement&&!dock.contains(themeButton);
+        const themeSeparate=themeButton.parentElement===dock&&dock.querySelectorAll(':scope>.motion-thumb').length===1;
         const previous=document.activeElement;let focusable=true;
         for(const b of buttons){b.focus({preventScroll:true});if(document.activeElement!==b)focusable=false;}
         previous?.focus?.({preventScroll:true});
@@ -434,11 +442,11 @@ async function run() {
       const tools=await win.webContents.executeJavaScript(`(async()=>{
         const checks=[];
         for(const id of ['smith','analysis','calc','rel','particle','periodic']){
-          document.querySelector('[data-tab="'+id+'"]').click();window.iDeskMotion.finish();
+          choose(id);window.iDeskMotion.finish();
           await new Promise(resolve=>setTimeout(resolve,20));
           checks.push({id,overflow:document.documentElement.scrollWidth>innerWidth+1});
         }
-        document.querySelector('[data-tab="plot"]').click();window.iDeskMotion.finish();return checks;
+        choose('plot');window.iDeskMotion.finish();return checks;
       })()`);
       prismLayouts.push({theme,zoom,...layout,tools});
       // Mutation observers schedule entry and selection motion after executeJavaScript returns.
@@ -453,17 +461,17 @@ async function run() {
     }
     win.webContents.setZoomFactor(1);win.setSize(1360,920);
   }
-  if(prismLayouts.some(r=>r.overlap||r.overflow||r.tools.some(t=>t.overflow)||!r.labelFit||!r.validNames||!r.imagesLoaded||!r.iconFit||!r.insideToolbar||!r.themeSeparate||!r.focusable||r.navRows!==(r.width<=510?2:1)||r.motifs.join(',')!=='smith-B,plot-A,analysis-A,calc-C,rel-01,particle-B,periodic-A,gantt-A'||r.colors.join(',')!==prismLayouts[0].colors.join(',')))throw Error('Prism layouts: '+JSON.stringify(prismLayouts));
+  if(prismLayouts.some(r=>r.overlap||r.overflow||r.tools.some(t=>t.overflow)||!r.labelFit||!r.validNames||!r.imagesLoaded||!r.iconFit||!r.insideToolbar||!r.themeSeparate||!r.focusable||r.navRows!==(r.width<=720?2:1)||r.motifs.join(',')!=='smith-B,plot-A,analysis-A,calc-C,rel-01,particle-B,periodic-A,gantt-A,settings-C'||r.colors.join(',')!==prismLayouts[0].colors.join(',')))throw Error('Prism layouts: '+JSON.stringify(prismLayouts));
   result.prismLayouts=prismLayouts;
   const sourceCopyStart=smokeClipboardValues.length;
-  await win.webContents.executeJavaScript(`document.querySelector('[data-tab="calc"]').click();document.querySelector('#calc .sourceFoot a').click();`);
+  await win.webContents.executeJavaScript(`choose('calc');document.querySelector('#calc .sourceFoot a').click();`);
   await new Promise(resolve=>setTimeout(resolve,100));
   if(smokeClipboardValues[sourceCopyStart]!=='https://www.bipm.org/en/measurement-units/si-defining-constants')throw Error('Source URL copy failed');
   result.sourceUrlCopy=true;
   const copyStart=smokeClipboardValues.length;
   const copyChecks=await win.webContents.executeJavaScript(`(async()=>{
     const byId=id=>document.getElementById(id),expected=[];
-    document.querySelector('[data-tab="rel"]').click();
+    choose('rel');
     const fields=['mass','energyValue','energyFrom'],saved=fields.map(id=>byId(id).value);
     let valid=true;
     for(const mode of ['massive','massless','wave','energy']){
@@ -496,7 +504,7 @@ async function run() {
   const mathCopyStart=smokeClipboardValues.length;
   const mathChecks=await win.webContents.executeJavaScript(`(async()=>{
     const byId=id=>document.getElementById(id),expected=[],checks={};
-    const tool=id=>document.querySelector('[data-tab="'+id+'"]').click();
+    const tool=id=>choose(id);
     const calculate=()=>byId('tex').dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',bubbles:true}));
     const input=value=>{byId('tex').value=value;byId('tex').dispatchEvent(new Event('input',{bubbles:true}));};
     tool('calc');
@@ -584,7 +592,7 @@ async function run() {
   result.mathResults=true;
   const referenceChecks=await win.webContents.executeJavaScript(`(async()=>{
     const byId=id=>document.getElementById(id),checks={};
-    const tab=name=>document.querySelector('[data-tab="'+name+'"]').click();
+    const tab=name=>choose(name);
     const input=(id,value)=>{byId(id).value=value;byId(id).dispatchEvent(new Event('input',{bubbles:true}));};
     try{await fetch('https://pdgapi.lbl.gov/info');checks.offline=false;}catch{checks.offline=true;}
     const counts=window.iDeskReferenceModel.validateReference(window.iDeskReference);
@@ -595,9 +603,9 @@ async function run() {
     checks.massive=text.includes('5 MeV')&&text.includes('2 MeV')&&text.includes('4 MeV/c');
     document.querySelector('[data-conv="wave"]').click();input('waveKind','f');input('waveUnit','GHz');input('waveValue',1);
     checks.wave=[...byId('relOut').children].some(n=>n.dataset.displayValue==='299.792458 mm');
-    tab('particle');document.querySelector('#plist [data-particle-key="22"]').click();byId('toRel').click();
+    tab('particle');document.querySelector('#plist [data-particle-key="22"]').click();byId('toRel').onclick();
     checks.photon=!byId('masslessBody').hidden;
-    tab('particle');document.querySelector('#plist [data-particle-key="11"]').click();byId('toRel').click();
+    tab('particle');document.querySelector('#plist [data-particle-key="11"]').click();byId('toRel').onclick();
     checks.mass=byId('mass').valueAsNumber===.51099895069&&!byId('massiveBody').hidden;
     tab('particle');document.querySelector('[data-particle-cat="meson"]').click();
     document.querySelector('#plist [data-particle-key="111"]').click();
@@ -613,7 +621,7 @@ async function run() {
   result.physicsReference=true;
   const refinement=await win.webContents.executeJavaScript(`(async()=>{
     const byId=id=>document.getElementById(id),checks={},wait=ms=>new Promise(r=>setTimeout(r,ms));
-    const tool=id=>{document.querySelector('[data-tab="'+id+'"]').click();window.iDeskMotion.finish();};
+    const tool=id=>{choose(id);window.iDeskMotion.finish();};
     const input=(id,value)=>{byId(id).value=value;byId(id).dispatchEvent(new Event('input',{bubbles:true}));};
     checks.singleUnit=!byId('energyTo')&&!byId('temperatureTo');
     tool('rel');document.querySelector('[data-conv="energy"]').click();input('energyFrom','J');input('energyValue',1);
@@ -651,10 +659,10 @@ async function run() {
   await new Promise(resolve=>setTimeout(resolve,100));
   await fs.mkdir(smokeOutput,{recursive:true});
   await fs.writeFile(join(smokeOutput,'idesk-calculator.png'),(await win.webContents.capturePage()).toPNG());
-  await win.webContents.executeJavaScript(`document.querySelector('[data-tab="analysis"]').click();window.iDeskMotion.finish();`);
+  await win.webContents.executeJavaScript(`choose('analysis');window.iDeskMotion.finish();`);
   await new Promise(resolve=>setTimeout(resolve,100));
   await fs.writeFile(join(smokeOutput,'idesk-analysis.png'),(await win.webContents.capturePage()).toPNG());
-  await win.webContents.executeJavaScript(`document.querySelector('[data-tab="gantt"]').click();window.iDeskMotion.finish();`);
+  await win.webContents.executeJavaScript(`choose('gantt');window.iDeskMotion.finish();`);
   const layoutChecks=[];
   for(const width of [1360,1024,760]){
     win.setSize(width,920);
@@ -789,7 +797,7 @@ async function run() {
     checks.noShift=positions.every(x=>Math.abs(x-positions[0])<.5);
     window.iDeskLanguage.set('en');await wait(300);
     checks.language=document.documentElement.lang==='en'&&localStorage.getItem('idesk.language')==='en'&&byId('addPlotLayer').textContent.includes('Add series');
-    checks.toolNames=[...document.querySelectorAll('.toolLabel')].map(n=>n.textContent).join('|')==='Smith|Graph|Analysis|Calculator|Convertor|Particle Data|Periodic Table|Gantt';
+    checks.toolNames=[...document.querySelectorAll('.toolLabel')].map(n=>n.textContent).join('|')==='Smith|Graph|Analysis|Calculator|Convertor|Particle Data|Periodic Table|Gantt|Settings';
     const untranslated=[];
     for(const id of ['smith','plot','analysis','calc','rel','particle','periodic']){
       choose(id);await wait(70);const walker=document.createTreeWalker(byId(id),NodeFilter.SHOW_TEXT);let n;
@@ -836,6 +844,7 @@ async function run() {
   })()`);
   if(Object.values(screenChecks).some(value=>!value))throw Error('Screen handoff checks: '+JSON.stringify(screenChecks));
   result.screenHandoff=screenChecks;
+  result.integrated=integratedChecks;
   await win.webContents.executeJavaScript(`choose('gantt')`);await new Promise(resolve=>setTimeout(resolve,400));
   const statusCheck=await languageChild.executeJavaScript(`(()=>{
     const status=document.querySelector('[class*="_pill_2wdop_"]'),name=status?.closest('[class*="_row_x1weo_"]')?.querySelector('[class*="_name_x1weo_"]');

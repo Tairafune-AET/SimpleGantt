@@ -21,7 +21,7 @@
   async function close(){
     if(busy)return;
     try{if(candidate)await window.labDeskGantt.cancelImport(candidate.token);}
-    finally{candidate=null;byId('ganttImportReview').hidden=true;await window.iDeskMotion.leave(dialog);dialog.close();lock(false);}
+    finally{candidate=null;byId('ganttImportReview').hidden=true;dialog.close();lock(false);}
   }
   function status(flush=false){
     return new Promise((resolve,reject)=>{

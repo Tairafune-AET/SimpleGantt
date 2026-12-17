@@ -4,6 +4,7 @@ const path = require('node:path');
 const { stripTypeScriptTypes } = require('node:module');
 const root = path.join(__dirname, '..');
 for(const [file,global,exports,imports=''] of [
+  ['calculator-parameters','iDeskParameterModel','{validateParameterName,evaluateParameter,readParameters}',"const {parseExpression,normalizeConstants,fn}=window.iDeskExpression;"],
   ['math-input','iDeskMathInput','{normalize:normalizeMathInput,typeset:typesetMathInput}'],
   ['calculator-units','iDeskCalculatorUnits','{constants:calculatorConstants,convertTemperature}'],
   ['expression','iDeskExpression','{fn,parseExpression,normalizeConstants,compileAsciiExpression,compileTexExpression}','const normalizeMathInput=window.iDeskMathInput.normalize;'],
@@ -63,3 +64,5 @@ child=child.includes('<script id="idesk-language">')?child.replace(/<script id="
 const serialized=JSON.stringify(child).replace(/</g,'\\u003c');
 const updated=entry.slice(0,match.index)+'frame.srcdoc='+serialized+entry.slice(match.index+match[0].length);
 if(updated!==fs.readFileSync(entryPath,'utf8'))fs.writeFileSync(entryPath,updated);
+
+fs.writeFileSync(path.join(root,'renderer/build-info.js'),'window.iDeskBuildVersion='+JSON.stringify(appVersion)+';\n');

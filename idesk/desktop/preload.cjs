@@ -1,6 +1,7 @@
 'use strict';
 const {contextBridge,ipcRenderer}=require('electron');
 const call=(method,...args)=>ipcRenderer.invoke('labdesk:gantt',method,...args);
+contextBridge.exposeInMainWorld('iDeskPreview',Object.freeze({capture:rect=>ipcRenderer.invoke('idesk:quick-preview',rect)}));
 contextBridge.exposeInMainWorld('iDeskClipboard',Object.freeze({
   copyNumber:text=>ipcRenderer.invoke('idesk:copy-number',text),
   copyText:text=>ipcRenderer.invoke('idesk:copy-text',text),

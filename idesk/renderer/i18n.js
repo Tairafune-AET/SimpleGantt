@@ -4,6 +4,16 @@
  let language='ja',scheduled=false;
  if(!embedded)try{language=localStorage.getItem('idesk.language')==='en'?'en':'ja';}catch{}
  const dictionary={
+ '履歴なし':'No history yet','パラメータを保存':'Save parameter','変更を保存':'Save changes','変更を取り消す':'Cancel changes',
+ '同じ名前のパラメータがあります。':'A parameter with this name already exists.',
+ '名前は英字で始まる20文字以内の英数字・_にしてください。定数・関数名は使えません。':'Use up to 20 letters, digits or underscores, starting with a letter. Constants and functions are reserved.',
+ '式は1〜400文字、説明は300文字以内で入力してください。':'Use 1–400 characters for the expression and up to 300 for the description.',
+ '未定義または自己参照のパラメータがあります。':'The expression contains an undefined or self-referencing parameter.',
+ '有限の実数として計算できません。':'The expression does not evaluate to a finite real number.',
+ 'パラメータは100件まで登録できます。':'Up to 100 parameters can be saved.',
+ 'パラメータを保存できませんでした。入力内容は保持しています。':'Could not save the parameter. Your input has been kept.',
+
+ '外観':'Appearance','計算履歴':'Calculation history','Quick Stageのサイズ変更':'Resize Quick Stage',
  '解析':'Analysis','電卓':'Calculator','換算':'Convertor','粒子':'Particle Data','周期表':'Periodic Table',
  '結果':'Results','保存':'Save','削除':'Delete','閉じる':'Close','キャンセル':'Cancel','適用':'Apply','入力':'Input','表示':'Show','非表示':'Hide','値':'Value','量':'Quantity','単位':'Unit','自動':'Auto','最小':'Minimum','最大':'Maximum','計算':'Calculate','数式':'Expression','温度':'Temperature','質量':'Mass','系列':'Series','点':'points','列':'columns','軸':'axis',
  '系列の色':'Series color','色相と彩度':'Hue and saturation','明るさ':'Brightness','不透明度':'Opacity','入力単位':'Input unit','結果の単位':'Result unit',

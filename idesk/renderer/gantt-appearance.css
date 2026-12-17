@@ -22,3 +22,6 @@ html,body,#root{background:var(--bg)!important}
  .idesk-gantt-title{grid-area:1/1}.idesk-gantt-edit{grid-area:2/1}
  .idesk-gantt-search{grid-area:3/1;width:100%}.idesk-gantt-actions{grid-area:4/1;justify-self:start;flex-wrap:wrap}
 }
+/* The existing Gantt close paths are symmetric about their square viewBox. */
+button[class*="_close_"],button[class*="_iconClose_"]{display:grid;place-items:center;box-sizing:border-box;appearance:none;background:#ce344a!important;color:white!important;border:0!important;border-radius:50%!important;width:22px!important;height:22px!important;min-width:22px!important;min-height:22px!important;padding:0!important;line-height:0}
+button[class*="_close_"]>svg,button[class*="_iconClose_"]>svg{display:block;width:100%;height:100%;margin:0;padding:0;pointer-events:none}
